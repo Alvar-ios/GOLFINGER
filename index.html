@@ -827,7 +827,7 @@ scene.add(rig);rig.add(head);
    Solo se modela lo que se ve al mirar la bola; el torso aparece en la pantalla de Equipo. cfg.ch guarda prendas y colores */
 const hands=new T.Group(),arms=[-1,1].map(()=>new T.Group()),shoes=[-1,1].map(s=>{const g=new T.Group();g.position.set(-.66,0,s*.19);g.rotation.y=s*-.16;return g}),torso=new T.Group();rig.add(hands,...arms,...shoes,torso);torso.visible=false;
 const shade=(c,k)=>{const q=new T.Color(c);return'#'+(k<1?q.lerp(new T.Color('#0f2436'),(1-k)*.9):q.lerp(new T.Color('#ffffff'),Math.min(.6,(k-1)*.55))).getHexString()},lum=c=>{const q=new T.Color(c);return q.r*.3+q.g*.6+q.b*.1};
-const empty=g=>{for(const c of [...g.children]){c.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});g.remove(c)}};
+const empty=g=>{for(const c of [...g.children]){c.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map)o.material.map.dispose()});g.remove(c)}};
 /* zapato: horma deformada con el empeine pintado desde arriba. x hacia la puntera */
 function shoe(g,k,c){const U=.152,wd=x=>.046+.017*Math.exp(-((x-.42)**2)/.20)-.004*Math.exp(-((x+.25)**2)/.03)-.012*Math.pow(clamp((x-.55)/.45),2),G_=new T.SphereGeometry(1,40,26),p=G_.attributes.position,uv=G_.attributes.uv;
  for(let i=0;i<p.count;i++){const sx=p.getX(i),sy=p.getY(i),sz=p.getZ(i),r_=Math.hypot(sy,sz)||1e-6,e=Math.pow(Math.max(0,1-Math.pow(Math.abs(sx),2.6)),.5),H_=(k?.090:.084)-.040*sl_(-.25,.85,sx),y=Math.max(0,sy/r_*Math.max(.0001,1))*e*H_*(r_>.001?1:0),z=sz/r_*e*wd(sx);p.setXYZ(i,sx*U,(k?.030:.018)+y,z);uv.setXY(i,(sx+1)/2,z/.15+.5)}
@@ -976,20 +976,22 @@ function putter(id){const g=new T.Group(),m=MOD[id]={g,sh:'black'},h=.036,ex=(S,
  const F=skin(new T.BoxGeometry(.182,h-.004,.006),steel('gun'),g,.003);F.position.set(0,h/2,z+.0032);decal((u,v)=>[lerp(-.056,.056,u),lerp(.005,.031,v),z-.0006],tex(256,64,(x,w,h_)=>{x.fillStyle='#dfe5e9';x.fillRect(0,0,w,h_);x.strokeStyle='#8a949c';x.lineWidth=3;for(let i=0;i<8;i++){x.beginPath();x.moveTo(8,h_*(.12+i*.11));x.lineTo(w-8,h_*(.12+i*.11));x.stroke()}}),g,4,2);
  const B=V(-.066,h-.002,z+.018);neckTo(m,B,B.clone().add(V(-.002,.022,-.001)),B.clone().add(V(-.014,.040,0)),.0100,.0098,steel('gun'));hosel(m,B.clone().add(V(-.014,.040,0)),.014,.0098,steel('gun'));return m}
 let shaftT={};
-function buildClubs(){for(const k in MOD){head.remove(MOD[k].g);MOD[k].g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});delete MOD[k]}
+const FAM={wood:['DR','3W','HY'],iron:['5I','7I','8I','9I'],wedge:['PW','SW'],putt:['PT']};
+function buildClubs(fam){const has=k=>fam.includes(k);for(const f of fam)for(const k of FAM[f]){if(!MOD[k])continue;head.remove(MOD[k].g);MOD[k].g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map)o.material.map.dispose()});delete MOD[k]}
  const E=cfg.eq,WD={max:[1.06,1.07,.95,1.5,.86],std:[1,1,1,0,.95],low:[.925,.89,1.05,-1,1]}[E.wood]||[1,1,1,0,.95];
- for(const[id,W_,b_,h_,l_,n_]of[['DR',.094,.148,.094,10.5,.026],['3W',.081,.108,.067,15,.032],['HY',.071,.070,.058,19,.038]])wood(id,E.wood,{W:W_*WD[0],back:b_*WD[1],h:h_*WD[2],loft:l_+WD[3],sq:WD[4],neck:n_});
+ if(has('wood'))for(const[id,W_,b_,h_,l_,n_]of[['DR',.094,.148,.094,10.5,.026],['3W',.081,.108,.067,15,.032],['HY',.071,.070,.058,19,.038]])wood(id,E.wood,{W:W_*WD[0],back:b_*WD[1],h:h_*WD[2],loft:l_+WD[3],sq:WD[4],neck:n_});
  const I={pd:[1.05,1.02,1.28,.0125],cav:[1,1,1,.0088],blade:[.94,.965,.66,.0056]}[E.iron]||[1,1,1,.0088],im=E.iron==='blade'?'mirror':'satin';
- for(const[id,l_,n_,t_,e_,s_,k_]of[['5I',24,.140,.080,.045,.028,.046],['7I',32,.137,.086,.046,.030,.048],['8I',36,.135,.089,.047,.031,.049],['9I',40,.133,.092,.047,.032,.050]])iron(id,E.iron==='pd'||E.iron==='blade'?E.iron:'cav',{loft:l_,len:n_*I[0],toe:t_*I[1],heel:e_,sole:s_*I[2],mat:im,tl:I[3],neck:k_,face:['#d3dae0','#59646d'],n:id[0]});
+ if(has('iron'))for(const[id,l_,n_,t_,e_,s_,k_]of[['5I',24,.140,.080,.045,.028,.046],['7I',32,.137,.086,.046,.030,.048],['8I',36,.135,.089,.047,.031,.049],['9I',40,.133,.092,.047,.032,.050]])iron(id,E.iron==='pd'||E.iron==='blade'?E.iron:'cav',{loft:l_,len:n_*I[0],toe:t_*I[1],heel:e_,sole:s_*I[2],mat:im,tl:I[3],neck:k_,face:['#d3dae0','#59646d'],n:id[0]});
  const ru=E.wedge==='rust',wm=ru?'rust':'satin',wf=ru?['#d2bfb1','#3a2a20',0,1]:['#ccd4da','#4c565f',0,1];
- iron('PW','wedge',{loft:45,len:.134,toe:.099,heel:.048,sole:.034,mat:wm,tl:.0082,rt:.32,neck:.052,face:wf,n:'P'});iron('SW','wedge',{loft:54,len:.138,toe:.112,heel:.047,sole:.041,mat:wm,tl:.0082,rt:.36,neck:.052,face:wf,n:'S'});
- (E.putt==='blade'?putterB:putter)('PT');
- for(const k in MOD){MOD[k].g.visible=false;head.add(MOD[k].g)}
- const bl=c=>paint(tex(8,256,(x,w,h)=>{x.fillStyle=c;x.fillRect(0,0,w,h);x.fillStyle='#c5ced4';x.fillRect(0,h*.17,w,h*.012);x.fillRect(0,h*.28,w,h*.006)}),{shininess:80,specular:'#c9d4dc'});for(const k in shaftT)shaftT[k].map.dispose();
+ if(has('wedge')){iron('PW','wedge',{loft:45,len:.134,toe:.099,heel:.048,sole:.034,mat:wm,tl:.0082,rt:.32,neck:.052,face:wf,n:'P'});iron('SW','wedge',{loft:54,len:.138,toe:.112,heel:.047,sole:.041,mat:wm,tl:.0082,rt:.36,neck:.052,face:wf,n:'S'})}
+ if(has('putt'))(E.putt==='blade'?putterB:putter)('PT');
+ for(const k in MOD)if(!MOD[k].g.parent){MOD[k].g.visible=false;head.add(MOD[k].g)}
+ if(shaftT.steel)return;
+ const bl=c=>paint(tex(8,256,(x,w,h)=>{x.fillStyle=c;x.fillRect(0,0,w,h);x.fillStyle='#c5ced4';x.fillRect(0,h*.17,w,h*.012);x.fillRect(0,h*.28,w,h*.006)}),{shininess:80,specular:'#c9d4dc'});
  shaftT={steel:new T.MeshMatcapMaterial({matcap:MC.mirror,map:tex(8,256,(x,w,h)=>{x.fillStyle='#d5dde3';x.fillRect(0,0,w,h);for(let i=0;i<10;i++){const y=h*(.26+i*.068);x.fillStyle='#7f8d98';x.fillRect(0,y,w,2);x.fillStyle='#ffffff';x.fillRect(0,y+2,w,3)}})}),graph:bl('#171b1f'),black:bl('#1d2226')}}
 /* vuelve a montar palos y ropa cuando algo cambia */
-let setN='';const look_=()=>JSON.stringify([cfg.eq,cfg.ch]);
-function refit(){const k=look_();if(k===setN)return;setN=k;for(const q in cfg.eq)Golf.equip(q,cfg.eq[q]);tbKey_=1;buildClubs();buildMan()}
+let setN='';const famN={};const look_=()=>JSON.stringify([cfg.eq,cfg.ch]);
+function refit(){const k=look_();if(k===setN)return;setN=k;for(const q in cfg.eq)Golf.equip(q,cfg.eq[q]);tbKey_=1;const f=Object.keys(FAM).filter(q=>famN[q]!==cfg.eq[q]);f.forEach(q=>famN[q]=cfg.eq[q]);if(f.length)buildClubs(f);const m=JSON.stringify(cfg.ch);if(m!==famN.ch){famN.ch=m;buildMan()}}
 let tbKey_=0;refit();
 let thMax=.5,bpos_=0,bpV=0,arcT=-9; /* posición de la bola elegida y la que se ve, que llega con suavidad */
 const cQ=new T.Quaternion(),cR=new T.Quaternion();
