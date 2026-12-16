@@ -1062,7 +1062,7 @@ function audio(){if(!cfg.snd&&!cfg.mus)return;try{if(!AC){AC=new(window.AudioCon
  const s=AC.createBufferSource();s.buffer=nz;s.loop=true;whF=AC.createBiquadFilter();whF.type='bandpass';whF.Q.value=1.1;wh=AC.createGain();wh.gain.value=0;s.connect(whF).connect(wh).connect(AC.destination);s.start()}if(AC.state!=='running')AC.resume();music()}catch(e){}}
 const on=()=>AC&&cfg.snd&&AC.state==='running';
 /* Banda sonora: cuatro temas en bucle que se van turnando cada dos vueltas. Más presente en el menú y por debajo al jugar */
-const SONG=[{id:'mS0',t:'Tiger on the Woods (crashed)',s:0.09,e:19.6,L:20},{id:'mS1',t:'Nokie Golf Song',s:0,e:18.28,L:20},{id:'mS2',t:'Mickelson touching your Daughter',s:0,e:31.74,L:20},{id:'mS3',t:'Roque Rage',s:0.41,e:19.85,L:20}];
+const SONG=[{id:'mS1',t:'Nokie Golf Song',s:0,e:18.28,L:20},{id:'mS0',t:'Tiger on the Woods (crashed)',s:0.09,e:19.6,L:20},{id:'mS3',t:'Roque Rage',s:0.41,e:19.85,L:20},{id:'mS2',t:'Mickelson touching your Daughter',s:0,e:31.74,L:20}];
 let mG=null,mN=0,mS_=null,mEnd=0,mBusy=0,mLv=-1;
 const songUI=()=>document.querySelectorAll('.song').forEach(q=>{q.textContent='♪ '+SONG[mN].t;q.hidden=!cfg.mus&&q.id==='mNow'});
 async function music(skip,pl){songUI();if(!AC||mBusy)return;if(!cfg.mus){if(mS_){const o=mS_;mS_=null;o.g.gain.setTargetAtTime(0,AC.currentTime,.12);o.s.stop(AC.currentTime+.8)}return}if(mS_&&!skip)return;

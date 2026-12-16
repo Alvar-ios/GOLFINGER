@@ -27,4 +27,4 @@ y abre `http://localhost:8000`.
 - Relieve y contornos a partir de MDT05 y PNOA, CC BY 4.0 scne.es.
 - Tipografías Lilita One y Nunito, licencia SIL OFL 1.1.
 - three.js, licencia MIT.
-- Música: Tiger on the Woods (crashed), Nokie Golf Song, Mickelson touching your Daughter y Roque Rage.
+- Música: Nokie Golf Song, Tiger on the Woods (crashed), Roque Rage y Mickelson touching your Daughter.
