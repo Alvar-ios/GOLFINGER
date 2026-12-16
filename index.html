@@ -4,6 +4,10 @@
 <title>Golfinger</title>
 <meta name="description" content="Golfinger, un juego de golf en 3D con estilo cartoon. Juega los hoyos 10 a 18 del Centro Nacional de Golf de Madrid con el dedo o el ratón.">
 <meta name="theme-color" content="#8fd8f5">
+<link rel="canonical" href="https://golfinger.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:title" content="Golfinger"><meta property="og:description" content="Golf con un dedo: hoyos 10 a 18 del Centro Nacional. ¿En cuántos golpes los haces?">
+<meta property="og:url" content="https://golfinger.vercel.app/"><meta property="og:image" content="https://golfinger.vercel.app/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <style>
 /* Tipografías dentro del archivo: Lilita One y Nunito (licencia SIL OFL 1.1). Así no dependen de ningún servidor */
@@ -1302,7 +1306,7 @@ async function drawCard(){const R=cfg.last;if(!R)return;await fonts;const c=pain
 function openCard(v){if(!cfg.last)return;kView=v;$('tjM').textContent=v?'Cerrar':'Menú';$('tjA').hidden=!!v;$('tjN').value=cfg.nom||'';$('tjT').textContent='';drawCard();body.add('rd','tj');if(!v){$('toast').classList.remove('on');[523,659,784,1047,1319].forEach((f,i)=>tone(f,f,.5,.07,'triangle',.09*i));if(!calm)confetti()}}
 const closeCard=()=>body.remove('rd','tj');
 /* compartir: hoja del móvil si la hay; si no, guardar la imagen desde Claude o desde el navegador */
-async function shareCard(){const R=cfg.last,[t,d]=kTot(R),q=kBlob||await new Promise(y=>paintCard(R).toBlob(y,'image/png')),fn=`golfinger-${t}-golpes.png`,m=`${t} golpes (${d?toPar(d):'par'}) en los segundos nueve del Centro Nacional, en Golfinger. ¿Me ganas?`,say=x=>$('tjT').textContent=x;say('');
+async function shareCard(){const R=cfg.last,[t,d]=kTot(R),q=kBlob||await new Promise(y=>paintCard(R).toBlob(y,'image/png')),fn=`golfinger-${t}-golpes.png`,m=`${t} golpes (${d?toPar(d):'par'}) en los segundos nueve del Centro Nacional, en Golfinger. ¿Me ganas? https://golfinger.vercel.app`,say=x=>$('tjT').textContent=x;say('');
  try{const f=new File([q],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:m});return}}catch(e){if(e&&e.name==='AbortError')return}
  if(DL){try{await DL.save({filename:fn,data:q});say('Imagen lista. Ya puedes mandarla a quien quieras.');return}catch(e){if(e&&e.code==='declined')return}}
  else if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(q);a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say('Imagen guardada. Ya puedes mandarla a quien quieras.');return}

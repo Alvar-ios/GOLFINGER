@@ -1,5 +1,7 @@
 # Golfinger
 
+Se juega en https://golfinger.vercel.app
+
 Juego de golf en 3D para el navegador, con estilo cartoon. Se lleva el palo atrás y se barre a través de la bola, con el dedo o con el ratón.
 
 - Hoyos 10 a 18 del Centro Nacional de Golf de Madrid, sueltos o seguidos con tarjeta para compartir.
