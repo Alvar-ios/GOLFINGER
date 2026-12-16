@@ -1,0 +1,26 @@
+# Golfinger
+
+Juego de golf en 3D para el navegador, con estilo cartoon. Se lleva el palo atrás y se barre a través de la bola, con el dedo o con el ratón.
+
+- Hoyos 10 a 18 del Centro Nacional de Golf de Madrid, sueltos o seguidos con tarjeta para compartir.
+- Práctica de campo, chip y putt.
+- Viento por vuelta, spin, impacto en la cara del palo, chuletas y piques.
+
+## Cómo está hecho
+
+Todo el juego está en `index.html`: física, terreno, tipografías y música. No hay que compilar nada. Solo carga three.js desde jsDelivr.
+
+Para probarlo en local:
+
+```
+python3 -m http.server 8000
+```
+
+y abre `http://localhost:8000`.
+
+## Créditos
+
+- Relieve y contornos a partir de MDT05 y PNOA, CC BY 4.0 scne.es.
+- Tipografías Lilita One y Nunito, licencia SIL OFL 1.1.
+- three.js, licencia MIT.
+- Música: Tiger on the Woods (crashed) y Nokie Golf Song.
