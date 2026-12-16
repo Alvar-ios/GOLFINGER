@@ -8,6 +8,7 @@ Juego de golf en 3D para el navegador, con estilo cartoon. Se lleva el palo atr�
 - Práctica de campo, chip y putt.
 - Viento por vuelta, spin, impacto en la cara del palo, chuletas y piques.
 - Equipo a elegir: 3 tipos de maderas y de hierros, 2 de wedges y 2 de putter, cada uno con su física, y ropa personalizable.
+- Competir: grupos con tabla y partidas, tabla mundial y duelos por enlace. Mismo viento y mismas banderas para todos, y los golpes de los demás después de cada golpe.
 
 ## Cómo está hecho
 
