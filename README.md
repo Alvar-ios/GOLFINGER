@@ -7,6 +7,7 @@ Juego de golf en 3D para el navegador, con estilo cartoon. Se lleva el palo atr�
 - Hoyos 10 a 18 del Centro Nacional de Golf de Madrid, sueltos o seguidos con tarjeta para compartir.
 - Práctica de campo, chip y putt.
 - Viento por vuelta, spin, impacto en la cara del palo, chuletas y piques.
+- Equipo a elegir: 3 tipos de maderas y de hierros, 2 de wedges y 2 de putter, cada uno con su física, y ropa personalizable.
 
 ## Cómo está hecho
 
