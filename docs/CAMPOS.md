@@ -1,0 +1,143 @@
+# Golfinger · Cómo se crea un campo nuevo
+
+Este es el flujo de trabajo que se siguió para Pedreña (18 hoyos), con las lecciones aprendidas. El Centro Nacional se montó antes con un procedimiento parecido (también con ortofoto y relieve del IGN), pero este documento describe solo el de Pedreña, que es el que está completo en los scripts. Los scripts mencionados viven en `ref/pd/` (Pedreña) y `ref/g19/` (utilidades de descarga heredadas del Nacional) en la carpeta de trabajo de Claude; **no están en el repo de GitHub**, que solo contiene el `index.html` final. Para codesarrollar hay que copiarlos al repo (por ejemplo a `tools/`).
+
+## 0. Visión general
+
+```
+1. Datos de España (IGN)   → ortofoto PNOA + relieve MDT05 + LiDAR PNOA (vegetación)
+2. Datos de OpenStreetMap  → recorrido de cada hoyo, greens, tees, búnkeres, calles, agua, vías…
+3. Tarjeta oficial del club → par, hándicap, nombres y distancias por barras
+4. Script de construcción   → fusiona todo en una «tesela» (campoX.json): rejilla de 1 m
+5. Script de hoyos          → tees, línea de juego, cámara de vuelo → hoyosP.json
+6. Parche en el juego       → HOLES, CO, menús, Competir, mundial, handicap
+7. Base de datos Supabase   → migración con los nuevos hoyos, campos y valoración
+8. Pruebas                  → render de hoyos, rondas automáticas, ronda completa por la interfaz
+9. Publicación              → web.py → commit → push a main → Vercel
+```
+
+## 1. Qué es un «campo» dentro del juego
+
+- Un campo se divide en **teselas** (tiles): zonas rectangulares del mapa con su propia rejilla. Las teselas del Nacional son `A, B, C, D, E`; las de Pedreña son `P` (hoyos 1–7), `Q` (8–9) y `R` (10–18).
+- Cada tesela es un `<script type="application/json" id="campoX">` dentro de `index.html`. Se carga con `loadTile(k)` y se descomprime con `Golf.course(d, raw)`.
+- **Claves de hoyo**: Centro Nacional 1–18; Pedreña 101–118 (`hn(n) = n>100 ? n-100 : n` para mostrar). Si añades un campo nuevo, reserva otro bloque (por ejemplo 201–218).
+- **Códigos de recorrido**: `a` = hoyos 1–9, `b` = 10–18, `c` = los 18 (Nacional); `p`, `q`, `r` son lo mismo en Pedreña. En el cliente: mapa `CO`, `PED(c)`, `CMAP(campo, recorrido)`, `donde(c)`, `CP.cm` (campo), `CP.wm` (campo de la tabla mundial).
+- Un campo nuevo pide: teselas, claves de hoyo, códigos de recorrido, entradas en `CO`, y cambios en el menú, en Competir (filas Campo / Recorrido), en la tabla mundial, en «Nueva partida» y en las restricciones de la base de datos.
+
+## 2. Datos de partida
+
+### 2.1 Coordenadas
+Todo se trabaja en **ETRS89 / UTM 30N (EPSG:25830)**, en metros, con un **origen** fijo por campo. Para Pedreña: `E0 = 437900`, `N0 = 4809900`. En las teselas, `X` crece hacia el este y `F` hacia el norte, relativos al origen (`get2.py` y `build_p.py`).
+
+### 2.2 Ortofoto PNOA
+Se descarga por WMS del IGN a 4 píxeles por metro para cada tesela (`get2.py`, función `ortho` de `g19/get.py`). Sirve para **comprobar a ojo** todo lo que sale de OSM y para detectar lo que OSM no tiene (arena, zonas oscuras de árboles, tejados).
+
+### 2.3 Relieve (MDT05)
+Cobertura WCS del IGN `Elevacion25830_5` (rejilla de 5 m), guardada como `z.asc`. En `build_p.py` se interpola con `cv2.remap` (bicúbica) para obtener altura en cada metro.
+
+### 2.4 LiDAR de vegetación
+WMS `https://wms-mapa-lidar.idee.es/lidar`, capa `EL.GridCoverage`, a 2 px/m. Se resta el terreno para obtener el **dosel** (altura de copas), guardado como `vegP.npy`, `vegQ.npy`, `vegR.npy`. De aquí salen los árboles: es lo que hizo que los pinos de Pedreña tengan su tamaño real.
+
+### 2.5 OpenStreetMap
+`osm2.py` descarga y `feat2.json` guarda los elementos del campo con su tipo (`kind`): `hole` (recorrido de cada hoyo, con `ref` = número), `green`, `tee`, `bunker`, `fairway`, `water`, `road`, `building`, `course`. Es la fuente de formas, pero **no es fiable al 100 %**: hay calles sin mapear (la del hoyo 13 de Pedreña se dibujó a mano como una franja de 30 m), búnkeres de más y tees imprecisos.
+
+### 2.6 Tarjeta oficial del club
+De la web del club: par, hándicap, nombre de cada hoyo y distancias por barras. En `holes_p.py`/`build_p.py` están como diccionarios `PAR`, `HCP`, `NAME`, `CARD`. Si el club no tiene barras negras (Pedreña no las tiene), las **negras juegan desde las blancas** (la tabla mundial exige negras).
+
+## 3. Construir la tesela (`build_p.py <tile>`)
+
+Se ejecuta una vez por tesela (`python3 build_p.py P`, `Q`, `R`). Para cada una:
+
+1. **Superficies** (capas binarias a 1 m): calle (`fairway`), green, tee, búnker, agua, camino, límite del campo (`inb`) y zona especial interna (`in16`, solo hoyo 16 del Nacional).
+   - Se dibujan a partir de OSM con splines Catmull-Rom (`spl`, `fill`, `line`).
+   - Se **corrigen sobre la foto**: búnkeres detectados de más se filtran por forma y área; la arena que no está en OSM se detecta por color (claro y poco saturado dentro del campo).
+2. **Distancias con signo**: cada capa pasa a un mapa de distancia al borde (positivo dentro), suavizado, codificado en décimas de metro con offset 128 y **codificación diferencial**. Estas 8 capas son las que lee `Golf.course`.
+3. **Relieve** (`height`, `shape`, `flat`): se parte del MDT05 y se **suaviza o aplana** donde hace falta: greens con pendiente limitada, tees planos, búnkeres hundidos, orillas del agua. Se guarda como enteros de 16 bits ×0,002 m, también diferenciales en ambos ejes.
+4. **Árboles** (`blobs`): copas del LiDAR más zonas oscuras de la foto. En Pedreña se guardan como `[X, F, tamaño, 1]`; el 4.º valor marca los árboles «grandes». En el cliente, ~68 % se dibujan como **pinos** (tronco + 3 copas planas) y el resto como frondosas verdes oscuras.
+5. **Casas**: tejados rojos de la foto fuera del campo.
+6. **Salidas (tees)**: para cada hoyo y cada barra, se coloca el tee **sobre la línea del hoyo a la distancia de la tarjeta**. Si ese punto cae en árboles, fuera de límites, en un green o en un búnker (`ok(q)`), se empuja hacia delante hasta un sitio válido. Por eso algunas distancias del juego quedan por debajo de la tarjeta.
+7. **Salidas del script**: `campoX.json` (la tesela), `qX.npz` (capas intermedias), `metaX.json` (tees, centros de green, distancias reales) y `ovX.jpg` (superposición para revisar a ojo).
+
+### Revisión visual obligatoria
+Abre `ovX.jpg` y mira **cada hoyo**: ¿el green está donde la foto muestra el green?, ¿los búnkeres son búnkeres?, ¿el agua es agua?, ¿el tee está en un tee? Se hicieron varias rondas de corrección tras esta revisión (búnkeres falsos, tees sobre árboles, hoyo 14 con terreno brusco).
+
+## 4. Definir los hoyos (`holes_p.py`)
+
+Genera `hoyosP.json` con una entrada por hoyo (clave 101–118):
+
+- `tile`, `par`, `hcp`, `name`, `txt` (descripción de una o dos frases), `card` (distancias de la tarjeta), `tees` (cuatro posiciones: rojas, amarillas, blancas, negras), `gc` (centro del green).
+- `CL`: puntos de la **línea de juego**: se recorre el hoyo cada 20 m (desde 40 m del tee hasta 35 m antes del green) y cada punto se recoloca sobre el tramo de calle más cercano.
+- `fly`: puntos de la **cámara de presentación** (sobrevuelo) con su altura: desde detrás del tee hasta pasado el green.
+- `T`: duración del sobrevuelo (8,5 s en par 3, 12 s en par 4, 13,5 s en par 5, según `T_` en `holes_p.py`).
+
+## 5. Integrar en el juego (parche sobre `index.html`)
+
+Se trabaja con **parches en Python que parten de una copia versionada del HTML** (`vNN.html`) y escriben `index.html`, para poder rehacer el resultado desde cero. El de Pedreña 10–18 fue `patch37.py`. Cada parche usa una función `rep(a, b)` que **falla si el texto buscado no aparece exactamente una vez**.
+
+Un campo nuevo exige:
+
+1. Insertar la tesela (`<script type="application/json" id="campoX">`) y añadir su clave a la lista de carga (`hl.py` y la función `loadTile`).
+2. Insertar los hoyos en `HOLES` desde `hoyosP.json`, con `tile` correcto.
+3. Añadir las entradas de recorrido a `CO` (`hs`, `k`, `n`, `l`) y ajustar `PED`, `CMAP`, `hn`, `donde`, `parC`, `chipsH`.
+4. Menús: selector de campo (`#cv`), botones 1–9 / 10–18 / Los 18 / hoyo suelto.
+5. Competir: filas Campo y Recorrido en filtros, en «Nueva partida» (`newMatch`) y en el filtro de la tabla mundial (`filtW`).
+6. Tarjeta final y textos que dependan del campo (`pillT`, puntuación `score`/`parOf` con `CMAP`).
+7. Estilo del campo: árboles, color de hierba, fondo (colinas, globo, niebla) en `setZone`.
+
+## 6. Base de datos (Supabase, proyecto `drift-rush`, esquema `golf`)
+
+Migración con `apply_migration`:
+
+- Ampliar las restricciones de `hole` (1–18 y 101–118) y `course` (`a,b,c,p,q,r`) en `scores`, `rounds`, `matches`, `hstats`, etc.
+- Insertar en `golf.hole_info` el par y hándicap de cada hoyo nuevo.
+- Insertar en `golf.tees` el **Course Rating y Slope** por barras (Pedreña: amarillas 70,1/143, blancas 71,4/145; rojas 66,5/124 estimado). Los valores del Nacional son estimados. Estos datos alimentan el hándicap WHS.
+- Funciones que dependen del campo: `golf_board` (tabla mundial: solo campos enteros desde negras), `golf_hole`, `golf.net_sc`, `golf.hcp_hist`, `golf.stats`. Si un campo nuevo cambia el criterio de «campo entero», hay que tocarlas.
+- Las funciones públicas `golf_*` son `SECURITY DEFINER` con permiso para `anon`; el esquema `golf` es privado. **No tocar las tablas de Drift Rush ni PalomApp** que viven en el mismo proyecto.
+
+## 7. Pruebas (`/home/claude/golf/*.py`, con Playwright)
+
+| Prueba | Qué hace |
+|---|---|
+| `node --check` del script principal | Sintaxis tras cada parche. |
+| `hl.py` + `p1.py <hoyos> <etiqueta>` | Carga las teselas y renderiza intro, tee y green de cada hoyo. Sin errores en consola. |
+| `n7.py <hoyos>` | Rondas automáticas: la bola debe completar los hoyos con 2–6 golpes razonables. |
+| `n19.py` / `n25.py` | Ronda completa por la interfaz hasta la tarjeta (`n25` = 18 hoyos). Se lanzan **en segundo plano**: tardan más de 120 s. |
+| `/tmp/pr_t.py` (ejemplo) | Prueba de base de datos con jugadores falsos: ronda, tabla mundial, `match_new` con el campo nuevo. Después se borran los jugadores de prueba con `golf_forget` y las partidas de prueba. |
+| `g5.py`, `mc_t.py`, `fr_t.py` | Formatos de grupo (Ryder, match, stroke), tarjetas de estado y flujo de amigos. |
+
+Criterio de aceptación: todos los hoyos se ven, se pueden jugar de tee a hoyo, la tarjeta final suma y el par total es el de la tarjeta del club (Pedreña: 35 + 35 = 70).
+
+## 8. Publicación
+
+```bash
+cd /home/claude/golf
+python3 web.py                      # convierte index.html en el sitio (../golfinger)
+cd ../golfinger
+git add -A && git commit -m "…" && git push origin main
+```
+
+Vercel despliega solo cada push a `main` (proyecto `golfinger`). **Comprueba el despliegue**: a veces tarda en arrancar. Una verificación fiable es descargar la web y buscar una cadena que solo exista en la versión nueva (¡no una que ya existiera!). Si no sale, un commit vacío fuerza el redespliegue.
+
+## 9. Lecciones aprendidas (trampas conocidas)
+
+- **OSM miente**: calles sin dibujar, búnkeres de más, tees descolocados. Revisar siempre sobre la ortofoto.
+- **Los árboles de la foto no bastan**: en Pedreña la foto daba árboles pequeños y claros. El LiDAR dio el tamaño real (pinos de 15–20 m con copa plana).
+- **La distancia de tarjeta no siempre cabe**: si por detrás del tee hay árboles, casas o fuera de límites, el tee se adelanta. Documentar las diferencias.
+- **Mismo par total que el club**: comprobar la suma 35 + 35 (o la que sea) antes de publicar.
+- **No usar `clipPath` con ids repetidos** en los emblemas SVG: en móvil, copias ocultas en la página rompían el recorte. Dibujar con geometría directa.
+- **Los iconos o textos de campo se repiten en varios sitios** (menú, Competir, mundial, nueva partida, tarjeta): busca todas las apariciones al cambiar nombres.
+- **Pruebas largas en segundo plano** y servidor local (`python3 -m http.server 8765`) que muere entre turnos: relanzarlo antes de probar.
+- **Rendimiento**: el archivo ya pesa unos 5 MB y cada tesela nueva lo aumenta. Medir el tiempo de carga en móvil antes de añadir más campos.
+
+## 10. Lista de comprobación para un campo nuevo
+
+- [ ] Origen UTM y recuadros de teselas definidos
+- [ ] Ortofoto, MDT05 y LiDAR descargados
+- [ ] OSM descargado y filtrado; huecos dibujados a mano
+- [ ] Tarjeta oficial (par, hándicap, nombres, distancias, barras disponibles)
+- [ ] `build` de cada tesela y revisión de `ov*.jpg` hoyo a hoyo
+- [ ] `holes` con tees, línea de juego y sobrevuelo
+- [ ] Parche del juego (HOLES, CO, menús, Competir, mundial, nueva partida)
+- [ ] Migración de base de datos (restricciones, `hole_info`, `tees` con CR/Slope)
+- [ ] Pruebas de render, rondas automáticas, ronda completa y base de datos
+- [ ] Publicar y verificar con una cadena exclusiva de la versión nueva
