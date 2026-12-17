@@ -718,12 +718,12 @@ const part=(g,m,p,ol)=>{const a=new T.Mesh(g,typeof m==='string'?toon(m):m);if(o
 
 /* Suelo: plano lejano + parche con relieve para los greens. Los dos pintan con el mismo shader en coordenadas de campo */
 const cpU={value:new T.Vector2(1e5,1e5)}; /* sitio del hoyo: ahí el suelo se recorta */
-const gU={xm:{value:window.NAVIDAD?1:0},cp:cpU,haze:{value:HAZE},tg:{value:[]},tee:{value:1},gr:{value:new T.Vector4(0,0,1,0)},bk:{value:new T.Vector4(0,0,1,0)}};
+const gU={xm:{value:window.NAVIDAD?1:0},hs:{value:0},cp:cpU,haze:{value:HAZE},tg:{value:[]},tee:{value:1},gr:{value:new T.Vector4(0,0,1,0)},bk:{value:new T.Vector4(0,0,1,0)}};
 const TG=[[50,-9,7],[100,13,9],[150,-12,11],[200,9,13],[250,-6,15]];
 gU.tg.value=TG.map(()=>new T.Vector4());
 const gMat=patch=>new T.ShaderMaterial({uniforms:gU,
  vertexShader:`varying vec2 w,sl;varying float d;${patch?'attribute vec2 slope;':''}void main(){w=vec2(position.x,-position.z);sl=${patch?'slope':'vec2(0.)'};vec4 m=modelViewMatrix*vec4(position,1.);d=-m.z;gl_Position=projectionMatrix*m;}`,
- fragmentShader:`precision highp float;varying vec2 w,sl;varying float d;uniform float tee;uniform vec3 haze;uniform vec4 tg[5],gr,bk;uniform vec2 cp;uniform float xm;
+ fragmentShader:`precision highp float;varying vec2 w,sl;varying float d;uniform float tee;uniform vec3 haze;uniform vec4 tg[5],gr,bk;uniform vec2 cp;uniform float xm,hs;
  float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
  float st(float x,float p){float a=abs(fract(x/p)-.5)*2.,e=max(fwidth(x/p)*2.,.01);return smoothstep(.5-e,.5+e,a);}
@@ -752,6 +752,7 @@ const gMat=patch=>new T.ShaderMaterial({uniforms:gU,
   float t=max(abs(w.x)-1.7,abs(w.y)-2.3);
   c=mix(c,mix(vec3(.53,.85,.36),vec3(.48,.81,.33),st(w.x+w.y,.5)),(1.-smoothstep(-.02,.02,t))*tee);
   c*=1.+.05*(n(w*9.)-.5)*(1.-smoothstep(3.,30.,d));
+  if(xm>.5&&hs>0.){float dr=n(w*.05)*.6+n(w*.21)*.3+n(w*1.1)*.1;vec3 S2=mix(vec3(.97,.98,1.),vec3(.80,.86,.95),smoothstep(.35,.8,dr))*(1.-.035*st(w.y,18.));c=mix(c,S2,hs*(1.-.55*smoothstep(.70,.80,n(w*.33)*.7+n(w*1.6)*.3)));}
   c=mix(c,haze,smoothstep(120.,620.,d)*.92);
   gl_FragColor=vec4(c,1.);}`});
 const plane=new T.Mesh(new T.PlaneGeometry(1600,1600).rotateX(-Math.PI/2),gMat(0));world.add(plane);
@@ -776,7 +777,7 @@ if(XM){const N=900,p=new Float32Array(N*3),sp=new Float32Array(N);for(let i=0;i<
  const m=new T.Points(g,new T.ShaderMaterial({uniforms:snowU,transparent:true,depthWrite:false,fog:false,
   vertexShader:'attribute float sp;uniform float time,pr;uniform vec3 bx;varying float a;void main(){vec3 o=position+vec3(sin(time*.7*sp+position.y)*1.1,-time*1.5*sp,cos(time*.5*sp+position.x)*.8);vec3 q=mod(o-cameraPosition,bx)-bx*.5+cameraPosition;vec4 m=viewMatrix*vec4(q,1.);float d=-m.z;gl_PointSize=clamp(5.*sp*28./max(d,.5),1.2,6.5)*pr;a=smoothstep(.3,2.,d)*(1.-smoothstep(20.,31.,d));gl_Position=projectionMatrix*m;}',
   fragmentShader:'varying float a;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(1.,1.,1.,a*.92*(1.-smoothstep(.22,.5,r)));}'}));m.frustumCulled=false;m.renderOrder=5;scene.add(m)}
-function xmTick(){snowU.time.value=clock;snowU.pr.value=ren.getPixelRatio();for(const[m,p]of XL)m.color.setScalar(.35+.65*(.5+.5*Math.sin(clock*2.4+p)))}
+function xmTick(){gU.hs.value=lerp(gU.hs.value,document.body.classList.contains('menu')?1:0,.08);snowU.time.value=clock;snowU.pr.value=ren.getPixelRatio();for(const[m,p]of XL)m.color.setScalar(.35+.65*(.5+.5*Math.sin(clock*2.4+p)))}
 if(XM){const L=document.createElement('div');L.id='xmL';L.setAttribute('aria-hidden','true');$('menu').prepend(L);const C=['#ff3b3b','#ffd23f','#3fd16b','#3fa8ff','#ff7ad9'];
  const draw=()=>{const W=innerWidth,n=Math.max(2,Math.round(W/190)),sg=W/n,s=15;let w='',b='',k=0;
   for(let i=0;i<n;i++){const x0=i*sg;w+=`M${x0.toFixed(1)} 1Q${(x0+sg/2).toFixed(1)} ${1+2*s} ${(x0+sg).toFixed(1)} 1`;const m=Math.max(3,Math.round(sg/36));
@@ -821,14 +822,14 @@ function layout(){signs.forEach((s,i)=>{const f=cfg.unit==='m'?s.t[0]:s.t[0]*YD;
  const x=s.c.getContext('2d');x.fillStyle=INK;x.fillRect(0,0,256,128);x.fillStyle='#fffdf6';x.fillRect(9,9,238,110);x.fillStyle=INK;x.font='84px "Lilita One",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s.t[0],128,70);s.tx.needsUpdate=true})}
 
 /* Hierba que se aparta al paso del palo */
-const bU={head:{value:V(9,9,9)},time:{value:0},len:{value:1},dry:{value:0},sn:{value:0},sl:{value:new T.Vector2()},wd:{value:new T.Vector2()},dv:{value:Array.from({length:6},()=>new T.Vector4(0,0,0,0))}};
+const bU={head:{value:V(9,9,9)},time:{value:0},len:{value:1},dry:{value:0},sn:{value:0},hs:gU.hs,sl:{value:new T.Vector2()},wd:{value:new T.Vector2()},dv:{value:Array.from({length:6},()=>new T.Vector4(0,0,0,0))}};
 {const N=5200,pos=[],off=[],hue=[];for(let i=0;i<N;i++){const r=.07+Math.sqrt(rnd())*2.5,a=rnd()*6.283,x=Math.cos(a)*r,z=Math.sin(a)*r,h=.02+rnd()*.035,w=.006+rnd()*.005,q=rnd()*3.14,cx=Math.cos(q)*w,cz=Math.sin(q)*w,c=rnd();
  for(const[p,y,e]of[[-1,0,1],[1,0,1],[0,h,0]]){pos.push(cx*p*e,y,cz*p*e);off.push(x,z);hue.push(c)}}
 const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('off',new T.Float32BufferAttribute(off,2));g.setAttribute('hue',new T.Float32BufferAttribute(hue,1));
-const m=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,uniforms:bU,vertexShader:`uniform vec2 wd;uniform vec4 dv[6];attribute vec2 off;attribute float hue;uniform vec3 head;uniform float time,len,dry,sn;uniform vec2 sl;varying vec3 c;
+const m=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,uniforms:bU,vertexShader:`uniform vec2 wd;uniform vec4 dv[6];attribute vec2 off;attribute float hue;uniform vec3 head;uniform float time,len,dry,sn,hs;uniform vec2 sl;varying vec3 c;
  void main(){vec3 p=position;p.y*=len;for(int i=0;i<6;i++){vec2 e=(off-dv[i].xy)/max(dv[i].zw,1e-4);p.y*=smoothstep(.82,1.15,length(e)+step(dv[i].z,0.)*9.);}float k=p.y*18.;p.xz+=off;p.x+=k*.006*sin(time*1.7+off.x*5.+off.y*3.);p.xz+=k*wd*(.75+.45*sin(time*(2.2+60.*length(wd))+off.x*2.6+off.y*3.4));
  vec2 d=p.xz-head.xz;float q=length(d);float f=(1.-smoothstep(.03,.17,q))*(1.-smoothstep(.04,.16,head.y));p.xz+=normalize(d+1e-4)*f*k*.055;p.y*=(1.-.6*f)*(1.-smoothstep(1.5,2.55,length(off)));p.y+=dot(off,sl);
- c=mix(vec3(.36,.70,.26),vec3(.62,.92,.40),clamp(hue*.6+k*.5,0.,1.));c=mix(c,mix(vec3(.50,.56,.22),vec3(.93,.83,.45),clamp(hue*.7+k*.4,0.,1.)),dry);c=mix(c,vec3(.93,.96,1.)*(.88+.12*hue),sn);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,fragmentShader:'varying vec3 c;void main(){gl_FragColor=vec4(c,1.);}'}));m.frustumCulled=false;scene.add(m)}
+ c=mix(vec3(.36,.70,.26),vec3(.62,.92,.40),clamp(hue*.6+k*.5,0.,1.));c=mix(c,mix(vec3(.50,.56,.22),vec3(.93,.83,.45),clamp(hue*.7+k*.4,0.,1.)),dry);c=mix(c,vec3(.93,.96,1.)*(.88+.12*hue),max(sn,hs));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,fragmentShader:'varying vec3 c;void main(){gl_FragColor=vec4(c,1.);}'}));m.frustumCulled=false;scene.add(m)}
 
 /* Guías del suelo */
 const flat=(g,c,o=1)=>{const m=new T.Mesh(g,new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false}));m.rotation.x=-Math.PI/2;return m};
@@ -1121,10 +1122,11 @@ function audio(){if(!cfg.snd&&!cfg.mus)return;try{if(!AC){AC=new(window.AudioCon
 const on=()=>AC&&cfg.snd&&AC.state==='running';
 /* Banda sonora: cuatro temas en bucle que se van turnando cada dos vueltas. Más presente en el menú y por debajo al jugar */
 const SONG=[{id:'mS1',t:'Nokie Golf Song',s:0,e:18.28,L:20},{id:'mS0',t:'Tiger on the Woods (crashed)',s:0.09,e:19.6,L:20},{id:'mS3',t:'Roque Rage',s:0.41,e:19.85,L:20},{id:'mS2',t:'Mickelson touching your Daughter',s:0,e:31.74,L:20}];
+if(window.NAVIDAD)SONG.splice(0,SONG.length,{u:'navidad/villancico0.m4a',t:'Jingle Balls',s:0,e:99,L:20},{u:'navidad/villancico1.m4a',t:'We Wish You a Merry Birdie',s:0,e:99,L:20},{u:'navidad/villancico2.m4a',t:'Deck the Greens',s:0,e:99,L:20});
 let mG=null,mN=0,mS_=null,mEnd=0,mBusy=0,mLv=-1;
 const songUI=()=>document.querySelectorAll('.song').forEach(q=>{q.textContent='♪ '+SONG[mN].t;q.hidden=!cfg.mus&&q.id==='mNow'});
 async function music(skip,pl){songUI();if(!AC||mBusy)return;if(!cfg.mus){if(mS_){const o=mS_;mS_=null;o.g.gain.setTargetAtTime(0,AC.currentTime,.12);o.s.stop(AC.currentTime+.8)}return}if(mS_&&!skip)return;
- mBusy=1;try{const q=SONG[mN];if(!q.b){const t=atob($(q.id).textContent),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);q.b=await new Promise((y,n)=>AC.decodeAudioData(u.buffer,y,n));q.L=Math.min(q.e,q.b.duration)-q.s}
+ mBusy=1;try{const q=SONG[mN];if(!q.b){let ab;if(q.u)ab=await(await fetch(q.u)).arrayBuffer();else{const t=atob($(q.id).textContent),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);ab=u.buffer}q.b=await new Promise((y,n)=>AC.decodeAudioData(ab,y,n));q.L=Math.min(q.e,q.b.duration)-q.s}
   if(!cfg.mus)return;if(!mG){mG=AC.createGain();mG.gain.value=.0001;mG.connect(AC.destination);mLv=-1}
   const n=AC.currentTime,o=mS_,c=AC.createBufferSource(),g=AC.createGain(),X=o?XF:.9;c.buffer=q.b;g.gain.setValueAtTime(0,n);g.gain.setValueCurveAtTime(cvF(1),n,X);c.connect(g).connect(mG);c.start(n,q.s,q.L);
   if(o){const v0=o.g.gain.value,G=o.g.gain;(G.cancelAndHoldAtTime||G.cancelScheduledValues).call(G,n);G.setValueCurveAtTime(cvF(0).map(x=>x*v0),n,XF);o.s.stop(n+XF+.1)}mS_={s:c,g,end:n+q.L,pl:pl||1}}catch(e){}finally{mBusy=0}}
