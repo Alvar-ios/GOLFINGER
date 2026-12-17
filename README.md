@@ -4,7 +4,7 @@ Se juega en https://golfinger.vercel.app
 
 Juego de golf en 3D para el navegador, con estilo cartoon. Se lleva el palo atrás y se barre a través de la bola, con el dedo o con el ratón.
 
-- Los 18 hoyos del Centro Nacional de Golf de Madrid, sueltos o seguidos con tarjeta para compartir.
+- Los 18 hoyos del Centro Nacional de Golf de Madrid y los nueve primeros del Real Golf de Pedreña, sueltos o seguidos con tarjeta para compartir.
 - Práctica de campo, chip y putt.
 - Viento por vuelta, spin, impacto en la cara del palo, chuletas y piques.
 - Equipo a elegir: 3 tipos de maderas y de hierros, 2 de wedges y 2 de putter, cada uno con su física, y ropa personalizable.
