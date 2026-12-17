@@ -1140,7 +1140,7 @@ function audio(){if(!cfg.snd&&!cfg.mus)return;try{if(!AC){AC=new(window.AudioCon
 const on=()=>AC&&cfg.snd&&AC.state==='running';
 /* Banda sonora: cuatro temas en bucle que se van turnando cada dos vueltas. Más presente en el menú y por debajo al jugar */
 const SONG=[{id:'mS1',t:'Nokie Golf Song',s:0,e:18.28,L:20},{id:'mS0',t:'Tiger on the Woods (crashed)',s:0.09,e:19.6,L:20},{id:'mS3',t:'Roque Rage',s:0.41,e:19.85,L:20},{id:'mS2',t:'Mickelson touching your Daughter',s:0,e:31.74,L:20}];
-const SONG0=SONG.slice();if(window.NAVIDAD)SONG.splice(0,SONG.length,{u:'navidad/villancico0.m4a',t:'Jingle Balls',s:0,e:99,L:20},{u:'navidad/villancico1.m4a',t:'We Wish You a Merry Birdie',s:0,e:99,L:20},{u:'navidad/villancico2.m4a',t:'Deck the Greens',s:0,e:99,L:20});
+const SONG0=SONG.slice();if(window.NAVIDAD)SONG.splice(0,SONG.length,{u:'navidad/happy-christmasters.m4a',t:'Happy Christmasters',s:0,e:111,L:110},{u:'navidad/villancico0.m4a',t:'Jingle Balls',s:0,e:99,L:20},{u:'navidad/villancico1.m4a',t:'We Wish You a Merry Birdie',s:0,e:99,L:20},{u:'navidad/villancico2.m4a',t:'Deck the Greens',s:0,e:99,L:20});
 let mG=null,mN=0,mS_=null,mEnd=0,mBusy=0,mLv=-1;
 const songUI=()=>document.querySelectorAll('.song').forEach(q=>{q.textContent='♪ '+SONG[mN].t;q.hidden=!cfg.mus&&q.id==='mNow'});
 async function music(skip,pl){songUI();if(!AC||mBusy)return;if(!cfg.mus){if(mS_){const o=mS_;mS_=null;o.g.gain.setTargetAtTime(0,AC.currentTime,.12);o.s.stop(AC.currentTime+.8)}return}if(mS_&&!skip)return;
