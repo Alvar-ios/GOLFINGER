@@ -777,7 +777,22 @@ if(XM){const N=900,p=new Float32Array(N*3),sp=new Float32Array(N);for(let i=0;i<
  const m=new T.Points(g,new T.ShaderMaterial({uniforms:snowU,transparent:true,depthWrite:false,fog:false,
   vertexShader:'attribute float sp;uniform float time,pr;uniform vec3 bx;varying float a;void main(){vec3 o=position+vec3(sin(time*.7*sp+position.y)*1.1,-time*1.5*sp,cos(time*.5*sp+position.x)*.8);vec3 q=mod(o-cameraPosition,bx)-bx*.5+cameraPosition;vec4 m=viewMatrix*vec4(q,1.);float d=-m.z;gl_PointSize=clamp(5.*sp*28./max(d,.5),1.2,6.5)*pr;a=smoothstep(.3,2.,d)*(1.-smoothstep(20.,31.,d));gl_Position=projectionMatrix*m;}',
   fragmentShader:'varying float a;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(1.,1.,1.,a*.92*(1.-smoothstep(.22,.5,r)));}'}));m.frustumCulled=false;m.renderOrder=5;scene.add(m)}
-function xmTick(){gU.hs.value=lerp(gU.hs.value,document.body.classList.contains('menu')?1:0,.08);snowU.time.value=clock;snowU.pr.value=ren.getPixelRatio();for(const[m,p]of XL)m.color.setScalar(.35+.65*(.5+.5*Math.sin(clock*2.4+p)))}
+/* trineo de Papá Noel con renos, en lugar del globo (se ve de fondo) */
+let SLG=null;const SLL=[];
+function xmSleigh(){for(const c of balloon.children)c.visible=false;const g=new T.Group(),R='#d8343a',Au='#ffc93c',Br='#8b5a35',ol=.12;
+ const P=(geo,c,x,y,z,sx=1,sy=1,sz=1,p=g)=>{const m=part(geo,c,p,ol);m.position.set(x,y,z);m.scale.set(sx,sy,sz);return m};
+ const B=new T.BoxGeometry(1,1,1),S=new T.SphereGeometry(1,14,10),Cy=new T.CylinderGeometry(1,1,1,14);
+ P(B,R,0,0,0,5,1.9,2.6);P(B,R,-2.3,1.3,0,1,2.4,2.6);const cu=P(Cy,R,2.5,.55,0,.95,2.6,.95);cu.rotation.x=Math.PI/2;P(B,Au,0,1,0,5.2,.28,2.75);
+ for(const z of[-1.1,1.1]){P(B,Au,.2,-1.45,z,6.4,.25,.25);const k=P(new T.TorusGeometry(.6,.13,6,12,Math.PI),Au,3.4,-.85,z);k.rotation.z=-Math.PI/2;P(B,Au,-1.6,-1.05,z,.22,.8,.22);P(B,Au,1.6,-1.05,z,.22,.8,.22)}
+ P(S,'#8a5a3c',-1.6,1.9,0,1.15,1.05,1.05);P(S,R,-.3,1.8,0,1.05,1.1,1);P(S,'#f3b98c',-.15,3.05,0,.55,.55,.55);P(S,'#fffdf6',.15,2.75,0,.45,.5,.5);
+ const h=P(new T.ConeGeometry(.55,1.2,12),R,-.25,3.75,0);h.rotation.z=.35;P(S,'#fffdf6',-.5,4.35,0,.2,.2,.2);P(B,'#fffdf6',-.2,3.4,0,1.2,.22,1.2);
+ for(let i=0;i<3;i++){const r=new T.Group();g.add(r);r.position.set(7+i*4.4,.9+i*.35,0);
+  P(S,Br,0,0,0,1.5,.7,.62,r);P(S,Br,1.35,.85,0,.42,.42,.4,r);P(S,'#6b4026',1.75,.72,0,.26,.2,.2,r);P(B,Br,1.0,.45,0,.5,.8,.3,r);P(S,'#fffdf6',-1.45,.15,0,.22,.22,.22,r);
+  for(const z of[-.18,.18]){const a=P(B,'#5a3a24',1.25,1.55,z,.1,.8,.1,r);a.rotation.z=-.4;const a2=P(B,'#5a3a24',1.45,1.75,z,.45,.08,.08,r);a2.rotation.z=.5}
+  for(const[x,z]of[[.8,-.3],[.8,.3],[-.8,-.3],[-.8,.3]]){const L=new T.Group();L.position.set(x,-.35,z);r.add(L);P(B,Br,0,-.55,0,.18,1.1,.18,L);SLL.push([L,x>0?0:Math.PI,i])}}
+ P(B,Au,7.6,1.35,0,12.5,.07,.07);
+ g.scale.setScalar(1.35);g.position.y=-6;balloon.add(g);SLG=g}
+function xmTick(){if(SLG){SLG.position.x=Math.sin(clock*.25)*7;SLG.rotation.z=Math.sin(clock*1.1)*.05;SLG.position.y=-6+Math.sin(clock*1.7)*.8;for(const[L,p,i]of SLL)L.rotation.z=Math.sin(clock*7+p+i*.9)*.6}gU.hs.value=lerp(gU.hs.value,document.body.classList.contains('menu')?1:0,.08);snowU.time.value=clock;snowU.pr.value=ren.getPixelRatio();for(const[m,p]of XL)m.color.setScalar(.35+.65*(.5+.5*Math.sin(clock*2.4+p)))}
 if(XM){const L=document.createElement('div');L.id='xmL';L.setAttribute('aria-hidden','true');$('menu').prepend(L);const C=['#ff3b3b','#ffd23f','#3fd16b','#3fa8ff','#ff7ad9'];
  const draw=()=>{const W=innerWidth,n=Math.max(2,Math.round(W/190)),sg=W/n,s=15;let w='',b='',k=0;
   for(let i=0;i<n;i++){const x0=i*sg;w+=`M${x0.toFixed(1)} 1Q${(x0+sg/2).toFixed(1)} ${1+2*s} ${(x0+sg).toFixed(1)} 1`;const m=Math.max(3,Math.round(sg/36));
@@ -807,7 +822,7 @@ const clouds=new T.Group();world.add(clouds);
 for(let i=0;i<9;i++){const c=new T.Group();for(let j=0;j<5;j++){const b=new T.Mesh(g,m);b.position.set((j-2)*13,(j%2)*5,rnd()*6);const s=10+6*Math.sin(j*1.1+.4);b.scale.set(s*1.25,s*.72,s);c.add(b)}c.position.set(-420+i*105+rnd()*40,105+rnd()*95,-420-rnd()*190);c.scale.setScalar(.7+rnd()*.7);clouds.add(c)}}
 const hills2=hills.clone(),clouds2=clouds.clone();hills2.rotation.y=clouds2.rotation.y=Math.PI;hills2.position.set(-60,4,40);clouds2.position.z=60;hills2.visible=clouds2.visible=false;const hills3=hills.clone(),hills4=hills.clone();hills3.rotation.y=Math.PI/2;hills4.rotation.y=-Math.PI/2;hills3.position.set(-20,4,0);hills4.position.set(90,4,0);hills3.visible=hills4.visible=false;world.add(hills2,clouds2,hills3,hills4);
 const balloon=new T.Group();world.add(balloon);
-{const b=part(new T.SphereGeometry(9,18,14),'#ff5a3c',balloon);b.scale.y=1.1;const s=part(new T.TorusGeometry(9.02,1.1,8,28),'#fffdf6',balloon);s.rotation.x=Math.PI/2;s.scale.z=1.6;part(new T.BoxGeometry(3,2.4,3),'#c98a4b',balloon).position.y=-15;balloon.position.set(-62,58,-250)}
+{const b=part(new T.SphereGeometry(9,18,14),'#ff5a3c',balloon);b.scale.y=1.1;const s=part(new T.TorusGeometry(9.02,1.1,8,28),'#fffdf6',balloon);s.rotation.x=Math.PI/2;s.scale.z=1.6;part(new T.BoxGeometry(3,2.4,3),'#c98a4b',balloon).position.y=-15;balloon.position.set(-62,58,-250)}if(XM)xmSleigh();
 
 /* Objetivos: green, bandera y cartel */
 /* bandera de tela: con viento se tiende y ondea, en calma cuelga del palo */
