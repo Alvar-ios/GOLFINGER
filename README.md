@@ -22,6 +22,10 @@ python3 -m http.server 8000
 
 y abre `http://localhost:8000`.
 
+## Desarrollo en equipo
+
+Guía de colaboración: [`docs/COLABORACION.md`](docs/COLABORACION.md). Físicas y swing: [`docs/FISICAS.md`](docs/FISICAS.md). Creación de campos: [`docs/CAMPOS.md`](docs/CAMPOS.md). Estructura de la base de datos: [`supabase/`](supabase/).
+
 ## Créditos
 
 - Relieve y contornos a partir de MDT05 y PNOA, CC BY 4.0 scne.es.

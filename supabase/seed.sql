@@ -1,0 +1,4 @@
+-- Datos de referencia (no son datos de usuarios)
+insert into golf.hole_info(hole,par,hcp) values (1,5,4),(2,4,10),(3,3,18),(4,4,6),(5,5,2),(6,4,12),(7,4,14),(8,4,8),(9,3,16),(10,5,3),(11,4,9),(12,4,5),(13,4,13),(14,3,17),(15,4,11),(16,5,1),(17,3,15),(18,4,7),(101,4,15),(102,3,9),(103,4,5),(104,4,1),(105,4,13),(106,4,3),(107,3,11),(108,4,7),(109,5,17),(110,3,16),(111,5,8),(112,3,18),(113,4,2),(114,4,12),(115,3,6),(116,5,14),(117,4,4),(118,4,10);
+insert into golf.tees(course,tee,cr,slope,est) values ('c','amarillas',68.5,106,true),('c','blancas',71.4,112,true),('c','negras',75.5,120,true),('c','rojas',62.8,95,true),('p','amarillas',70.1,143,false),('p','blancas',71.4,145,false),('p','negras',71.4,145,false),('p','rojas',66.5,124,true);
+insert into golf.conf(k,v) values ('salt', gen_random_uuid()::text) on conflict do nothing;  -- necesario para las funciones de límite de uso
