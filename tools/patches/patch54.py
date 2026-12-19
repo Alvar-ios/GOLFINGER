@@ -73,6 +73,9 @@ rep("#m3 #cv,#m3 #vs{display:none}",css+"#m3 #cv,#m3 #vs{display:none}")
 # ===== 4. lógica =====
 # musica
 rep("mS_.pl<2?music(1,mS_.pl+1):nextSong()","mS_.pl<(SONGB?1:2)?music(1,mS_.pl+1):nextSong()")
+rep("const SND=(f0,f1,d,g,ty='sine',at=0)=>{if(!on())return;","const LGH=()=>body.contains('menu')&&!$('m1').hidden&&!$('dv').classList.contains('on');const SND=(f0,f1,d,g,ty='sine',at=0)=>{if(!on()||!LGH())return;")
+rep("const TIK=(g,f)=>{if(!on()||!nz)return;","const TIK=(g,f)=>{if(!on()||!nz||!LGH())return;")
+rep("const v=S.ph==='menu'||S.ph==='intro'||S.ph==='end'?.50:.24;","const v=SONGB&&$('dv').classList.contains('on')?.95:S.ph==='menu'||S.ph==='intro'||S.ph==='end'?.50:.24;")
 rep("function music(skip,pl){","function music(skip,pl,fast){")
 rep("X=o?XF:.9","X=o?(fast?.45:XF):.9")
 rep("G.setValueCurveAtTime(cvF(0).map(x=>x*v0),n,XF);o.s.stop(n+XF+.1)","G.setValueCurveAtTime(cvF(0).map(x=>x*v0),n,fast?.45:XF);o.s.stop(n+(fast?.45:XF)+.1)")
