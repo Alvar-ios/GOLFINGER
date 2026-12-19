@@ -220,3 +220,11 @@ Un golpe completo con `bs = 1`, `sp = 1`, `path = 0`, `strike = 0` debe volar el
 - **Cubo**: 40 bolas. Baja con cada golpe y, vacío, se rellena con sonido de bolas cayendo.
 - **Aparato de datos**: total, carry, velocidad de bola, curva (desvío al caer respecto a la línea de salida) y smash factor = smash ideal del palo × velocidad de bola / velocidad que daría un contacto perfecto con esa potencia. Smash ideal: driver 1,48, M3 1,46, híbrido 1,43, H5 1,38, H7 1,33, H8 1,31, H9 1,28, PW 1,24, SW 1,12. Verde (pura) desde el 98,5 % del ideal, amarillo (buena) desde el 95 %.
 - **Chip**: la calle (`GR.chip.fw`) llega al green por delante; a 1,6 m de su borde hay semirough y fuera rough. El botón de mover abre la vista desde arriba para tocar dónde jugar; el sitio fija el lie. Pulsado otra vez da un sitio al azar.
+
+### 14b. Range: correcciones (patch52)
+- **Chuletas**: la bola vuelve siempre al mismo sitio; las chuletas se pisan unas a otras (se quitó la lógica de filas).
+- **Mira**: en el range el giro se limita a ±28° (`AIML=.49` rad), cubre todas las dianas pero no los árboles de los lados.
+- **Cenital del range**: el mapa ya no gira con la mira; está fijo al campo (centro a 126 m, 290 m de fondo). Tocar un punto fija un ángulo objetivo `S.mT` (absoluto, dentro de ±28°) y la mira se acerca con amortiguación (`damp(4.5)`), sin saltos.
+- **Bosque del fondo**: manchas de abetos por ruido (`fd`) desde `FOR=230` m, más ralos en el borde y más altos hacia dentro (hasta ~540 árboles). El último green pasó de 225 a 212 m (radio 15) para dejarle sitio.
+- **Expulsión**: si la bola está por detrás de `FOR` (en coordenadas de campo) y a menos de 9 m de altura, `bkHit()` congela la bola, suena `bokD` (audio incrustado, mp3 mono 80 kbps, 5,7 s), baja la música y se bloquean los toques. Al acabar el audio (o por temporizador si no hay sonido) `bkBoom()` explota la bola y, 1,15 s después, `menu()` y el aviso «¡elBokeron te ha expulsado del Range!». Un drive perfecto (236 m) llega; con el 93 % de la potencia (227 m) no.
+- **Cámara fija** (ajuste `cfg.fix`, «Cámara en el vuelo»): tras el golpe la cámara se queda a la altura de los ojos mirando hacia el campo (inclinación según palo) con 10° más de campo de visión, y la estela es más gruesa y se queda hasta el siguiente golpe. No afecta al putt.

@@ -32,3 +32,5 @@ Guía de colaboración: [`docs/COLABORACION.md`](docs/COLABORACION.md). Físicas
 - Tipografías Lilita One y Nunito, licencia SIL OFL 1.1.
 - three.js, licencia MIT.
 - Música: Nokie Golf Song, Tiger on the Woods (crashed), Roque Rage y Mickelson touching your Daughter.
+
+- Range: bosque al fondo; si la bola llega a los árboles, te expulsa elBokeron. Ajuste «Cámara en el vuelo» para ver la bola desde el jugador con estela.
