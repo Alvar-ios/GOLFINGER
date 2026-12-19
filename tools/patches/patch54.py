@@ -32,7 +32,7 @@ html=f'''<svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <div id="dvS"><div class="cd" id="cd">{hand}
   <div class="cw" id="cw"><div class="ct" id="ct"><div class="pp"></div><div class="tx"><h2>Contrato</h2><p class="yo">Yo, <b id="dvN">jugador</b>, acepto el reto imposible:</p><ul><li>18 hoyos seguidos</li><li>Salidas negras</li><li>Viento a tope</li><li>Swing real, sin ayudas</li></ul><p class="rk">Mi resultado cuenta para la clasificación mundial.</p><div class="cc" id="dvCh"><button type="button" data-c="c"></button><button type="button" data-c="r"></button></div><div class="fm">{pent}<div class="fb"><small>FIRMA AQUÍ</small><div class="sg" id="dvSg"></div><i></i></div></div></div></div></div><div class="dfr" id="dvF"></div>
   {hf}</div>
-  <button id="dvG" type="button">Firmar</button><button id="dvX" type="button" class="lnk">Echarme atrás</button></div></div>
+  <button id="dvSh" type="button" aria-label="Compartir el reto">Compartir</button><button id="dvG" type="button">Firmar</button><button id="dvX" type="button" class="lnk">Echarme atrás</button></div></div>
 <div id="blk"></div>
 '''
 rep('<div id="impB">',html+'<div id="impB">')
@@ -63,6 +63,7 @@ css=r'''#dusk{position:fixed;inset:0;pointer-events:none;opacity:0;transition:op
 #dv.rel .hb,#dv.rel .hf{transform:translateY(-110%);opacity:0}
 .gp{animation:grip 2.6s ease-in-out infinite}@keyframes grip{50%{transform:translateY(3px)}}
 #dvG{border:4px solid #000;border-radius:18px;background:linear-gradient(#b3141a,#7e0b10);color:#f6e3b4;font:400 28px "Lilita One",Signos,Nunito,sans-serif;letter-spacing:.04em;width:min(300px,80vw);min-height:60px;box-shadow:0 5px 0 #000,0 0 28px #c3141a99;animation:pulseG 1.8s ease-in-out infinite}#dvG:active{transform:translateY(4px);box-shadow:0 1px 0 #000}#dvG:disabled{animation:none;opacity:.5}@keyframes pulseG{50%{box-shadow:0 5px 0 #000,0 0 44px #ff3a1ecc}}
+#dvSh{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:3;font:700 14px/1 Nunito,sans-serif;color:#f3d9c9;background:rgba(120,12,18,.55);border:1.5px solid rgba(255,160,130,.45);border-radius:20px;padding:10px 15px;transition:opacity .5s}#dv.rel #dvSh,#dv.go #dvSh{opacity:0;pointer-events:none}
 #dvX{color:#c99;font-size:15px;min-height:36px}#dvX[hidden]{display:none}
 #dv.rel #dvG,#dv.rel #dvX{opacity:0;transition:opacity .5s}
 @media(max-height:520px){#dvS{--w:300px;justify-content:flex-start}.hb,.hf{display:none}.cd{margin-top:0}}
@@ -112,7 +113,9 @@ function dvGo(c){const n=impPrep(c),run=()=>{$('dv').classList.remove('on','shw'
 function impPrep(c){if(!cfg.keep)cfg.keep={tee:cfg.tee,assist:cfg.assist,wind:cfg.wind};cfg.tee='negras';cfg.assist='real';cfg.wind=1;OPT.wr=0;cfg.campo=c==='r'?'p':'n';apply();RND.all=1;RND.c=c;RND.sc=[];RND.st=[];RND.imp=1;body.add('lockI');body.add('imp');duskSet(1);return RH()[0]}
 const startImp=c=>dvOpen(c);
 $('dvCh').onclick=e=>{const q=e.target.closest('button');if(!q||DV.busy)return;tock();DV.c=q.dataset.c;dvSel()};
-$('dvG').onclick=dvSign;$('dvX').onclick=()=>{tock();dvClose()};
+$('dvG').onclick=dvSign;$('dvSh').onclick=()=>{tock();shareBox('Reta a un amigo','Manda el reto imposible: 18 hoyos, salidas negras, viento a tope y swing real. Cuenta para la clasificación mundial.','Firma el contrato del reto imposible en Golfinger, ¿te atreves?','https://golfinger.vercel.app/?reto')};
+if(new URLSearchParams(location.search).has('reto')){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>dvOpen(),1500);document.addEventListener('pointerdown',()=>{audio();if(SONGB&&!mS_)fastM()},{once:true})}
+$('dvX').onclick=()=>{tock();dvClose()};
 $('bImp').onclick=()=>dvOpen();$('bImp2').onclick=()=>dvOpen(cfg.campo==='p'?'r':'c');'''
 s=s[:a]+new_logic+s[d:]
 rep("window.lab={get EX(){return EX},","window.lab={get EX(){return EX},dvOpen,dvSign,duskSet,impMus,get SONG2(){return SONG},get mN2(){return mN},")
