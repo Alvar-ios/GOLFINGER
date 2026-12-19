@@ -14,7 +14,7 @@ head='''<meta name="description" content="Golfinger, un juego de golf en 3D con 
 <meta name="theme-color" content="#8fd8f5">
 <link rel="canonical" href="https://golfinger.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:title" content="Golfinger"><meta property="og:description" content="Golf con un dedo: el Centro Nacional y Pedreña. ¿En cuántos golpes los haces?">
-<meta property="og:url" content="https://golfinger.vercel.app/"><meta property="og:image" content="https://golfinger.vercel.app/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://golfinger.vercel.app/"><meta property="og:image" content="https://golfinger.vercel.app/preview2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 '''

@@ -2200,7 +2200,7 @@ function dvGo(c){const n=impPrep(c),run=()=>{$('dv').classList.remove('on','shw'
 function impPrep(c){if(!cfg.keep)cfg.keep={tee:cfg.tee,assist:cfg.assist,wind:cfg.wind};cfg.tee='negras';cfg.assist='real';cfg.wind=1;OPT.wr=0;cfg.campo=c==='r'?'p':'n';apply();RND.all=1;RND.c=c;RND.sc=[];RND.st=[];RND.imp=1;body.add('lockI');body.add('imp');duskSet(1);return RH()[0]}
 const startImp=c=>dvOpen(c);
 $('dvCh').onclick=e=>{const q=e.target.closest('button');if(!q||DV.busy)return;tock();DV.c=q.dataset.c;dvSel()};
-$('dvG').onclick=dvSign;$('dvSh').onclick=()=>{tock();shareBox('Reta a un amigo','Manda el reto imposible: 18 hoyos, salidas negras, viento a tope y swing real. Cuenta para la clasificación mundial.','Firma el contrato del reto imposible en Golfinger, ¿te atreves?','https://golfinger.vercel.app/?reto');$('bxI').classList.add('dk')};
+$('dvG').onclick=dvSign;$('dvSh').onclick=()=>{tock();shareBox('Reta a un amigo','Manda el reto imposible: 18 hoyos, salidas negras, viento a tope y swing real. Cuenta para la clasificación mundial.','Firma el contrato del reto imposible en Golfinger, ¿te atreves?','https://golfinger.vercel.app/reto/');$('bxI').classList.add('dk')};
 if(new URLSearchParams(location.search).has('reto')){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>dvOpen(),1500);document.addEventListener('pointerdown',()=>{audio();if(SONGB&&!mS_)fastM()},{once:true})}
 $('dvX').onclick=()=>{tock();dvClose()};
 $('bImp').onclick=()=>dvOpen();$('bImp2').onclick=()=>dvOpen(cfg.campo==='p'?'r':'c');
