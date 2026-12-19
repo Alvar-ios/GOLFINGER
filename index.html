@@ -290,6 +290,7 @@ body.tj #tj{display:grid}
 #dv.rel .hb,#dv.rel .hf{transform:translateY(-110%);opacity:0}
 .gp{animation:grip 2.6s ease-in-out infinite}@keyframes grip{50%{transform:translateY(3px)}}
 #dvG{border:4px solid #000;border-radius:18px;background:linear-gradient(#b3141a,#7e0b10);color:#f6e3b4;font:400 28px "Lilita One",Signos,Nunito,sans-serif;letter-spacing:.04em;width:min(300px,80vw);min-height:60px;box-shadow:0 5px 0 #000,0 0 28px #c3141a99;animation:pulseG 1.8s ease-in-out infinite}#dvG:active{transform:translateY(4px);box-shadow:0 1px 0 #000}#dvG:disabled{animation:none;opacity:.5}@keyframes pulseG{50%{box-shadow:0 5px 0 #000,0 0 44px #ff3a1ecc}}
+#bx:has(#bxI.dk){background:#000c}#bxI.dk{background:#0b0a0d;color:#f3e6dc;border-color:#a3141a;box-shadow:0 0 0 2px #3a0a0e,0 6px 0 #000,0 0 28px rgba(190,20,26,.35)}#bxI.dk h2{color:#fff}#bxI.dk .lk{background:#241014;color:#f0c9bb}#bxI.dk .pill{background:#1b1417;color:#f3e6dc;border-color:#a3141a;box-shadow:0 4px 0 #000}#bxI.dk .pill.big{background:#b3141a;color:#fff}#bxI.dk .lnk{color:#d9a}
 #dvSh{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:3;font:700 14px/1 Nunito,sans-serif;color:#f3d9c9;background:rgba(120,12,18,.55);border:1.5px solid rgba(255,160,130,.45);border-radius:20px;padding:10px 15px;transition:opacity .5s}#dv.rel #dvSh,#dv.go #dvSh{opacity:0;pointer-events:none}
 #dvX{color:#c99;font-size:15px;min-height:36px}#dvX[hidden]{display:none}
 #dv.rel #dvG,#dv.rel #dvX{opacity:0;transition:opacity .5s}
@@ -2043,7 +2044,7 @@ async function challenge(){if(!RND.real){note('Para retar hace falta jugar con e
 /* ---------- Cuadros ---------- */
 const busy=v=>document.body.classList.toggle('busy',!!v);
 function box(html,fn){$('bxI').innerHTML=html;$('bx').classList.add('on');$('bxI').querySelectorAll('input').forEach(q=>{q.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();const g=$('bxI').querySelector('.go');g&&g.click()}}});fn&&fn($('bxI'))}
-const unbox=()=>$('bx').classList.remove('on');
+const unbox=()=>{$('bx').classList.remove('on');$('bxI').classList.remove('dk')};
 const note=t=>box(`<p>${hx(t)}</p><div class="cta"><button class="pill big go">Vale</button></div>`,q=>q.querySelector('.go').onclick=()=>{tock();unbox()});
 function shareBox(h,p,text,url){box(`<h2 class="big">${hx(h)}</h2><p>${hx(p)}</p><p class="lk">${hx(url.replace('https://',''))}</p><div class="cta"><button class="pill cp">Copiar</button><button class="pill big go">Compartir</button></div><button class="lnk x">Cerrar</button>`,q=>{const cp=async()=>{try{await navigator.clipboard.writeText(text+' '+url);q.querySelector('.cp').textContent='Copiado'}catch(e){const r=document.createRange();r.selectNodeContents(q.querySelector('.lk'));const s=getSelection();s.removeAllRanges();s.addRange(r)}};q.querySelector('.cp').onclick=()=>{tock();cp()};q.querySelector('.go').onclick=async()=>{tock();if(navigator.share)try{await navigator.share({text,url})}catch(e){if(e.name!=='AbortError')cp()}else cp()};q.querySelector('.x').onclick=()=>{tock();unbox()}})}
 const nameForm=t=>`<p>${hx(t)}</p><input class="pill in" id="nmI" type="text" maxlength="16" placeholder="Tu nombre" autocomplete="nickname" enterkeyhint="done" aria-label="Tu nombre" value="${hx(cfg.nom||'')}"><label class="ck"><input type="checkbox" id="nmW" checked><span>Salir en la tabla mundial, con mi nombre y mis resultados</span></label><p class="er" role="alert"></p>`;
@@ -2198,7 +2199,7 @@ function dvGo(c){const n=impPrep(c),run=()=>{$('dv').classList.remove('on','shw'
 function impPrep(c){if(!cfg.keep)cfg.keep={tee:cfg.tee,assist:cfg.assist,wind:cfg.wind};cfg.tee='negras';cfg.assist='real';cfg.wind=1;OPT.wr=0;cfg.campo=c==='r'?'p':'n';apply();RND.all=1;RND.c=c;RND.sc=[];RND.st=[];RND.imp=1;body.add('lockI');body.add('imp');duskSet(1);return RH()[0]}
 const startImp=c=>dvOpen(c);
 $('dvCh').onclick=e=>{const q=e.target.closest('button');if(!q||DV.busy)return;tock();DV.c=q.dataset.c;dvSel()};
-$('dvG').onclick=dvSign;$('dvSh').onclick=()=>{tock();shareBox('Reta a un amigo','Manda el reto imposible: 18 hoyos, salidas negras, viento a tope y swing real. Cuenta para la clasificación mundial.','Firma el contrato del reto imposible en Golfinger, ¿te atreves?','https://golfinger.vercel.app/?reto')};
+$('dvG').onclick=dvSign;$('dvSh').onclick=()=>{tock();shareBox('Reta a un amigo','Manda el reto imposible: 18 hoyos, salidas negras, viento a tope y swing real. Cuenta para la clasificación mundial.','Firma el contrato del reto imposible en Golfinger, ¿te atreves?','https://golfinger.vercel.app/?reto');$('bxI').classList.add('dk')};
 if(new URLSearchParams(location.search).has('reto')){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>dvOpen(),1500);document.addEventListener('pointerdown',()=>{audio();if(SONGB&&!mS_)fastM()},{once:true})}
 $('dvX').onclick=()=>{tock();dvClose()};
 $('bImp').onclick=()=>dvOpen();$('bImp2').onclick=()=>dvOpen(cfg.campo==='p'?'r':'c');

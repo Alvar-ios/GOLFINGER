@@ -63,6 +63,7 @@ css=r'''#dusk{position:fixed;inset:0;pointer-events:none;opacity:0;transition:op
 #dv.rel .hb,#dv.rel .hf{transform:translateY(-110%);opacity:0}
 .gp{animation:grip 2.6s ease-in-out infinite}@keyframes grip{50%{transform:translateY(3px)}}
 #dvG{border:4px solid #000;border-radius:18px;background:linear-gradient(#b3141a,#7e0b10);color:#f6e3b4;font:400 28px "Lilita One",Signos,Nunito,sans-serif;letter-spacing:.04em;width:min(300px,80vw);min-height:60px;box-shadow:0 5px 0 #000,0 0 28px #c3141a99;animation:pulseG 1.8s ease-in-out infinite}#dvG:active{transform:translateY(4px);box-shadow:0 1px 0 #000}#dvG:disabled{animation:none;opacity:.5}@keyframes pulseG{50%{box-shadow:0 5px 0 #000,0 0 44px #ff3a1ecc}}
+#bx:has(#bxI.dk){background:#000c}#bxI.dk{background:#0b0a0d;color:#f3e6dc;border-color:#a3141a;box-shadow:0 0 0 2px #3a0a0e,0 6px 0 #000,0 0 28px rgba(190,20,26,.35)}#bxI.dk h2{color:#fff}#bxI.dk .lk{background:#241014;color:#f0c9bb}#bxI.dk .pill{background:#1b1417;color:#f3e6dc;border-color:#a3141a;box-shadow:0 4px 0 #000}#bxI.dk .pill.big{background:#b3141a;color:#fff}#bxI.dk .lnk{color:#d9a}
 #dvSh{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:3;font:700 14px/1 Nunito,sans-serif;color:#f3d9c9;background:rgba(120,12,18,.55);border:1.5px solid rgba(255,160,130,.45);border-radius:20px;padding:10px 15px;transition:opacity .5s}#dv.rel #dvSh,#dv.go #dvSh{opacity:0;pointer-events:none}
 #dvX{color:#c99;font-size:15px;min-height:36px}#dvX[hidden]{display:none}
 #dv.rel #dvG,#dv.rel #dvX{opacity:0;transition:opacity .5s}
@@ -77,6 +78,7 @@ rep("mS_.pl<2?music(1,mS_.pl+1):nextSong()","mS_.pl<(SONGB?1:2)?music(1,mS_.pl+1
 rep("const SND=(f0,f1,d,g,ty='sine',at=0)=>{if(!on())return;","const LGH=()=>body.contains('menu')&&!$('m1').hidden&&!$('dv').classList.contains('on');const SND=(f0,f1,d,g,ty='sine',at=0)=>{if(!on()||!LGH())return;")
 rep("const TIK=(g,f)=>{if(!on()||!nz)return;","const TIK=(g,f)=>{if(!on()||!nz||!LGH())return;")
 rep("const v=S.ph==='menu'||S.ph==='intro'||S.ph==='end'?.50:.24;","const v=SONGB&&$('dv').classList.contains('on')?.95:S.ph==='menu'||S.ph==='intro'||S.ph==='end'?.50:.24;")
+rep("unbox=()=>$('bx').classList.remove('on');","unbox=()=>{$('bx').classList.remove('on');$('bxI').classList.remove('dk')};")
 rep("function music(skip,pl){","function music(skip,pl,fast){")
 rep("X=o?XF:.9","X=o?(fast?.45:XF):.9")
 rep("G.setValueCurveAtTime(cvF(0).map(x=>x*v0),n,XF);o.s.stop(n+XF+.1)","G.setValueCurveAtTime(cvF(0).map(x=>x*v0),n,fast?.45:XF);o.s.stop(n+(fast?.45:XF)+.1)")
@@ -113,7 +115,7 @@ function dvGo(c){const n=impPrep(c),run=()=>{$('dv').classList.remove('on','shw'
 function impPrep(c){if(!cfg.keep)cfg.keep={tee:cfg.tee,assist:cfg.assist,wind:cfg.wind};cfg.tee='negras';cfg.assist='real';cfg.wind=1;OPT.wr=0;cfg.campo=c==='r'?'p':'n';apply();RND.all=1;RND.c=c;RND.sc=[];RND.st=[];RND.imp=1;body.add('lockI');body.add('imp');duskSet(1);return RH()[0]}
 const startImp=c=>dvOpen(c);
 $('dvCh').onclick=e=>{const q=e.target.closest('button');if(!q||DV.busy)return;tock();DV.c=q.dataset.c;dvSel()};
-$('dvG').onclick=dvSign;$('dvSh').onclick=()=>{tock();shareBox('Reta a un amigo','Manda el reto imposible: 18 hoyos, salidas negras, viento a tope y swing real. Cuenta para la clasificación mundial.','Firma el contrato del reto imposible en Golfinger, ¿te atreves?','https://golfinger.vercel.app/?reto')};
+$('dvG').onclick=dvSign;$('dvSh').onclick=()=>{tock();shareBox('Reta a un amigo','Manda el reto imposible: 18 hoyos, salidas negras, viento a tope y swing real. Cuenta para la clasificación mundial.','Firma el contrato del reto imposible en Golfinger, ¿te atreves?','https://golfinger.vercel.app/?reto');$('bxI').classList.add('dk')};
 if(new URLSearchParams(location.search).has('reto')){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>dvOpen(),1500);document.addEventListener('pointerdown',()=>{audio();if(SONGB&&!mS_)fastM()},{once:true})}
 $('dvX').onclick=()=>{tock();dvClose()};
 $('bImp').onclick=()=>dvOpen();$('bImp2').onclick=()=>dvOpen(cfg.campo==='p'?'r':'c');'''
