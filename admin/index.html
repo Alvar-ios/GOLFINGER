@@ -1,0 +1,60 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Golfinger · Panel</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#262d38;--tx:#e6edf3;--mu:#8b97a6;--ac:#ffcb3d;--gr:#5ad17a;--rd:#ff5a3c;--bl:#59a8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 14px 60px;max-width:1100px;margin-inline:auto}
+h1{font-size:22px;margin:0}h2{font-size:15px;margin:0 0 10px;color:var(--mu);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}header small{color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.k b{display:block;font-size:28px;line-height:1.1}.k span{color:var(--mu);font-size:13px}
+.k.on b{color:var(--gr)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mu);font-weight:600;font-size:12px;position:sticky;top:0;background:var(--card)}
+td.n,th.n{text-align:right}.sc{overflow:auto;max-height:420px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:6px}.dot.g{background:var(--gr)}.dot.y{background:var(--ac)}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;background:#222a35;color:var(--mu);font-size:12px}
+.row2{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:820px){.row2{grid-template-columns:1fr 1fr}}
+.bars{display:flex;align-items:flex-end;gap:4px;height:120px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;height:100%;font-size:10px;color:var(--mu)}
+.bars i{display:block;width:100%;border-radius:4px 4px 0 0;min-height:1px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-top:8px;flex-wrap:wrap}.lg s{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;text-decoration:none}
+#lock{max-width:340px;margin:18vh auto;text-align:center}#lock input,#lock button{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:16px;margin-top:10px}
+#lock button{background:var(--ac);color:#111;font-weight:800;border:0;cursor:pointer}#err{color:var(--rd);min-height:20px;margin-top:8px;font-size:14px}
+#out{display:none}.btn{background:#222a35;color:var(--tx);border:0;border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer}
+</style></head><body>
+<div id="lock"><h1>Golfinger · Panel</h1><p style="color:var(--mu)">Acceso privado</p><form id="f"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password" autofocus><button type="submit">Entrar</button></form><div id="err"></div></div>
+<div id="out">
+<header><div><h1>Golfinger · Panel</h1><small id="up"></small></div><div><button class="btn" id="rf">Actualizar</button> <button class="btn" id="ex">Salir</button></div></header>
+<div class="grid" id="kp"></div>
+<div class="card"><h2>Últimos 14 días</h2><div class="bars" id="dy"></div><div class="lg"><span><s style="background:var(--bl)"></s>Visitantes</span><span><s style="background:var(--gr)"></s>Vueltas</span><span><s style="background:var(--ac)"></s>Jugadores nuevos</span></div></div>
+<div class="row2"><div class="card"><h2>Actividad por hora (7 días, hora de Madrid)</h2><div class="bars" id="hr"></div></div>
+<div class="card"><h2>Qué hacen (7 días)</h2><div id="kd"></div></div></div>
+<div class="row2"><div class="card"><h2>Por campo</h2><div id="co"></div></div><div class="card"><h2>Salidas y ayuda</h2><div id="ta"></div></div></div>
+<div class="card"><h2>Jugadores</h2><div class="sc"><table id="pl"></table></div></div>
+<div class="card"><h2>Últimas vueltas</h2><div class="sc"><table id="rc"></table></div></div>
+<div class="row2"><div class="card"><h2>Partidas y retos</h2><div class="sc"><table id="ma"></table></div></div><div class="card"><h2>Grupos</h2><div class="sc"><table id="gr"></table></div></div></div>
+</div>
+<script>
+const API='https://ejneuibfdtawgaykxbko.supabase.co/rest/v1/rpc/golf_admin',KEY='sb_publishable_HnIctPA8vUvZyukY4v1DJQ_omyFyVjr',$=i=>document.getElementById(i);
+const CN={a:'Nacional 1-9',b:'Nacional 10-18',c:'Nacional 18',p:'Pedreña 1-9',q:'Pedreña 10-18',r:'Pedreña 18'};
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ago=t=>{if(!t)return'—';const s=(Date.now()-new Date(t))/1000;if(s<90)return'ahora';if(s<3600)return Math.round(s/60)+' min';if(s<86400)return Math.round(s/3600)+' h';return Math.round(s/86400)+' d'};
+const fd=t=>t?new Date(t).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+let PW=sessionStorage.getItem('gp')||'',timer=0;
+async function load(){const r=await fetch(API,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_pw:PW})});const j=await r.json().catch(()=>null);if(!r.ok)throw Error(j&&j.message||'Error');return j}
+function bars(el,data,series,lab){const mx=Math.max(1,...data.flatMap(d=>series.map(s=>d[s[0]])));el.innerHTML=data.map(d=>`<div title="${h(lab(d))}">${series.map(s=>`<i style="height:${Math.max(1,d[s[0]]/mx*100)}%;background:${s[1]}"></i>`).join('')}<span>${h(lab(d))}</span></div>`).join('')}
+function show(d){const t=d.totals;$('up').textContent='Actualizado '+new Date(d.now).toLocaleTimeString('es-ES');
+$('kp').innerHTML=[['online10','Jugando ahora (10 min)','on'],['active24','Activos 24 h'],['new24','Nuevos 24 h'],['players','Jugadores'],['world','En tabla mundial'],['rounds24','Vueltas 24 h'],['rounds','Vueltas'],['holes','Hoyos jugados'],['matches','Partidas / retos'],['groups','Grupos'],['friends','Amistades']].map(([k,l,c])=>`<div class="k ${c||''}"><b>${t[k]}</b><span>${l}</span></div>`).join('');
+bars($('dy'),d.days.map(x=>({...x,l:x.d.slice(8,10)+'/'+x.d.slice(5,7)})),[['visitors','var(--bl)'],['rounds','var(--gr)'],['newp','var(--ac)']],x=>x.l);
+const hs=Array.from({length:24},(_,i)=>({h:i,n:(d.hours.find(x=>x.h===i)||{n:0}).n}));bars($('hr'),hs,[['n','var(--bl)']],x=>x.h);
+const KN={home:'Abren la home',board:'Ven tablas',peek:'Miran un grupo',join:'Se registran',match:'Crean partidas',group:'Crean grupos',gjoin:'Entran en grupos'};
+$('kd').innerHTML='<table>'+d.kinds.map(k=>`<tr><td>${h(KN[k.k]||k.k)}</td><td class="n">${k.n}</td></tr>`).join('')+'</table>';
+$('co').innerHTML='<table><tr><th>Campo</th><th class="n">Vueltas</th><th class="n">Media</th><th class="n">Mejor</th></tr>'+d.courses.map(c=>`<tr><td>${h(CN[c.course]||c.course)}</td><td class="n">${c.rounds}</td><td class="n">${c.avg??'—'}</td><td class="n">${c.best??'—'}</td></tr>`).join('')+'</table>';
+$('ta').innerHTML='<table><tr><th>Salidas</th><th class="n">Vueltas</th></tr>'+d.tees.map(c=>`<tr><td>${h(c.t)}</td><td class="n">${c.n}</td></tr>`).join('')+'</table><br><table><tr><th>Ayuda de swing</th><th class="n">Vueltas</th></tr>'+d.assists.map(c=>`<tr><td>${h(c.a)}</td><td class="n">${c.n}</td></tr>`).join('')+'</table>';
+$('pl').innerHTML='<tr><th>Jugador</th><th>Visto</th><th class="n">Vueltas</th><th class="n">Hoyos</th><th class="n">Hcp</th><th>Tabla mundial</th><th>Alta</th></tr>'+d.players.map(p=>{const m=p.seen&&(Date.now()-new Date(p.seen))<6e5,rc=p.seen&&(Date.now()-new Date(p.seen))<864e5;return`<tr><td><span class="dot ${m?'g':rc?'y':''}"></span>${h(p.name)}</td><td>${ago(p.seen)}</td><td class="n">${p.rounds}</td><td class="n">${p.holes}</td><td class="n">${p.hcp??'—'}</td><td>${p.hidden?'<span class="pill">oculto</span>':p.world?'sí':'no'}</td><td>${fd(p.created)}</td></tr>`}).join('');
+$('rc').innerHTML='<tr><th>Cuándo</th><th>Jugador</th><th>Campo</th><th>Salidas</th><th>Ayuda</th><th class="n">Golpes</th></tr>'+d.recent.map(r=>`<tr><td>${fd(r.at)}</td><td>${h(r.name)}</td><td>${h(CN[r.course]||r.course)}</td><td>${h(r.tee)}</td><td>${h(r.assist||'—')}</td><td class="n">${r.total??'—'}</td></tr>`).join('');
+$('ma').innerHTML='<tr><th>Cuándo</th><th>Creada por</th><th>Campo</th><th>Formato</th><th class="n">Jug.</th></tr>'+d.matches.map(m=>`<tr><td>${fd(m.at)}</td><td>${h(m.by||'—')}</td><td>${h(m.hole?'Hoyo '+m.hole:CN[m.course]||m.course||'—')}</td><td>${h(m.fmt||'—')}</td><td class="n">${m.players}</td></tr>`).join('');
+$('gr').innerHTML='<tr><th>Grupo</th><th>Dueño</th><th class="n">Miembros</th><th>Creado</th></tr>'+d.groups.map(g=>`<tr><td>${h(g.name)}</td><td>${h(g.owner||'—')}</td><td class="n">${g.members}</td><td>${fd(g.at)}</td></tr>`).join('')}
+async function go(first){try{const d=await load();sessionStorage.setItem('gp',PW);$('lock').style.display='none';$('out').style.display='block';show(d);clearInterval(timer);timer=setInterval(()=>go(0),30000)}catch(e){clearInterval(timer);if(first===1||!PW){$('err').textContent=e.message}sessionStorage.removeItem('gp');$('lock').style.display='block';$('out').style.display='none';$('pw').value=''}}
+$('f').onsubmit=e=>{e.preventDefault();PW=$('pw').value;$('err').textContent='';go(1)};
+$('rf').onclick=()=>go(0);$('ex').onclick=()=>{PW='';sessionStorage.removeItem('gp');clearInterval(timer);$('out').style.display='none';$('lock').style.display='block'};
+if(PW)go(0);
+</script></body></html>
