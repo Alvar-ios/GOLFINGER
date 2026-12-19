@@ -211,3 +211,12 @@ console.log(b.carry / Golf.YD, b.p[0] / Golf.YD);   // carry y total en yardas
 ```
 
 Un golpe completo con `bs = 1`, `sp = 1`, `path = 0`, `strike = 0` debe volar el carry de la tabla de palos con tolerancia de unos metros; si no, `vmax` se ha desajustado (revisa `equip` / `solveV`).
+
+## 14. Range y chip de práctica
+
+- **Range**: cinco greens con hoyo de verdad en el centro (`TG`: distancia en la unidad elegida, desvío y radio en metros), cada uno con un búnker. La física lo lee con `rgK` (green, arena o calle) y el hoyo que cuenta es el del green más cercano a la bola en cada fotograma (`rgCup`), así que una bola puede embocar.
+- **Dianas, aros y gongs** (`TGT`) a los lados, a varias alturas. Si la bola cruza el plano de uno dentro de su radio (`tgtCheck`), rebota en dianas y gongs (30 % de la velocidad normal y 40 % de la tangencial) o pasa por el aro. El gong suena con reverb larga (`rev`, `gong`) y llega con el retraso de la distancia (máx. 0,45 s).
+- **Chuletas en fila**: la bola siguiente va justo detrás de la última chuleta (`RG.gap` = 0,24 m) y la chuleta se alarga para tocar la anterior. A las cinco el jugador da un paso de 0,3 m hacia su lado y empieza otra fila; a las nueve filas vuelve al principio con el césped arreglado.
+- **Cubo**: 40 bolas. Baja con cada golpe y, vacío, se rellena con sonido de bolas cayendo.
+- **Aparato de datos**: total, carry, velocidad de bola, curva (desvío al caer respecto a la línea de salida) y smash factor = smash ideal del palo × velocidad de bola / velocidad que daría un contacto perfecto con esa potencia. Smash ideal: driver 1,48, M3 1,46, híbrido 1,43, H5 1,38, H7 1,33, H8 1,31, H9 1,28, PW 1,24, SW 1,12. Verde (pura) desde el 98,5 % del ideal, amarillo (buena) desde el 95 %.
+- **Chip**: la calle (`GR.chip.fw`) llega al green por delante; a 1,6 m de su borde hay semirough y fuera rough. El botón de mover abre la vista desde arriba para tocar dónde jugar; el sitio fija el lie. Pulsado otra vez da un sitio al azar.
