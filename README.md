@@ -1,5 +1,7 @@
 # Golfinger
 
+- patch53: menú Jugar nuevo (campos, 18/9/un hoyo), El reto imposible, botones en el vuelo y ajustes del Range.
+
 Se juega en https://golfinger.vercel.app
 
 Juego de golf en 3D para el navegador, con estilo cartoon. Se lleva el palo atrás y se barre a través de la bola, con el dedo o con el ratón.
