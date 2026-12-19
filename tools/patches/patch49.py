@@ -27,7 +27,7 @@ function swStart(){if(!on()||putt())return;swStop();try{SWH=swMk()}catch(e){SWH=
 function swUpd(v){if(!SWH)return;const n=AC.currentTime,k=clamp(v/1.05);SWH.g.gain.setTargetAtTime(.36*k*k*(sh()?.5:1),n,.02);SWH.f.frequency.setTargetAtTime(500+2400*k,n,.025)}
 function swStop(){if(!SWH)return;try{const n=AC.currentTime;SWH.g.gain.cancelScheduledValues(n);SWH.g.gain.setTargetAtTime(0,n,.05);SWH.s.stop(n+.5)}catch(e){}SWH=null}
 function swHit(p,pure,c){if(!on()||c.kind==='putt')return;try{const o=SWH||swMk();SWH=null;const n=AC.currentTime,G=o.g.gain,F=o.f.frequency,k=Math.pow(p,1.3)*(c.kind==='wood'?1.15:c.kind==='wedge'?.85:1)*(sh()?.5:1)*(pure?1.1:.9);
- (G.cancelAndHoldAtTime||G.cancelScheduledValues).call(G,n);G.setTargetAtTime(.52*k,n,.01);G.setTargetAtTime(0,n+.045,.09);
+ (G.cancelAndHoldAtTime||G.cancelScheduledValues).call(G,n);G.setTargetAtTime(.30*k,n,.008);G.setTargetAtTime(0,n+.03,.065);
  (F.cancelAndHoldAtTime||F.cancelScheduledValues).call(F,n);F.setTargetAtTime(2900*(.6+.4*p),n,.01);F.setTargetAtTime(1000,n+.045,.10);o.s.stop(n+.6)}catch(e){}}
 function sHit(c,p,q,L,pure){if(!on())return;const put=c.kind==='putt';swHit(p,pure,c);try{const[a,b_]=impact(AC.sampleRate,{id:c.id,kind:c.kind,v:c.g.id,p,pure,miss:q,lie:L,thin:res.thin>.3,fat:res.fat>.3}),B=AC.createBuffer(2,a.length,AC.sampleRate);B.copyToChannel(a,0);B.copyToChannel(b_,1);
  const Gs=!put&&golpes(),sd=L==='sand',wd=c.kind==='wood',m=pure?0:clamp(q*1.4);let wS=1;
