@@ -7,9 +7,11 @@ def rep(a,b):
 # ===== 1. fotos fijas de los campos y reto arriba en la home =====
 rep('src="campos/nacional.webp" alt="" width="400" height="222"','src="campos/nacional.jpg" alt="" width="800" height="444"')
 rep('src="campos/pedrena.webp" alt="" width="400" height="222"','src="campos/pedrena.jpg" alt="" width="800" height="444"')
-fw='''
+fw0='''
     <div class="fw"><div class="fire" aria-hidden="true"></div><button id="bImp" class="pill one imp"><span><b class="big">El reto imposible</b><small>Cuenta para la clasificación mundial</small></span></button></div>'''
-rep(fw+'\n  </nav>\n  <nav class="nav" id="m2" hidden>','\n  </nav>\n  <nav class="nav" id="m2" hidden>')
+fw='''
+    <div class="fw hs"><div class="fire" aria-hidden="true"></div><button id="bImp" class="pill one imp"><span><b class="big">El reto imposible</b><small>Cuenta para la clasificación mundial</small></span></button><button id="bImpS" class="pill shb" aria-label="Compartir el reto imposible"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg></button></div>'''
+rep(fw0+'\n  </nav>\n  <nav class="nav" id="m2" hidden>','\n  </nav>\n  <nav class="nav" id="m2" hidden>')
 rep('<nav class="nav" id="m1">','<nav class="nav" id="m1">'+fw)
 
 # ===== 2. cielo y luz de atardecer =====
@@ -65,6 +67,7 @@ css=r'''#dusk{position:fixed;inset:0;pointer-events:none;opacity:0;transition:op
 #dvG{border:4px solid #000;border-radius:18px;background:linear-gradient(#b3141a,#7e0b10);color:#f6e3b4;font:400 28px "Lilita One",Signos,Nunito,sans-serif;letter-spacing:.04em;width:min(300px,80vw);min-height:60px;box-shadow:0 5px 0 #000,0 0 28px #c3141a99;animation:pulseG 1.8s ease-in-out infinite}#dvG:active{transform:translateY(4px);box-shadow:0 1px 0 #000}#dvG:disabled{animation:none;opacity:.5}@keyframes pulseG{50%{box-shadow:0 5px 0 #000,0 0 44px #ff3a1ecc}}
 #bx:has(#bxI.dk){background:#000c}#bxI.dk{background:#0b0a0d;color:#f3e6dc;border-color:#a3141a;box-shadow:0 0 0 2px #3a0a0e,0 6px 0 #000,0 0 28px rgba(190,20,26,.35)}#bxI.dk h2{color:#fff}#bxI.dk .lk{background:#241014;color:#f0c9bb}#bxI.dk .pill{background:#1b1417;color:#f3e6dc;border-color:#a3141a;box-shadow:0 4px 0 #000}#bxI.dk .pill.big{background:#b3141a;color:#fff}#bxI.dk .lnk{color:#d9a}
 #impB{top:calc(3px + env(safe-area-inset-top))!important;padding:2px 9px!important;font-size:9.5px!important;border-width:2px!important;border-radius:10px!important;box-shadow:none!important;opacity:.82}#impB b{font-size:10.5px!important}
+.fw.hs{display:flex;gap:10px;align-items:stretch}.fw.hs .imp{flex:1;width:auto;min-width:0}.shb{position:relative;z-index:1;flex:0 0 62px;background:#0b0b10;color:#ffd9a8;border-color:#000;box-shadow:0 4px 0 #000;display:grid;place-items:center;padding:0}.shb:active{box-shadow:0 0 0 #000}
 #dvSh{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:3;font:700 14px/1 Nunito,sans-serif;color:#f3d9c9;background:rgba(120,12,18,.55);border:1.5px solid rgba(255,160,130,.45);border-radius:20px;padding:10px 15px;transition:opacity .5s}#dv.rel #dvSh,#dv.go #dvSh{opacity:0;pointer-events:none}
 #dvX{color:#c99;font-size:15px;min-height:36px}#dvX[hidden]{display:none}
 #dv.rel #dvG,#dv.rel #dvX{opacity:0;transition:opacity .5s}
@@ -117,7 +120,7 @@ function dvGo(c){const n=impPrep(c),run=()=>{$('dv').classList.remove('on','shw'
 function impPrep(c){if(!cfg.keep)cfg.keep={tee:cfg.tee,assist:cfg.assist,wind:cfg.wind};cfg.tee='negras';cfg.assist='real';cfg.wind=1;OPT.wr=0;cfg.campo=c==='r'?'p':'n';apply();RND.all=1;RND.c=c;RND.sc=[];RND.st=[];RND.imp=1;body.add('lockI');body.add('imp');duskSet(1);return RH()[0]}
 const startImp=c=>dvOpen(c);
 $('dvCh').onclick=e=>{const q=e.target.closest('button');if(!q||DV.busy)return;tock();DV.c=q.dataset.c;dvSel()};
-$('dvG').onclick=dvSign;$('dvSh').onclick=()=>{tock();shareBox('Reta a un amigo','Manda el reto imposible: 18 hoyos, salidas negras, viento a tope y swing real. Cuenta para la clasificación mundial.','Firma el contrato del reto imposible en Golfinger, ¿te atreves?','https://golfinger.vercel.app/reto/');$('bxI').classList.add('dk')};
+$('dvG').onclick=dvSign;const shareReto=()=>{tock();shareBox('Reta a un amigo','Manda el reto imposible: 18 hoyos, salidas negras, viento a tope y swing real. Cuenta para la clasificación mundial.','Firma el contrato del reto imposible en Golfinger, ¿te atreves?','https://golfinger.vercel.app/reto/');$('bxI').classList.add('dk')};$('dvSh').onclick=shareReto;$('bImpS').onclick=shareReto;
 if(new URLSearchParams(location.search).has('reto')){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>dvOpen(),1500);document.addEventListener('pointerdown',()=>{audio();if(SONGB&&!mS_)fastM()},{once:true})}
 $('dvX').onclick=()=>{tock();dvClose()};
 $('bImp').onclick=()=>dvOpen();$('bImp2').onclick=()=>dvOpen(cfg.campo==='p'?'r':'c');'''
