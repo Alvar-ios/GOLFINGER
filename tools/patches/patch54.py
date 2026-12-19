@@ -30,7 +30,7 @@ pent='<svg class="pen" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="17"
 html=f'''<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paperF" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="11"/></filter><filter id="burnF" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05 .09" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs></svg>
 <div id="dv" role="dialog" aria-label="Contrato del reto imposible"><canvas id="dvC" aria-hidden="true"></canvas>
  <div id="dvS"><div class="cd" id="cd">{hand}
-  <div class="cw" id="cw"><div class="ct" id="ct"><div class="pp"></div><div class="tx"><h2>Contrato</h2><p class="yo">Yo, <b id="dvN">jugador</b>, acepto el reto imposible:</p><ul><li>18 hoyos seguidos</li><li>Salidas negras</li><li>Viento a tope</li><li>Swing real, sin ayudas</li></ul><p class="rk">Mi resultado cuenta para la clasificación mundial.</p><div class="cc" id="dvCh"><button type="button" data-c="c"></button><button type="button" data-c="r"></button></div><div class="fm">{pent}<div class="fb"><small>FIRMA AQUÍ</small><div class="sg" id="dvSg"></div><i></i></div></div></div></div><div class="dfr" id="dvF"></div></div>
+  <div class="cw" id="cw"><div class="ct" id="ct"><div class="pp"></div><div class="tx"><h2>Contrato</h2><p class="yo">Yo, <b id="dvN">jugador</b>, acepto el reto imposible:</p><ul><li>18 hoyos seguidos</li><li>Salidas negras</li><li>Viento a tope</li><li>Swing real, sin ayudas</li></ul><p class="rk">Mi resultado cuenta para la clasificación mundial.</p><div class="cc" id="dvCh"><button type="button" data-c="c"></button><button type="button" data-c="r"></button></div><div class="fm">{pent}<div class="fb"><small>FIRMA AQUÍ</small><div class="sg" id="dvSg"></div><i></i></div></div></div></div></div><div class="dfr" id="dvF"></div>
   {hf}</div>
   <button id="dvG" type="button">Firmar</button><button id="dvX" type="button" class="lnk">Echarme atrás</button></div></div>
 <div id="blk"></div>
@@ -41,8 +41,8 @@ css=r'''#dusk{position:fixed;inset:0;pointer-events:none;opacity:0;transition:op
 #blk{position:fixed;inset:0;background:#000;z-index:10;opacity:0;pointer-events:none;transition:opacity .8s}#blk.on{opacity:1;pointer-events:auto}#blk.slow{transition-duration:1.6s}
 #dv{position:fixed;inset:0;z-index:7;display:none;opacity:0;transition:opacity .9s;background:radial-gradient(ellipse at 50% 36%,#3d0b0d 0,#160509 52%,#000 100%);overflow:auto;-webkit-overflow-scrolling:touch}#dv.on{display:block}#dv.shw{opacity:1}
 #dvC{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#dvS{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(14px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));--w:min(300px,80vw,calc((100dvh - 150px)*.47))}
-.cd{position:relative;width:var(--w);aspect-ratio:300/440;margin-top:calc(var(--w)*.52);animation:cin 1.1s cubic-bezier(.2,.85,.25,1) backwards}
+#dvS{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(14px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));--w:min(380px,92vw,calc((100dvh - 210px)/1.47))}
+.cd{position:relative;width:var(--w);aspect-ratio:300/440;margin-top:0;animation:cin 1.1s cubic-bezier(.2,.85,.25,1) backwards}
 @keyframes cin{from{transform:translateY(40px) rotate(-3deg);opacity:0}}
 .cw{position:absolute;inset:0;z-index:2}.cw.burn{filter:url(#burnF)}
 .ct{position:absolute;inset:0;container-type:inline-size;--b:-25;-webkit-mask-image:linear-gradient(to top,transparent calc(var(--b)*1%),#000 calc(var(--b)*1% + 1.5px));mask-image:linear-gradient(to top,transparent calc(var(--b)*1%),#000 calc(var(--b)*1% + 1.5px))}
@@ -57,7 +57,7 @@ css=r'''#dusk{position:fixed;inset:0;pointer-events:none;opacity:0;transition:op
 .fm{margin-top:auto;display:flex;align-items:flex-end;gap:4cqw}.pen{width:13cqw;height:13cqw;flex:none;opacity:.85}.fb{position:relative;flex:1;height:17cqw}.fb small{position:absolute;left:0;top:0;font-size:3.1cqw;letter-spacing:.22em;color:#6a0c0f;font-weight:700}.fb i{position:absolute;left:0;right:0;bottom:1.5cqw;border-bottom:.6cqw solid #3b1d0e}
 .sg{position:absolute;left:1cqw;bottom:2.2cqw;max-width:100%;white-space:nowrap;overflow:hidden;font:8.5cqw "Brush Script MT","Segoe Script","Snell Roundhand",cursive;color:#14146a;clip-path:inset(0 100% 0 0);transform:rotate(-4deg);transform-origin:left bottom}.sg.on{animation:sig 1s .05s cubic-bezier(.4,0,.2,1) forwards}@keyframes sig{to{clip-path:inset(0 0 0 0)}}
 .hb,.hf{display:none!important}
-.dfr{position:absolute;left:-7%;right:-7%;height:13%;bottom:calc(var(--bb,-25)*1% - 3%);pointer-events:none;opacity:0;background:linear-gradient(0deg,rgba(255,50,0,0),rgba(255,74,12,.9) 32%,rgba(255,170,40,.95) 50%,rgba(255,60,0,0))}.cw.burn .dfr{opacity:1}
+.dfr{position:absolute;left:-16%;right:-16%;height:15%;bottom:calc(var(--bb,-25)*1% - 3%);z-index:3;pointer-events:none;opacity:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);animation:flk .18s steps(2) infinite;background:linear-gradient(0deg,rgba(255,50,0,0),rgba(255,74,12,.9) 32%,rgba(255,170,40,.95) 50%,rgba(255,60,0,0))}.cd.bn .dfr{opacity:1}@keyframes flk{50%{transform:translateY(-2%) scaleY(1.12)}}
 .hb,.hf{position:absolute;left:-6.67%;width:113.33%;top:-34.09%;height:134.09%;pointer-events:none;overflow:visible}.hb{z-index:1}.hf{z-index:3}
 .hb,.hf{animation:hin 1.2s .2s cubic-bezier(.2,.8,.2,1) backwards;transition:transform 1s cubic-bezier(.5,0,.8,.4),opacity .9s}@keyframes hin{from{transform:translateY(-90%) scale(1.15);opacity:0}}
 #dv.rel .hb,#dv.rel .hf{transform:translateY(-110%);opacity:0}
@@ -73,6 +73,9 @@ rep("#m3 #cv,#m3 #vs{display:none}",css+"#m3 #cv,#m3 #vs{display:none}")
 # ===== 4. lógica =====
 # musica
 rep("mS_.pl<2?music(1,mS_.pl+1):nextSong()","mS_.pl<(SONGB?1:2)?music(1,mS_.pl+1):nextSong()")
+rep("function music(skip,pl){","function music(skip,pl,fast){")
+rep("X=o?XF:.9","X=o?(fast?.45:XF):.9")
+rep("G.setValueCurveAtTime(cvF(0).map(x=>x*v0),n,XF);o.s.stop(n+XF+.1)","G.setValueCurveAtTime(cvF(0).map(x=>x*v0),n,fast?.45:XF);o.s.stop(n+(fast?.45:XF)+.1)")
 rep("let mG=null,mN=0,mS_=null,","let SONGB=null,mG=null,mN=0,mS_=null,")
 # endImp y startImp
 a=s.index("function endImp(){")
@@ -82,7 +85,8 @@ d=s.index("\n",c)
 new_logic=r'''function endImp(){RND.imp=0;body.remove('lockI');body.remove('imp');duskSet(0);impMus(0);restore()}
 /* ===== el contrato del reto imposible ===== */
 const IMPM=[{u:'reto/lacrimosa.m4a',t:'Lacrimosa · Mozart',s:0,e:400,L:200},{u:'reto/sun-day-red-knight.m4a',t:'Sun Day Red Knight',s:0,e:400,L:227}];
-function impMus(on){if(on){if(SONGB)return;SONGB={a:SONG.slice(),n:mN};SONG.splice(0,SONG.length,...IMPM.map(x=>({...x,pf:fetch(x.u).then(r=>r.arrayBuffer()).catch(()=>null)})));mN=0;music(1)}else{if(!SONGB)return;SONG.splice(0,SONG.length,...SONGB.a);mN=SONGB.n;SONGB=null;music(1)}}
+const fastM=()=>mBusy?setTimeout(fastM,100):music(1,0,1);setTimeout(()=>{try{fetch(IMPM[0].u)}catch(e){}},4000);
+function impMus(on){if(on){if(SONGB)return;SONGB={a:SONG.slice(),n:mN};SONG.splice(0,SONG.length,...IMPM.map(x=>({...x,pf:fetch(x.u).then(r=>r.arrayBuffer()).catch(()=>null)})));mN=0;fastM()}else{if(!SONGB)return;SONG.splice(0,SONG.length,...SONGB.a);mN=SONGB.n;SONGB=null;fastM()}}
 function duskSet(on){SS.value=on?1:0;HAZE.set(on?'#e8905f':'#c9eefa');scene.fog.color.copy(HAZE);hemi.color.set(on?'#ffb48a':'#ffffff');hemi.groundColor.set(on?'#5d4a63':'#9fd39a');hemi.intensity=on?.62:.72;sun.color.set(on?'#ff8a3c':'#fff4d6');sun.intensity=on?.95:.62;if(on)sun.position.set(-6,2.4,3);else sun.position.set(-3,8,4);body.toggle('dusk',!!on)}
 const DV={c:'c',busy:0,run:0,ps:[]};
 function dvName(){$('dvN').textContent=(cfg.me&&cfg.me.name)||'jugador'}
@@ -93,12 +97,12 @@ function dvLoop(){if(DV.run)return;DV.run=1;const cv=$('dvC'),x=cv.getContext('2
   if(DV.burn){const q=$('cw').getBoundingClientRect(),fy=q.bottom-q.height*DV.burn/100;for(let i=0;i<7;i++)if(DV.burn<108)DV.ps.push({x:q.left+q.width*(-.05+1.1*Math.random()),y:fy+(Math.random()-.5)*10,vx:(Math.random()-.5)*50,vy:-(50+Math.random()*130),l:0,m:.6+Math.random()*.9,r:1.5+Math.random()*3.5,h:12+Math.random()*34})}
   for(let i=DV.ps.length-1;i>=0;i--){const p=DV.ps[i];p.l+=dt;if(p.l>p.m){DV.ps.splice(i,1);continue}p.x+=p.vx*dt+Math.sin(p.l*4+i)*10*dt;p.y+=p.vy*dt;const a=Math.sin(Math.PI*p.l/p.m);x.fillStyle=`hsla(${p.h},100%,${55+a*10}%,${a*.85})`;x.beginPath();x.arc(p.x,p.y,p.r*(1.15-p.l/p.m*.6),0,6.2832);x.fill()}
   requestAnimationFrame(f)};requestAnimationFrame(f)}
-function dvOpen(c){if(wiping||DV.run)return;audio();tock();DV.c=c||(cfg.campo==='p'?'r':'c');DV.busy=0;DV.burn=0;DV.ps=[];const v=$('dv');v.classList.remove('rel');$('cw').classList.remove('burn');$('ct').style.setProperty('--b',-25);$('cw').style.setProperty('--bb',-25);$('dvSg').className='sg';$('dvSg').textContent='';$('dvG').disabled=false;$('dvX').hidden=false;$('dvCh').querySelectorAll('button').forEach(q=>q.innerHTML=emb(q.dataset.c==='r'?'p':'n')+(q.dataset.c==='r'?'Pedreña':'Centro Nacional'));dvName();dvSel();v.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('shw')));dvLoop();impMus(1)}
+function dvOpen(c){if(wiping||DV.run)return;audio();tock();DV.c=c||(cfg.campo==='p'?'r':'c');DV.busy=0;DV.burn=0;DV.ps=[];const v=$('dv');v.classList.remove('rel');$('cw').classList.remove('burn');$('cd').classList.remove('bn');$('ct').style.setProperty('--b',-25);$('cd').style.setProperty('--bb',-25);$('dvSg').className='sg';$('dvSg').textContent='';$('dvG').disabled=false;$('dvX').hidden=false;$('dvCh').querySelectorAll('button').forEach(q=>q.innerHTML=emb(q.dataset.c==='r'?'p':'n')+(q.dataset.c==='r'?'Pedreña':'Centro Nacional'));dvName();dvSel();v.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('shw')));dvLoop();impMus(1)}
 function dvClose(){const v=$('dv');v.classList.remove('shw');setTimeout(()=>{v.classList.remove('on');DV.run=0},900);impMus(0)}
 function dvFire(){if(!on())return;const n=AC.currentTime,r=AC.createBufferSource();r.buffer=nz;r.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1700;f.Q.value=.5;const g=AC.createGain();g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.3,n+.4);for(let t=.4;t<2.5;t+=.05)g.gain.setValueAtTime(.08+Math.random()*.32,n+t);g.gain.linearRampToValueAtTime(0,n+3);r.connect(f).connect(g).connect(AC.destination);r.start(n);r.stop(n+3.1);tone(95,36,.8,.5)}
 function dvSign(){if(DV.busy)return;if(!ME()){askName('Para firmar con tu nombre y que cuente en la clasificación mundial, ponte un nombre.',()=>dvName());return}
  DV.busy=1;$('dvG').disabled=true;$('dvX').hidden=true;dvName();const sg=$('dvSg');sg.textContent=(cfg.me&&cfg.me.name)||'Jugador';sg.classList.add('on');tone(260,170,.35,.07,'triangle');
- setTimeout(()=>{$('dv').classList.add('rel');$('cw').classList.add('burn');dvFire();const T0=performance.now(),D=2500,st=t=>{const u=Math.min(1,(t-T0)/D),e=u*.55+u*u*(3-2*u)*.45,b=e*122-14;DV.burn=b;$('ct').style.setProperty('--b',b);$('cw').style.setProperty('--bb',b);if(u<1)requestAnimationFrame(st)};requestAnimationFrame(st)},1500);
+ setTimeout(()=>{$('dv').classList.add('rel');$('cw').classList.add('burn');$('cd').classList.add('bn');dvFire();const T0=performance.now(),D=2500,st=t=>{const u=Math.min(1,(t-T0)/D),e=u*.55+u*u*(3-2*u)*.45,b=e*122-14;DV.burn=b;$('ct').style.setProperty('--b',b);$('cd').style.setProperty('--bb',b);if(u<1)requestAnimationFrame(st)};requestAnimationFrame(st)},1500);
  setTimeout(()=>{const k=$('blk');k.classList.remove('slow');k.classList.add('on')},4500);
  setTimeout(()=>dvGo(DV.c),5400)}
 function dvGo(c){const n=impPrep(c),run=()=>{$('dv').classList.remove('on','shw','rel');DV.run=0;DV.burn=0;startHole(n);setTimeout(()=>{const k=$('blk');k.classList.add('slow');k.classList.remove('on')},700)};const k=HOLES[n].tile;if(TL[k])run();else loadTile(k).then(run).catch(()=>{$('blk').classList.remove('on');dvClose();note('No se ha podido cargar el campo')})}
