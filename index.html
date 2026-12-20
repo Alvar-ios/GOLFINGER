@@ -1006,7 +1006,7 @@ function rgTick(dt){if(RG.tw){const w=RG.tw;w.t+=dt;const k=ease(clamp(w.t/w.d))
 function rgDone(){if(RG.tw){P.x=RG.tw.x1;P.f=RG.tw.f1;RG.tw=null;pose()}if(RG.fill){RG.fill=0;RG.balls=RG.cap}}
 /* El bosque del fondo: si la bola llega a los árboles suena el audio, y al acabar explota y te echa al menú */
 async function bkLoad(){if(BK||!AC||BKP)return;BKP=1;try{const t=atob($('bokD').textContent.trim()),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);BK=await AC.decodeAudioData(u.buffer)}catch(e){BKP=0}}
-function bkCheck(){if(EX||!b||zone!=='range'||b.mode==='hole')return;const c=Math.cos(P.a),q=Math.sin(P.a),f=b.p[0],e=b.p[2],X=P.x+e*c+f*q,F=P.f+f*c-e*q;if(F>FOR+5&&Math.abs(X)<250&&b.p[1]<9)bkHit()}
+function bkCheck(){if(EX||!b||zone!=='range'||b.mode==='hole')return;const c=Math.cos(P.a),q=Math.sin(P.a),f=b.p[0],e=b.p[2],X=P.x+e*c+f*q,F=P.f+f*c-e*q;if(F>FOR+12&&Math.abs(X)<250&&b.p[1]<9)bkHit()}
 function bkHit(){if(EX)return;EX={t:0,dur:2.4,src:null,end:0,boom:0,bt:0,out:0};
  try{if(on()&&BK){const s=AC.createBufferSource();s.buffer=BK;s.connect(AC.destination);s.start();EX.src=s;EX.dur=BK.duration;s.onended=()=>{if(EX&&EX.src===s)EX.end=1}}}catch(x){}
  try{if(mG&&AC)mG.gain.setTargetAtTime(0,AC.currentTime,.05)}catch(x){}$('toast').classList.remove('on')}
