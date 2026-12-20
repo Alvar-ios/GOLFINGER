@@ -967,7 +967,7 @@ const flagG=new T.BufferGeometry();flagG.setAttribute('position',new T.Float32Bu
 TG.forEach((t,i)=>{const g=new T.Group(),p=part(new T.CylinderGeometry(.1,.1,7,6),'#fffdf6',g);p.position.y=3.5;
  const f=new T.Mesh(flagG,new T.MeshBasicMaterial({color:['#ff5a3c','#ffc93c','#3f8fe0','#ff7ab0','#fffdf6'][i],side:T.DoubleSide}));f.position.y=5.4;f.scale.setScalar(1.25);g.add(f);
  const c=document.createElement('canvas');c.width=256;c.height=128;const tx=new T.CanvasTexture(c),s=new T.Mesh(new T.PlaneGeometry(7.2,3.6),new T.MeshBasicMaterial({map:tx}));s.position.set(t[2]*(i%2?1:-1)+(i%2?5:-5),2.9,0);g.add(s);
- const l=part(new T.BoxGeometry(.5,2,.3),'#8a5a3c',g);l.position.set(s.position.x,.6,-.2);signG.add(g);signs.push({g,c,tx,f,t})});
+ const l=part(new T.BoxGeometry(.5,2,.3),'#8a5a3c',g);l.position.set(s.position.x,.6,-.2);{const hm=(G_,c_,y_)=>{const m=new T.Mesh(G_,new T.MeshBasicMaterial({color:c_,side:T.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.y=y_;return m};g.add(hm(new T.CircleGeometry(.0755,30),'#0b0907',.02),hm(new T.RingGeometry(.075,.092,30),'#fffdf6',.024))}signG.add(g);signs.push({g,c,tx,f,t})});
 function layout(){signs.forEach((s,i)=>{const f=cfg.unit==='m'?s.t[0]:s.t[0]*YD;s.g.position.set(s.t[1],0,-f);gU.tg.value[i].set(zone==='range'?s.t[1]:9999,f,s.t[2],0);
  const x=s.c.getContext('2d');x.fillStyle=INK;x.fillRect(0,0,256,128);x.fillStyle='#fffdf6';x.fillRect(9,9,238,110);x.fillStyle=INK;x.font='84px "Lilita One",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s.t[0],128,70);s.tx.needsUpdate=true})}
 
