@@ -53,7 +53,7 @@ if(NAVIDAD){const i=document.querySelector('#boot img');i.height=338;i.src='data
 #col{position:absolute;right:12px;top:12px;display:grid;gap:10px}
 #hud{transition:opacity .16s}
 body.sw #hud,body:not(.all).fly #hud{opacity:0;visibility:hidden}
-#eRc{font-weight:800;font-size:15px;padding:9px 12px}#rcB{position:fixed;left:12px;top:calc(118px + env(safe-area-inset-top));z-index:2;display:none;pointer-events:auto;opacity:.9}body.srx #rcB{display:grid}body.sw #rcB,body.rp #rcB{display:none}.rcp{height:14px;border:3px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden}.rcp i{display:block;height:100%;width:0;background:var(--hot)}video.rcv{width:100%;max-height:52vh;border:3px solid var(--ink);border-radius:14px;background:#000;object-fit:contain}.rcs{font-size:14px;opacity:.8;margin:0}#flyB{position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;display:none;flex-direction:column;gap:10px}body.fly #flyB{display:flex}body.fly[data-z=putt] #fxB{display:none}#flyB .pill{pointer-events:auto;opacity:.88}body.aim #aimB,body:not([data-z=hole]):not([data-z=range]) #mapB,body:not(.aim) #mapB,body[data-z=range] #movB,body[data-z=hole] #movB{display:none}
+#eRc{font-weight:800;font-size:15px;padding:9px 12px}#rcB{position:fixed;left:12px;top:calc(118px + env(safe-area-inset-top));z-index:2;display:none;pointer-events:auto;opacity:.9}body.srx #rcB{display:grid}body.sw #rcB,body.rp #rcB{display:none}.rcp{height:14px;border:3px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden}.rcp i{display:block;height:100%;width:0;background:var(--hot)}video.rcv{width:100%;max-height:52vh;border:3px solid var(--ink);border-radius:14px;background:#000;object-fit:contain}.rcs{font-size:14px;opacity:.8;margin:0}#m6 .seg button{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:0 3px;white-space:nowrap;text-align:center;font-size:clamp(11px,3.7vw,15px)}#m6 .seg button i{flex:none;margin:0;width:11px;height:11px}#eRw{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:10px 0 14px}#eRw[hidden],#eRh[hidden]{display:none}#eRw .pill{display:grid;place-items:center;width:100%;height:50px;margin:0;padding:4px 8px;font-size:14px;line-height:1.1;font-weight:800;text-align:center}#flyB{position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;display:none;flex-direction:column;gap:10px}body.fly #flyB{display:flex}body.fly[data-z=putt] #fxB{display:none}#flyB .pill{pointer-events:auto;opacity:.88}body.aim #aimB,body:not([data-z=hole]):not([data-z=range]) #mapB,body:not(.aim) #mapB,body[data-z=range] #movB,body[data-z=hole] #movB{display:none}
 body.map #mapB,body.pick #movB{background:var(--sun)}
 #bkn{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(10,22,32,.55);padding:20px}
 #bkn.on{display:grid;animation:tmIn .25s ease-out}
@@ -472,7 +472,7 @@ body:not(.all) #end ol{display:none}body:not(.all) #end .cta{margin-top:14px}#en
   <div class="hd"><h2 class="out">Hoyo <span id="iN">16</span></h2><b class="out" id="iP">Par 5</b></div>
   <div class="pill"><p id="iX"></p><p id="iW"></p><div id="iT" role="group" aria-label="Barras de salida"></div><div class="cta"><button id="iB" class="pill sm">Volver</button><button id="iG" class="pill big go">Al tee</button></div></div>
 </div>
-<div id="end" class="ov"><div class="pill"><h2 class="big"><span id="eN"></span></h2><p id="eS"></p><div id="eR" hidden></div><ol id="eL"></ol><p id="eC" hidden></p><button id="eRt" type="button" class="pill">Retar a un amigo</button><button id="eRc" type="button" class="pill" hidden>Guardar la repetición del último golpe</button><div class="cta"><button id="eM" class="pill sm">Menú</button><button id="eA" class="pill big go">Otra vez</button></div></div></div>
+<div id="end" class="ov"><div class="pill"><h2 class="big"><span id="eN"></span></h2><p id="eS"></p><div id="eR" hidden></div><ol id="eL"></ol><p id="eC" hidden></p><button id="eRt" type="button" class="pill">Retar a un amigo</button><div id="eRw" hidden><button id="eRc" type="button" class="pill">Guardar último golpe</button><button id="eRh" type="button" class="pill">Guardar hoyo entero</button></div><div class="cta"><button id="eM" class="pill sm">Menú</button><button id="eA" class="pill big go">Otra vez</button></div></div></div>
 <div id="tj" role="dialog" aria-label="Tarjeta de la vuelta"><canvas id="tjC" aria-hidden="true"></canvas><img id="tjI" alt="Tarjeta de la vuelta" draggable="false"><div id="tjP"><input id="tjN" class="pill" type="text" maxlength="22" placeholder="Pon tu nombre en la tarjeta" autocomplete="nickname" enterkeyhint="done" aria-label="Tu nombre en la tarjeta"><button id="tjS" class="pill big"><svg width="26" height="28" viewBox="0 0 26 28" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 17V3M7 8l6-6 6 6M4 15v10h18V15"/></svg>Compartir</button><div><button id="tjM" class="pill">Menú</button><button id="tjR" class="pill">Retar</button><button id="tjA" class="pill">Otra vuelta</button></div><p id="tjT" role="status"></p></div></div>
 <button id="rcB" class="pill ic" aria-label="Guardar la repetición de este golpe"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16324a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="6.5" width="13" height="11" rx="2.6"/><path d="M15.5 10.6l6-3.4v9.6l-6-3.4z" fill="#16324a"/><circle cx="7" cy="12" r="1.7" fill="#ff5a3c" stroke="none"/></svg></button><div id="flyB"><button id="fxB" class="pill ic" aria-label="Cambiar de cámara"></button><button id="skB" class="pill ic" aria-label="Saltar el golpe"><svg width="26" height="26" viewBox="0 0 24 24" fill="#16324a" stroke="#16324a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5.5l8 6.5-8 6.5zM13 5.5l8 6.5-8 6.5z"/></svg></button></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paperF" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="11"/></filter><filter id="burnF" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05 .09" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs></svg>
@@ -2406,11 +2406,12 @@ function frame(dt){
  srTick(dt);srUI();ren.render(scene,cam)}
 
 /* ---------- Repeticiones: cada golpe se guarda y se puede sacar como vídeo mp4 ---------- */
-const SR={f:[],t:0,on:0,ok:0,busy:0,key:'',m:null,w:null,r:null,mx:2400,cancel:0};
+const SR={H:[],f:[],t:0,on:0,ok:0,busy:0,key:'',m:null,w:null,r:null,mx:2400,cancel:0};
 const SRO=[];rig.traverse(o=>SRO.push(o));
 const srKey=()=>zone+'|'+HN+'|'+cfg.campo;
-function srStart(){SR.f=[];SR.t=0;SR.on=1;SR.ok=0;srTap(1);SR.key=srKey();SR.r=null;
+function srStart(){const pv={f:SR.f,m:SR.m,r:SR.r,w:SR.w,au:SR.au,key:SR.key,ok:SR.ok};SR.f=[];SR.t=0;SR.on=1;SR.ok=0;srTap(1);SR.key=srKey();SR.r=null;
  SR.m={name:(cfg.me&&cfg.me.name)||'',club:club().name,zone,hole:zone==='hole'?HN:0,n:zone==='hole'?RD.n:0,camp:cfg.campo==='p'?'Pedreña':'Centro Nacional'};
+ {const cont=pv.m&&zone==='hole'&&pv.m.zone==='hole'&&pv.key===SR.key&&SR.m.n>pv.m.n;if(cont){if(pv.ok)SR.H.push(pv)}else SR.H=[]}
  SR.w={p:world.position.clone(),ry:world.rotation.y,cs:cup.p.scale.clone(),cy:cup.p.position.y,fs:cup.f.scale.clone(),fy:cup.f.position.y,fr:cup.f.rotation.y,cv:cup.p.visible,fv:cup.f.visible,tc:trU.c.value.clone(),fn:scene.fog?scene.fog.near:0,ff:scene.fog?scene.fog.far:0}}
 function srRes(){const d=Math.hypot(b.p[0],b.p[2]),pt=putt();let big,sm=[];
  if(b.mode==='hole'||b.in)big='¡Dentro!';else if(res.out)big=res.out==='ob'?'Fuera de límites':'Al agua';else big=num(D(d),pt?1:0)+' '+U();
@@ -2426,7 +2427,7 @@ function srTick(dt){if(!SR.on)return;if(!b||SR.f.length>=SR.mx){srStop();return}
  if(Golf.over(b)){if(!SR.ok&&res&&res.shown&&SR.f.length>8){SR.ok=1;SR.r=srRes()}if(doneT>1.15)srStop()}}
 
 /* audio de la repeticion: todo lo que suena (menos la musica) pasa por AM; mientras se graba, se copia */
-var AM=null,SPN=null,SPZ=null,ACO=null;
+var SRC=null,AM=null,SPN=null,SPZ=null,ACO=null;
 function srAu(){try{ACO=AudioNode.prototype.connect;AM=AC.createGain();ACO.call(AM,AC.destination);AudioNode.prototype.connect=function(t,...a){if(AM&&t===AC.destination&&this!==AM&&this!==mG)t=AM;return ACO.call(this,t,...a)}}catch(e){AM=null}}
 function srTap(v){if(!AM||!AC)return;try{
  if(!v){if(SPN){try{SPN.onaudioprocess=null;AM.disconnect(SPN);SPN.disconnect();SPZ.disconnect()}catch(e){}SPN=SPZ=null}return}
@@ -2438,21 +2439,22 @@ function srStop(){SR.on=0;srTap(0)}
 /* saltar el golpe: se termina la simulacion con los mismos fotogramas del juego, sin dibujar y sin sonidos, para que la repeticion salga completa */
 function srGhost(){if(!SR.on||SR.ok||!b||GE||RP||Golf.over(b)&&res.shown)return;if(S.ph!=='fly'&&S.ph!=='hit')return;
  const r0=ren.render;SRG=1;ren.render=()=>{};try{let n=0;while(SR.on&&b&&n++<900)frame(.05)}catch(e){try{console.warn('srGhost',e)}catch(x){}}finally{ren.render=r0;SRG=0}srStop()}
-async function srAudPrep(tot){try{const A=SR.au;if(!A||!A.L.length||!window.AudioEncoder||!window.AudioData)return null;
- let pk=0;for(const c of A.L)for(let i=0;i<c.length;i+=5){const v=Math.abs(c[i]);if(v>pk)pk=v}if(pk<.002)return null;
- let aud=null;for(const [cd,m,sr] of [['mp4a.40.2','aac',A.sr],['opus','opus',48000]]){const c={codec:cd,sampleRate:sr,numberOfChannels:2,bitrate:128000};try{const r=await AudioEncoder.isConfigSupported(c);if(r&&r.supported){aud={cfg:c,m,sr};break}}catch(e){}}
+async function srAudPrep(shots,durs,tot){try{if(!window.AudioEncoder||!window.AudioData)return null;
+ let pk=0,sr0=0;for(const sh of shots){const A=sh.au;if(!A||!A.L.length)continue;sr0=A.sr;for(const c of A.L)for(let i=0;i<c.length;i+=5){const v=Math.abs(c[i]);if(v>pk)pk=v}}
+ if(pk<.002||!sr0)return null;
+ let aud=null;for(const [cd,m,sr] of [['mp4a.40.2','aac',sr0],['opus','opus',48000]]){const c={codec:cd,sampleRate:sr,numberOfChannels:2,bitrate:128000};try{const r=await AudioEncoder.isConfigSupported(c);if(r&&r.supported){aud={cfg:c,m,sr};break}}catch(e){}}
  if(!aud)return null;
- const cat=ch=>{let n=0;for(const c of ch)n+=c.length;const o=new Float32Array(n);let p=0;for(const c of ch){o.set(c,p);p+=c.length}return o};
- let L=cat(A.L),R=cat(A.R);const pad=Math.round(Math.max(0,Math.min(.35,A.p0!=null?A.p0-A.a0:0))*A.sr);
- if(pad){const L2=new Float32Array(pad+L.length),R2=new Float32Array(pad+R.length);L2.set(L,pad);R2.set(R,pad);L=L2;R=R2}
- if(aud.sr!==A.sr){const k=A.sr/aud.sr,n=Math.floor(L.length/k),rs=a=>{const o=new Float32Array(n);for(let i=0;i<n;i++){const p=i*k,j=p|0,f=p-j;o[i]=a[j]*(1-f)+a[Math.min(a.length-1,j+1)]*f}return o};L=rs(L);R=rs(R)}
- const n=Math.min(L.length,Math.floor(tot*aud.sr)),fo=Math.min(n,Math.round(.12*aud.sr));for(let i=0;i<fo;i++){const g=i/fo;L[n-1-i]*=g;R[n-1-i]*=g}
- return{aud,L,R,n}}catch(e){return null}}
-let srV=0,srO=0,srC=0;function srUI(){const ok=SR.ok&&!SR.busy&&srKey()===SR.key;srO=body.contains('end')||body.contains('menu')||$('bx').classList.contains('on')?1:0;const v=ok&&!srO&&!GE&&!RP&&(S.ph==='aim'||S.ph==='addr'||(S.ph==='fly'&&res&&res.shown))?1:0;if(v!==srV){srV=v;body.toggle('srx',!!v)}const e=$('eRc');if(e)e.hidden=!ok}
+ const T=Math.floor(tot*sr0)+1;let L=new Float32Array(T),R=new Float32Array(T),off=0;
+ shots.forEach((sh,i)=>{const A=sh.au,len=Math.round(durs[i]*sr0);if(A&&A.L.length){const pad=Math.round(Math.max(0,Math.min(.35,A.p0!=null?A.p0-A.a0:0))*sr0),end=Math.min(off+len,T);let p=off+pad;
+  for(let c=0;c<A.L.length&&p<end;c++){const m=Math.min(A.L[c].length,end-p);L.set(A.L[c].subarray(0,m),p);R.set(A.R[c].subarray(0,m),p);p+=m}
+  const fo=Math.round(.12*sr0);for(let q=0;q<fo&&p-1-q>=off;q++){const g=q/fo;L[p-1-q]*=g;R[p-1-q]*=g}}off+=len});
+ if(aud.sr!==sr0){const k=sr0/aud.sr,n=Math.floor(L.length/k),rs=a=>{const o=new Float32Array(n);for(let i=0;i<n;i++){const p=i*k,j=p|0,f=p-j;o[i]=a[j]*(1-f)+a[Math.min(a.length-1,j+1)]*f}return o};L=rs(L);R=rs(R)}
+ return{aud,L,R,n:Math.min(L.length,Math.floor(tot*aud.sr))}}catch(e){return null}}
+let srV=0,srO=0,srC=0;function srUI(){const ok=SR.ok&&!SR.busy&&srKey()===SR.key;srO=body.contains('end')||body.contains('menu')||$('bx').classList.contains('on')?1:0;const v=ok&&!srO&&!GE&&!RP&&(S.ph==='aim'||S.ph==='addr'||(S.ph==='fly'&&res&&res.shown))?1:0;if(v!==srV){srV=v;body.toggle('srx',!!v)}const e=$('eRw');if(e){e.hidden=!ok;$('eRh').hidden=!(SR.H.length&&SR.H.every(h=>h.key===SR.key))}}
 const srLib=()=>window.Mp4Muxer?Promise.resolve():new Promise((ok,ko)=>{const q=document.createElement('script');q.src='lib/mp4-muxer.min.js';q.onload=ok;q.onerror=()=>ko(new Error('lib'));document.head.appendChild(q)});
 const srImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
 const srRR=(x,X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
-function srOver(x,OW,OH,t,Tt,logo,fam,sp){const u=OW/720,m=SR.m,r=SR.r,ink='#16324a',paper='#fffdf6',pill=(X,Y,w,h,fill)=>{x.save();srRR(x,X,Y+7*u,w,h,22*u);x.fillStyle=ink;x.fill();srRR(x,X,Y,w,h,22*u);x.fillStyle=fill||paper;x.fill();x.lineWidth=6*u;x.strokeStyle=ink;x.stroke();x.restore()};
+function srOver(x,OW,OH,t,Tt,logo,fam,sp){const u=OW/720,m=SRC.m,r=SRC.r,ink='#16324a',paper='#fffdf6',pill=(X,Y,w,h,fill)=>{x.save();srRR(x,X,Y+7*u,w,h,22*u);x.fillStyle=ink;x.fill();srRR(x,X,Y,w,h,22*u);x.fillStyle=fill||paper;x.fill();x.lineWidth=6*u;x.strokeStyle=ink;x.stroke();x.restore()};
  const where=m.zone==='hole'?m.camp+' · Hoyo '+m.hole:(SRZ[m.zone]||'Golfinger'),l2=(m.zone==='hole'&&m.n?'Golpe '+m.n+' · ':'')+m.club;
  const nm=m.name||'Golfinger';x.textBaseline='alphabetic';
  x.font=`${54*u}px ${fam}`;const w1=x.measureText(nm).width;x.font=`${32*u}px ${fam}`;const w2=Math.max(x.measureText(l2).width,x.measureText(where).width);
@@ -2463,49 +2465,54 @@ function srOver(x,OW,OH,t,Tt,logo,fam,sp){const u=OW/720,m=SR.m,r=SR.r,ink='#163
  if(logo){const lw=OW*.27,lh=lw*logo.naturalHeight/logo.naturalWidth;x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=18*u;x.drawImage(logo,34*u,OH-lh-34*u,lw,lh);x.restore()}
  if(sp){const pw=OW*.4,ph=pw*sp.naturalHeight/sp.naturalWidth,X=OW-pw-40*u,Y=OH-ph-46*u;x.save();x.textAlign='center';x.fillStyle='#fff';x.font=`${22*u}px ${fam}`;x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=8*u;x.fillText('PATROCINA',X+pw/2,Y-10*u);x.restore();x.save();x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=14*u;x.drawImage(sp,X,Y,pw,ph);x.drawImage(sp,X,Y,pw,ph);x.restore()}}
 const SRZ={range:'Campo de prácticas',chip:'Chip',putt:'Putt'};
-async function srExport(){
- if(SR.busy||!SR.ok||srKey()!==SR.key)return;SR.busy=1;SR.cancel=0;srUI();tock();
+async function srExport(all){
+ if(SR.busy||!SR.ok||srKey()!==SR.key)return;
+ const cur={f:SR.f,m:SR.m,r:SR.r,w:SR.w,au:SR.au,key:SR.key},shots=all&&SR.H.length&&SR.H.every(h=>h.key===SR.key)?[...SR.H,cur]:[cur],many=shots.length>1,FN=many?'Golfinger-hoyo.mp4':'Golfinger-repeticion.mp4';
+ SR.busy=1;SR.cancel=0;srUI();tock();
  const wasRun=run;let url=null,okEnd=0;
  const hid=[aimL,aimR,aimC,aimA,guide,lastM,arM,flow,hBlob,stM,bkM,tee].filter(Boolean).map(o=>[o,o.visible]),svW={p:world.position.clone(),ry:world.rotation.y},svC={cs:cup.p.scale.clone(),cy:cup.p.position.y,fs:cup.f.scale.clone(),fy:cup.f.position.y,fr:cup.f.rotation.y,cv:cup.p.visible,fv:cup.f.visible},svT={tc:trU.c.value.clone(),to:trU.o.value,tv:trail.visible,pts,fn:scene.fog?scene.fog.near:0,ff:scene.fog?scene.fog.far:0,h1:hB.fg.value,h2:gU.fg.value};
- box(`<h2 class="big">Creando tu repetición</h2><p>Un momento…</p><div class="rcp"><i id="rcI"></i></div><button class="lnk x">Cancelar</button>`,q=>{q.querySelector('.x').onclick=()=>{SR.cancel=1}});
+ box(`<h2 class="big">${many?'Creando el vídeo del hoyo':'Creando tu repetición'}</h2><p>${many?'Son '+shots.length+' golpes, puede tardar un poco…':'Un momento…'}</p><div class="rcp"><i id="rcI"></i></div><button class="lnk x">Cancelar</button>`,q=>{q.querySelector('.x').onclick=()=>{SR.cancel=1}});
  try{
   await srLib();if(!window.VideoEncoder)throw new Error('nosup');
-  const L=cv.width>cv.height,OW=L?1280:720,OH=L?720:1280,FPS=30,F=SR.f,TT=F[F.length-1][0],hold=1.9,tot=Math.min(24,TT+hold),N=Math.ceil(tot*FPS);
+  const L=cv.width>cv.height,OW=L?1280:720,OH=L?720:1280,FPS=30,durs=shots.map((sh,i)=>Math.ceil(Math.min(24,sh.f[sh.f.length-1][0]+(i===shots.length-1?1.9:1))*FPS)/FPS),Ns=durs.map(d=>Math.round(d*FPS)),tot=durs.reduce((a,b)=>a+b,0),NN=Ns.reduce((a,b)=>a+b,0);
   let cfgE=null,mc='avc';for(const [cd,m] of [['avc1.640028','avc'],['avc1.4d0028','avc'],['avc1.42001f','avc'],['vp09.00.10.08','vp9']]){const c={codec:cd,width:OW,height:OH,bitrate:5e6,framerate:FPS};try{const r=await VideoEncoder.isConfigSupported(c);if(r&&r.supported){cfgE=c;mc=m;break}}catch(e){}}
   if(!cfgE)throw new Error('nosup');
-  const AP=await srAudPrep(tot),mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:mc,width:OW,height:OH},...(AP?{audio:{codec:AP.aud.m,numberOfChannels:2,sampleRate:AP.aud.sr}}:{}),fastStart:'in-memory'});let eErr=null,aErr=null,AE=null,aPos=0;
+  const AP=await srAudPrep(shots,durs,tot),mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:mc,width:OW,height:OH},...(AP?{audio:{codec:AP.aud.m,numberOfChannels:2,sampleRate:AP.aud.sr}}:{}),fastStart:'in-memory'});let eErr=null,aErr=null,AE=null,aPos=0;
   const feedA=ts=>{if(!AE)return;const lim=Math.min(AP.n,Math.floor(ts*AP.aud.sr));while(aPos<lim){const m=Math.min(2048,lim-aPos),d=new Float32Array(m*2);d.set(AP.L.subarray(aPos,aPos+m),0);d.set(AP.R.subarray(aPos,aPos+m),m);const ad=new AudioData({format:'f32-planar',sampleRate:AP.aud.sr,numberOfFrames:m,numberOfChannels:2,timestamp:Math.round(aPos/AP.aud.sr*1e6),data:d});AE.encode(ad);ad.close();aPos+=m}};
   const enc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>{eErr=e}});enc.configure(cfgE);if(AP){AE=new AudioEncoder({output:(c,m)=>mux.addAudioChunk(c,m),error:e=>{aErr=e}});AE.configure(AP.aud.cfg)}
   const oc=document.createElement('canvas');oc.width=OW;oc.height=OH;const x=oc.getContext('2d');
   const fam=getComputedStyle($('word')).fontFamily||'sans-serif';try{await document.fonts.load('40px '+fam.split(',')[0])}catch(e){}
   const logo=await srImg('brand/svg/golfinger-logo.svg'),sp=await srImg('brand/traced-logo.png');
-  /* la escena tal y como estaba en el golpe */
   run=false;for(const o of hid)o[0].visible=false;
-  const W0=SR.w;world.rotation.y=W0.ry;world.position.copy(W0.p);world.updateMatrix();world.updateMatrixWorld(true);
-  cup.p.scale.copy(W0.cs);cup.p.position.y=W0.cy;cup.f.scale.copy(W0.fs);cup.f.position.y=W0.fy;cup.f.rotation.y=W0.fr;cup.p.visible=W0.cv;cup.f.visible=W0.fv;
-  trU.c.value.copy(W0.tc);trU.o.value=.9;if(scene.fog){scene.fog.near=W0.fn;scene.fog.far=W0.ff}hB.fg.value=gU.fg.value=1;
-  const qa=new T.Quaternion(),qb=new T.Quaternion(),pt=SR.m.zone==='putt'||putt(),ch=SR.m.zone==='chip';let tp=[],j=0;
-  const cw=cv.width,chh=cv.height,ta=OW/OH,sa=cw/chh,sw=sa>ta?chh*ta:cw,sh=sa>ta?chh:cw/ta,sx=(cw-sw)/2,sy=(chh-sh)/2;
-  for(let k=0;k<N;k++){
-   if(SR.cancel)throw new Error('cancel');if(eErr)throw eErr;
-   const t=Math.min(k/FPS,TT);while(j<F.length-2&&F[j+1][0]<=t)j++;const A=F[j],B=F[Math.min(F.length-1,j+1)],u=B[0]>A[0]?Math.min(1,Math.max(0,(t-A[0])/(B[0]-A[0]))):0,li=(i)=>A[i]+(B[i]-A[i])*u;
-   ball.position.set(li(1),li(2),li(3));qa.fromArray(A,4);qb.fromArray(B,4);ball.quaternion.slerpQuaternions(qa,qb,u);ball.scale.set(li(8),li(9),li(10));ball.visible=!!A[11];
-   blob.position.set(li(12),li(13),li(14));blob.scale.setScalar(li(15));blob.material.opacity=li(16);
-   cam.position.set(li(17),li(18),li(19));qa.fromArray(A,20);qb.fromArray(B,20);cam.quaternion.slerpQuaternions(qa,qb,u);cam.fov=li(24);cam.updateProjectionMatrix();
-   qa.fromArray(A,25);qb.fromArray(B,25);spinN.quaternion.slerpQuaternions(qa,qb,u);
-   const rv=A[29]&&A.length>30;rig.visible=!!rv;if(rv){let i=30;for(const o of SRO){o.position.fromArray(A,i);i+=3;o.quaternion.fromArray(A,i);i+=4;o.scale.fromArray(A,i);i+=3;o.visible=!!A[i++]}}
-   /* estela */
-   if(t<TT||k===0){if(!tp.length||ball.position.distanceToSquared(tp[tp.length-1])>(pt?.0016:ch?.01:.16)){tp.push(ball.position.clone());if(tp.length>TN-1)tp=tp.filter((_,i)=>i%2||i>tp.length-60)}}
-   const q=tp.concat([ball.position.clone()]),n=q.length,s2=V(0,0,0),d2=V(0,0,0);trail.visible=n>2;if(trail.visible){for(let i=0;i<TN;i++){const jj=Math.min(i,n-1),p=q[jj];d2.copy(q[Math.min(n-1,jj+1)]).sub(q[Math.max(0,jj-1)]);s2.copy(cam.position).sub(p);const l=s2.length();s2.cross(d2).normalize().multiplyScalar((cfg.fix&&!pt?.0056:.0034)*l*(.25+.75*jj/n));trP.set([p.x-s2.x,p.y-s2.y,p.z-s2.z,p.x+s2.x,p.y+s2.y,p.z+s2.z],i*6);trA[i*2]=trA[i*2+1]=i>=n?0:Math.pow(jj/n,.7)*clamp(l/3)}trG.attributes.position.needsUpdate=trG.attributes.a.needsUpdate=true}
-   ren.render(scene,cam);x.drawImage(cv,sx,sy,sw,sh,0,0,OW,OH);srOver(x,OW,OH,k/FPS,tot,logo,fam,sp);
-   feedA((k+1)/FPS);if(aErr)throw aErr;const fr=new VideoFrame(oc,{timestamp:Math.round(k*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(fr,{keyFrame:k%FPS===0});fr.close();
-   if(k%3===2){const pr=$('rcI');if(pr)pr.style.width=Math.round(k/N*100)+'%';while(enc.encodeQueueSize>6)await new Promise(r=>setTimeout(r,4));await new Promise(r=>setTimeout(r,0))}}
+  const qa=new T.Quaternion(),qb=new T.Quaternion(),cw=cv.width,chh=cv.height,ta=OW/OH,sa=cw/chh,sw=sa>ta?chh*ta:cw,sh_=sa>ta?chh:cw/ta,sx=(cw-sw)/2,sy=(chh-sh_)/2;let kB=0;
+  for(let si=0;si<shots.length;si++){
+   const sh=shots[si],F=sh.f,TT=F[F.length-1][0],N=Ns[si],W0=sh.w,pt=sh.m.zone==='putt'||sh.m.club==='Putter',ch=sh.m.zone==='chip';let tp=[],j=0;SRC=sh;
+   /* la escena tal y como estaba en ese golpe */
+   world.rotation.y=W0.ry;world.position.copy(W0.p);world.updateMatrix();world.updateMatrixWorld(true);
+   cup.p.scale.copy(W0.cs);cup.p.position.y=W0.cy;cup.f.scale.copy(W0.fs);cup.f.position.y=W0.fy;cup.f.rotation.y=W0.fr;cup.p.visible=W0.cv;cup.f.visible=W0.fv;
+   trU.c.value.copy(W0.tc);trU.o.value=.9;if(scene.fog){scene.fog.near=W0.fn;scene.fog.far=W0.ff}hB.fg.value=gU.fg.value=1;
+   for(let k=0;k<N;k++){
+    if(SR.cancel)throw new Error('cancel');if(eErr)throw eErr;
+    const t=Math.min(k/FPS,TT);while(j<F.length-2&&F[j+1][0]<=t)j++;const A=F[j],B=F[Math.min(F.length-1,j+1)],u=B[0]>A[0]?Math.min(1,Math.max(0,(t-A[0])/(B[0]-A[0]))):0,li=(i)=>A[i]+(B[i]-A[i])*u;
+    ball.position.set(li(1),li(2),li(3));qa.fromArray(A,4);qb.fromArray(B,4);ball.quaternion.slerpQuaternions(qa,qb,u);ball.scale.set(li(8),li(9),li(10));ball.visible=!!A[11];
+    blob.position.set(li(12),li(13),li(14));blob.scale.setScalar(li(15));blob.material.opacity=li(16);
+    cam.position.set(li(17),li(18),li(19));qa.fromArray(A,20);qb.fromArray(B,20);cam.quaternion.slerpQuaternions(qa,qb,u);cam.fov=li(24);cam.updateProjectionMatrix();
+    qa.fromArray(A,25);qb.fromArray(B,25);spinN.quaternion.slerpQuaternions(qa,qb,u);
+    const rv=A[29]&&A.length>30;rig.visible=!!rv;if(rv){let i=30;for(const o of SRO){o.position.fromArray(A,i);i+=3;o.quaternion.fromArray(A,i);i+=4;o.scale.fromArray(A,i);i+=3;o.visible=!!A[i++]}}
+    /* estela */
+    if(t<TT||k===0){if(!tp.length||ball.position.distanceToSquared(tp[tp.length-1])>(pt?.0016:ch?.01:.16)){tp.push(ball.position.clone());if(tp.length>TN-1)tp=tp.filter((_,i)=>i%2||i>tp.length-60)}}
+    const q=tp.concat([ball.position.clone()]),n=q.length,s2=V(0,0,0),d2=V(0,0,0);trail.visible=n>2;if(trail.visible){for(let i=0;i<TN;i++){const jj=Math.min(i,n-1),p=q[jj];d2.copy(q[Math.min(n-1,jj+1)]).sub(q[Math.max(0,jj-1)]);s2.copy(cam.position).sub(p);const l=s2.length();s2.cross(d2).normalize().multiplyScalar((cfg.fix&&!pt?.0056:.0034)*l*(.25+.75*jj/n));trP.set([p.x-s2.x,p.y-s2.y,p.z-s2.z,p.x+s2.x,p.y+s2.y,p.z+s2.z],i*6);trA[i*2]=trA[i*2+1]=i>=n?0:Math.pow(jj/n,.7)*clamp(l/3)}trG.attributes.position.needsUpdate=trG.attributes.a.needsUpdate=true}
+    ren.render(scene,cam);x.drawImage(cv,sx,sy,sw,sh_,0,0,OW,OH);srOver(x,OW,OH,k/FPS,durs[si],logo,fam,sp);
+    feedA((kB+k+1)/FPS);if(aErr)throw aErr;
+    const fr=new VideoFrame(oc,{timestamp:Math.round((kB+k)*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(fr,{keyFrame:(kB+k)%FPS===0});fr.close();
+    if(k%3===2){const pr=$('rcI');if(pr)pr.style.width=Math.round((kB+k)/NN*100)+'%';while(enc.encodeQueueSize>6)await new Promise(r=>setTimeout(r,4));await new Promise(r=>setTimeout(r,0))}}
+   kB+=N}
   feedA(1e9);await enc.flush();enc.close();if(AE){await AE.flush();AE.close()}if(aErr)throw aErr;mux.finalize();
   const blob_=new Blob([mux.target.buffer],{type:'video/mp4'});url=URL.createObjectURL(blob_);okEnd=1;
-  const file=new File([blob_],'Golfinger-repeticion.mp4',{type:'video/mp4'}),txt='Mi golpe en Golfinger · golfinger.vercel.app';
-  const dl=()=>{const a=document.createElement('a');a.href=url;a.download='Golfinger-repeticion.mp4';document.body.appendChild(a);a.click();a.remove()};
-  box(`<h2 class="big">Tu repetición</h2><video class="rcv" src="${url}" playsinline loop controls></video><p class="rcs">Compártela por WhatsApp, Instagram (reel, historia o mensaje), TikTok o correo.</p><div class="cta"><button class="pill cp">Guardar</button><button class="pill big go">Compartir</button></div><button class="lnk x">Cerrar</button>`,q=>{
-   const v=q.querySelector('video');v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})
+  const file=new File([blob_],FN,{type:'video/mp4'}),txt='Mi golpe en Golfinger · golfinger.vercel.app';
+  const dl=()=>{const a=document.createElement('a');a.href=url;a.download=FN;document.body.appendChild(a);a.click();a.remove()};
+  box(`<h2 class="big">${many?'Tu hoyo':'Tu repetición'}</h2><video class="rcv" src="${url}" playsinline loop controls></video><p class="rcs">Compártelo por WhatsApp, Instagram (reel, historia o mensaje), TikTok o correo.</p><div class="cta"><button class="pill cp">Guardar</button><button class="pill big go">Compartir</button></div><button class="lnk x">Cerrar</button>`,q=>{
+   const v=q.querySelector('video');v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});
    q.querySelector('.cp').onclick=()=>{tock();dl()};
    q.querySelector('.go').onclick=async()=>{tock();if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Golfinger',text:txt})}catch(e){if(e.name!=='AbortError')dl()}}else dl()};
    q.querySelector('.x').onclick=()=>{tock();unbox();setTimeout(()=>{try{URL.revokeObjectURL(url)}catch(e){}},400)}})
@@ -2516,8 +2523,8 @@ async function srExport(){
   world.rotation.y=svW.ry;world.position.copy(svW.p);world.updateMatrix();world.updateMatrixWorld(true);
   cup.p.scale.copy(svC.cs);cup.p.position.y=svC.cy;cup.f.scale.copy(svC.fs);cup.f.position.y=svC.fy;cup.f.rotation.y=svC.fr;cup.p.visible=svC.cv;cup.f.visible=svC.fv;
   trU.c.value.copy(svT.tc);trU.o.value=svT.to;trail.visible=svT.tv;pts=svT.pts;if(scene.fog){scene.fog.near=svT.fn;scene.fog.far=svT.ff}hB.fg.value=svT.h1;gU.fg.value=svT.h2;
-  for(const o of hid)o[0].visible=o[1];run=wasRun;SR.busy=0}}
-$('rcB').onclick=()=>srExport();$('eRc').onclick=()=>srExport();
+  for(const o of hid)o[0].visible=o[1];run=wasRun;SRC=null;SR.busy=0}}
+$('rcB').onclick=()=>srExport();$('eRc').onclick=()=>srExport();$('eRh').onclick=()=>srExport(1);
 /* telemetria ligera de rendimiento (anonima) */
 const PFM={h:new Uint16Array(202),n:0,sec:0,long:0,frz:0,mx:0,last:0,sid:Math.random().toString(36).slice(2,10)+Date.now().toString(36),ne:0,seen:{},ver:'p55'};
 function pfInfo(){const u=navigator.userAgent,o=/iPhone|iPad|iPod/.test(u)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'macOS':/Linux/.test(u)?'Linux':'?',b=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'?';
@@ -2619,7 +2626,7 @@ requestAnimationFrame(loop)})();
 /* Pantalla de arranque: la bola saltando, hasta que el juego está listo (mínimo 0,7 s para que se vea el salto) */
 setTimeout(()=>{const b=$('boot');if(!b)return;b.className='x';setTimeout(()=>{b.className='h'},340)},Math.max(60,700-(performance.now()-(window._b0||0))));
 setTimeout(async()=>{for(const k of ['D','E','C','B','A','P','Q','R']){await loadTile(k).catch(()=>{});await new Promise(q=>setTimeout(q,250))}},350);
-window.lab={finish,audio,cfg,get AC(){return AC},SR,srExport,get srV(){return srV},get EX(){return EX},dvOpen,dvSign,duskSet,impMus,get SONG2(){return SONG},get mN2(){return mN},get RND2(){return RND},page,startImp,o6,OPT,fxUI,get RG(){return RG},bkCheck,bkHit,bkTick,FOR,get BK(){return BK},bkLoad,get S2(){return S},get cfg2(){return cfg},mapAim,get RG(){return RG},TGT,tgtHit,tmVals,tmOpen,tmAt,pickOn,pickAt,get tmD(){return tmD},api,playMatch,challenge,cpOpen,cpDraw,CP,flush,watch,get MT(){return MT},get FR(){return FR},get RP(){return RP},seeded,impact,get AC2(){return AC},eqOpen,eqClose,eqShow,refit,buildMan,get GE(){return GE},mark,marks,cl,turf,bU,cup,get cam(){return cam},get WN(){return WN},set WN(v){WN=v;label()},windy,windTo,windV,windTxt,faceUI,blow,label,openCard,paintCard,closeCard,shareCard,nextSong,get song(){return{n:mN,on:!!mS_,state:AC&&AC.state,lv:mLv,dec:SONG.map(q=>q.b&&q.b.duration)}},get AC(){return AC},get pos(){return bpos_},setPos,RND,HOLES,get HN(){return HN},plan,distAt,bsAt,carAt,sh,get TB(){return TB},get nest(){return nest},set nest(v){nest=v;tbKey='';pose();tick()},set lie(v){lie=v;tbKey='';pose();tick()},runOut,ren,startHole,teeOff,setSpot,get RD(){return RD},get C16(){return C16},loadTile,TL,HL,get lie(){return lie},mapOn:()=>$('mapB').click(),ST,hit:(a,c,p,s,l)=>{if(S.ph==='addr')hit(a,c,p,s,l)},frame,pause:v=>run=!v,S,cfg,setClub,apply,enter,menu,toAim,toAddr,moveBall,pose,st,set P(v){P=v;pose()},get P(){return P},get ball(){return b},get res(){return res},cupL};
+window.lab={endHole,finish,audio,cfg,get AC(){return AC},SR,srExport,get srV(){return srV},get EX(){return EX},dvOpen,dvSign,duskSet,impMus,get SONG2(){return SONG},get mN2(){return mN},get RND2(){return RND},page,startImp,o6,OPT,fxUI,get RG(){return RG},bkCheck,bkHit,bkTick,FOR,get BK(){return BK},bkLoad,get S2(){return S},get cfg2(){return cfg},mapAim,get RG(){return RG},TGT,tgtHit,tmVals,tmOpen,tmAt,pickOn,pickAt,get tmD(){return tmD},api,playMatch,challenge,cpOpen,cpDraw,CP,flush,watch,get MT(){return MT},get FR(){return FR},get RP(){return RP},seeded,impact,get AC2(){return AC},eqOpen,eqClose,eqShow,refit,buildMan,get GE(){return GE},mark,marks,cl,turf,bU,cup,get cam(){return cam},get WN(){return WN},set WN(v){WN=v;label()},windy,windTo,windV,windTxt,faceUI,blow,label,openCard,paintCard,closeCard,shareCard,nextSong,get song(){return{n:mN,on:!!mS_,state:AC&&AC.state,lv:mLv,dec:SONG.map(q=>q.b&&q.b.duration)}},get AC(){return AC},get pos(){return bpos_},setPos,RND,HOLES,get HN(){return HN},plan,distAt,bsAt,carAt,sh,get TB(){return TB},get nest(){return nest},set nest(v){nest=v;tbKey='';pose();tick()},set lie(v){lie=v;tbKey='';pose();tick()},runOut,ren,startHole,teeOff,setSpot,get RD(){return RD},get C16(){return C16},loadTile,TL,HL,get lie(){return lie},mapOn:()=>$('mapB').click(),ST,hit:(a,c,p,s,l)=>{if(S.ph==='addr')hit(a,c,p,s,l)},frame,pause:v=>run=!v,S,cfg,setClub,apply,enter,menu,toAim,toAddr,moveBall,pose,st,set P(v){P=v;pose()},get P(){return P},get ball(){return b},get res(){return res},cupL};
 }
 </script>
 </body></html>
