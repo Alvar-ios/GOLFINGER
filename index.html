@@ -1338,9 +1338,9 @@ const cup=new T.Group();world.add(cup);{const a=new T.Group();{const c=document.
 
 /* ---------- Sonido ---------- */
 let AC,nz,wh,whF;
-function audio(){if(!cfg.snd&&!cfg.mus)return;try{if(!AC){AC=new(window.AudioContext||webkitAudioContext)();nz=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+function audio(){if(!cfg.snd&&!cfg.mus)return;try{if(!AC){AC=new(window.AudioContext||webkitAudioContext)();srAu();nz=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const s=AC.createBufferSource();s.buffer=nz;s.loop=true;whF=AC.createBiquadFilter();whF.type='bandpass';whF.Q.value=1.1;wh=AC.createGain();wh.gain.value=0;s.connect(whF).connect(wh).connect(AC.destination);s.start()}if(AC.state!=='running')AC.resume();music()}catch(e){}}
-const on=()=>AC&&cfg.snd&&AC.state==='running';
+var SRG=0;const on=()=>!SRG&&AC&&cfg.snd&&AC.state==='running';
 /* Banda sonora: cuatro temas en bucle que se van turnando cada dos vueltas. Más presente en el menú y por debajo al jugar */
 const SONG=[{id:'mS1',t:'Nokie Golf Song',s:0,e:18.28,L:20},{id:'mS0',t:'Tiger on the Woods (crashed)',s:0.09,e:19.6,L:20},{id:'mS3',t:'Roque Rage',s:0.41,e:19.85,L:20},{id:'mS2',t:'Mickelson touching your Daughter',s:0,e:31.74,L:20},{u:'musica/sunny-resort-groove.m4a',t:'Sunny Resort Groove',s:0,e:40,L:40}];
 
@@ -1720,7 +1720,7 @@ function verdict(){
  res.msg=b.lip?'Iba dentro: con menos fuerza cae.':al<-.15&&b.near>.12?`Corto por ${far(-al)}: sube más el palo.`+(Math.abs(b.p[2]*b.cup[0]-b.p[0]*b.cup[1])/b.D>.35?' Y fuera de línea.':''):sl>.007&&Math.abs(low)>b.near*.5?(low>0?'Se ha caído por el lado bajo: apunta más arriba.':'Por el lado alto: dale menos caída.'):al>1.2?'Larga: sube menos el palo.':'Rozando el hoyo.';
  if(al>1.5&&!b.lip)res.msg+=res.msg.startsWith('Larga')?'':' Y larga.'}
 function finish(){ /* resolver lo que falte y volver a la bola */
- if(b){if(!Golf.over(b)){let n=0;while(!Golf.over(b)&&n++<12000){Golf.step(b,1/240);recStep()}if(!Golf.over(b))b.mode='stop'}verdict();rest();show()}newBall()}
+ srGhost();if(b){if(!Golf.over(b)){let n=0;while(!Golf.over(b)&&n++<12000){Golf.step(b,1/240);recStep()}if(!Golf.over(b))b.mode='stop'}verdict();rest();show()}newBall()}
 function rest(){if(b.kept||b.mode==='hole'||zone==='hole')return;b.kept=1;const i=world.matrix.clone().invert();
  if(zone==='putt'){const a=ghG.attributes.position.array,n=pts.length;if(n>2){const c=k=>pts[Math.min(n-1,Math.round(k*(n-1)/(GN-1)))].clone().applyMatrix4(i);for(let k=0;k<GN;k++){const p=c(k),d=c(Math.min(GN-1,k+3)).sub(c(Math.max(0,k-3)));d.y=0;d.normalize().multiplyScalar(.017);const y=Golf.H(G,p.x,-p.z)+.022;a.set([p.x-d.z,y,p.z+d.x,p.x+d.z,y,p.z-d.x],k*6)}ghG.attributes.position.needsUpdate=true;ghost.visible=true}return}
  const k=zone==='chip'?.045:.09;pO.position.set(b.p[2],b.p[1]+k*.6,-b.p[0]).applyMatrix4(i);pO.rotation.set(0,0,0);pO.scale.setScalar(k);pO.updateMatrix();old.setMatrixAt(oldN%14,pO.matrix);oldN++;old.count=Math.min(14,oldN);old.instanceMatrix.needsUpdate=true}
@@ -2409,21 +2409,45 @@ function frame(dt){
 const SR={f:[],t:0,on:0,ok:0,busy:0,key:'',m:null,w:null,r:null,mx:2400,cancel:0};
 const SRO=[];rig.traverse(o=>SRO.push(o));
 const srKey=()=>zone+'|'+HN+'|'+cfg.campo;
-function srStart(){SR.f=[];SR.t=0;SR.on=1;SR.ok=0;SR.key=srKey();SR.r=null;
+function srStart(){SR.f=[];SR.t=0;SR.on=1;SR.ok=0;srTap(1);SR.key=srKey();SR.r=null;
  SR.m={name:(cfg.me&&cfg.me.name)||'',club:club().name,zone,hole:zone==='hole'?HN:0,n:zone==='hole'?RD.n:0,camp:cfg.campo==='p'?'Pedreña':'Centro Nacional'};
  SR.w={p:world.position.clone(),ry:world.rotation.y,cs:cup.p.scale.clone(),cy:cup.p.position.y,fs:cup.f.scale.clone(),fy:cup.f.position.y,fr:cup.f.rotation.y,cv:cup.p.visible,fv:cup.f.visible,tc:trU.c.value.clone(),fn:scene.fog?scene.fog.near:0,ff:scene.fog?scene.fog.far:0}}
 function srRes(){const d=Math.hypot(b.p[0],b.p[2]),pt=putt();let big,sm=[];
  if(b.mode==='hole'||b.in)big='¡Dentro!';else if(res.out)big=res.out==='ob'?'Fuera de límites':'Al agua';else big=num(D(d),pt?1:0)+' '+U();
  sm.push(num(res.v*MPH,pt?1:0)+' mph');if(!pt&&b.apex>1)sm.push('altura '+num(D(b.apex),0)+' '+U());if(res.word&&!/^(Recta)$/.test(res.word))sm.unshift(res.word);
  return{big,sm}}
-function srTick(dt){if(!SR.on)return;if(!b||SR.f.length>=SR.mx){SR.on=0;return}
+function srTick(dt){if(!SR.on)return;if(!b||SR.f.length>=SR.mx){srStop();return}
  SR.t+=dt;const rv=rig.visible,a=new Float32Array(30+(rv?SRO.length*11:0));let i=0;
  a[i++]=SR.t;ball.position.toArray(a,i);i+=3;ball.quaternion.toArray(a,i);i+=4;ball.scale.toArray(a,i);i+=3;a[i++]=ball.visible?1:0;
  blob.position.toArray(a,i);i+=3;a[i++]=blob.scale.x;a[i++]=blob.material.opacity;
  cam.position.toArray(a,i);i+=3;cam.quaternion.toArray(a,i);i+=4;a[i++]=cam.fov;spinN.quaternion.toArray(a,i);i+=4;a[i++]=rv?1:0;
  if(rv)for(const o of SRO){o.position.toArray(a,i);i+=3;o.quaternion.toArray(a,i);i+=4;o.scale.toArray(a,i);i+=3;a[i++]=o.visible?1:0}
  SR.f.push(a);
- if(Golf.over(b)){if(!SR.ok&&res&&res.shown&&SR.f.length>8){SR.ok=1;SR.r=srRes()}if(doneT>1.15)SR.on=0}}
+ if(Golf.over(b)){if(!SR.ok&&res&&res.shown&&SR.f.length>8){SR.ok=1;SR.r=srRes()}if(doneT>1.15)srStop()}}
+
+/* audio de la repeticion: todo lo que suena (menos la musica) pasa por AM; mientras se graba, se copia */
+var AM=null,SPN=null,SPZ=null,ACO=null;
+function srAu(){try{ACO=AudioNode.prototype.connect;AM=AC.createGain();ACO.call(AM,AC.destination);AudioNode.prototype.connect=function(t,...a){if(AM&&t===AC.destination&&this!==AM&&this!==mG)t=AM;return ACO.call(this,t,...a)}}catch(e){AM=null}}
+function srTap(v){if(!AM||!AC)return;try{
+ if(!v){if(SPN){try{SPN.onaudioprocess=null;AM.disconnect(SPN);SPN.disconnect();SPZ.disconnect()}catch(e){}SPN=SPZ=null}return}
+ srTap(0);SR.au={sr:AC.sampleRate,L:[],R:[],a0:AC.currentTime,p0:null,n:0};
+ const p=AC.createScriptProcessor(4096,2,2),z=AC.createGain();z.gain.value=0;
+ p.onaudioprocess=e=>{const A=SR.au;if(!A||SPN!==p||A.n>24*A.sr)return;const I=e.inputBuffer;if(A.p0==null)A.p0=e.playbackTime;A.L.push(I.getChannelData(0).slice());A.R.push(I.getChannelData(I.numberOfChannels>1?1:0).slice());A.n+=I.length};
+ AM.connect(p);p.connect(z);ACO.call(z,AC.destination);SPN=p;SPZ=z}catch(e){SPN=SPZ=null}}
+function srStop(){SR.on=0;srTap(0)}
+/* saltar el golpe: se termina la simulacion con los mismos fotogramas del juego, sin dibujar y sin sonidos, para que la repeticion salga completa */
+function srGhost(){if(!SR.on||SR.ok||!b||GE||RP||Golf.over(b)&&res.shown)return;if(S.ph!=='fly'&&S.ph!=='hit')return;
+ const r0=ren.render;SRG=1;ren.render=()=>{};try{let n=0;while(SR.on&&b&&n++<900)frame(.05)}catch(e){try{console.warn('srGhost',e)}catch(x){}}finally{ren.render=r0;SRG=0}srStop()}
+async function srAudPrep(tot){try{const A=SR.au;if(!A||!A.L.length||!window.AudioEncoder||!window.AudioData)return null;
+ let pk=0;for(const c of A.L)for(let i=0;i<c.length;i+=5){const v=Math.abs(c[i]);if(v>pk)pk=v}if(pk<.002)return null;
+ let aud=null;for(const [cd,m,sr] of [['mp4a.40.2','aac',A.sr],['opus','opus',48000]]){const c={codec:cd,sampleRate:sr,numberOfChannels:2,bitrate:128000};try{const r=await AudioEncoder.isConfigSupported(c);if(r&&r.supported){aud={cfg:c,m,sr};break}}catch(e){}}
+ if(!aud)return null;
+ const cat=ch=>{let n=0;for(const c of ch)n+=c.length;const o=new Float32Array(n);let p=0;for(const c of ch){o.set(c,p);p+=c.length}return o};
+ let L=cat(A.L),R=cat(A.R);const pad=Math.round(Math.max(0,Math.min(.35,A.p0!=null?A.p0-A.a0:0))*A.sr);
+ if(pad){const L2=new Float32Array(pad+L.length),R2=new Float32Array(pad+R.length);L2.set(L,pad);R2.set(R,pad);L=L2;R=R2}
+ if(aud.sr!==A.sr){const k=A.sr/aud.sr,n=Math.floor(L.length/k),rs=a=>{const o=new Float32Array(n);for(let i=0;i<n;i++){const p=i*k,j=p|0,f=p-j;o[i]=a[j]*(1-f)+a[Math.min(a.length-1,j+1)]*f}return o};L=rs(L);R=rs(R)}
+ const n=Math.min(L.length,Math.floor(tot*aud.sr)),fo=Math.min(n,Math.round(.12*aud.sr));for(let i=0;i<fo;i++){const g=i/fo;L[n-1-i]*=g;R[n-1-i]*=g}
+ return{aud,L,R,n}}catch(e){return null}}
 let srV=0,srO=0,srC=0;function srUI(){const ok=SR.ok&&!SR.busy&&srKey()===SR.key;srO=body.contains('end')||body.contains('menu')||$('bx').classList.contains('on')?1:0;const v=ok&&!srO&&!GE&&!RP&&(S.ph==='aim'||S.ph==='addr'||(S.ph==='fly'&&res&&res.shown))?1:0;if(v!==srV){srV=v;body.toggle('srx',!!v)}const e=$('eRc');if(e)e.hidden=!ok}
 const srLib=()=>window.Mp4Muxer?Promise.resolve():new Promise((ok,ko)=>{const q=document.createElement('script');q.src='lib/mp4-muxer.min.js';q.onload=ok;q.onerror=()=>ko(new Error('lib'));document.head.appendChild(q)});
 const srImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
@@ -2449,8 +2473,9 @@ async function srExport(){
   const L=cv.width>cv.height,OW=L?1280:720,OH=L?720:1280,FPS=30,F=SR.f,TT=F[F.length-1][0],hold=1.9,tot=Math.min(24,TT+hold),N=Math.ceil(tot*FPS);
   let cfgE=null,mc='avc';for(const [cd,m] of [['avc1.640028','avc'],['avc1.4d0028','avc'],['avc1.42001f','avc'],['vp09.00.10.08','vp9']]){const c={codec:cd,width:OW,height:OH,bitrate:5e6,framerate:FPS};try{const r=await VideoEncoder.isConfigSupported(c);if(r&&r.supported){cfgE=c;mc=m;break}}catch(e){}}
   if(!cfgE)throw new Error('nosup');
-  const mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:mc,width:OW,height:OH},fastStart:'in-memory'});let eErr=null;
-  const enc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>{eErr=e}});enc.configure(cfgE);
+  const AP=await srAudPrep(tot),mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:mc,width:OW,height:OH},...(AP?{audio:{codec:AP.aud.m,numberOfChannels:2,sampleRate:AP.aud.sr}}:{}),fastStart:'in-memory'});let eErr=null,aErr=null,AE=null,aPos=0;
+  const feedA=ts=>{if(!AE)return;const lim=Math.min(AP.n,Math.floor(ts*AP.aud.sr));while(aPos<lim){const m=Math.min(2048,lim-aPos),d=new Float32Array(m*2);d.set(AP.L.subarray(aPos,aPos+m),0);d.set(AP.R.subarray(aPos,aPos+m),m);const ad=new AudioData({format:'f32-planar',sampleRate:AP.aud.sr,numberOfFrames:m,numberOfChannels:2,timestamp:Math.round(aPos/AP.aud.sr*1e6),data:d});AE.encode(ad);ad.close();aPos+=m}};
+  const enc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>{eErr=e}});enc.configure(cfgE);if(AP){AE=new AudioEncoder({output:(c,m)=>mux.addAudioChunk(c,m),error:e=>{aErr=e}});AE.configure(AP.aud.cfg)}
   const oc=document.createElement('canvas');oc.width=OW;oc.height=OH;const x=oc.getContext('2d');
   const fam=getComputedStyle($('word')).fontFamily||'sans-serif';try{await document.fonts.load('40px '+fam.split(',')[0])}catch(e){}
   const logo=await srImg('brand/svg/golfinger-logo.svg'),sp=await srImg('brand/traced-logo.png');
@@ -2473,14 +2498,14 @@ async function srExport(){
    if(t<TT||k===0){if(!tp.length||ball.position.distanceToSquared(tp[tp.length-1])>(pt?.0016:ch?.01:.16)){tp.push(ball.position.clone());if(tp.length>TN-1)tp=tp.filter((_,i)=>i%2||i>tp.length-60)}}
    const q=tp.concat([ball.position.clone()]),n=q.length,s2=V(0,0,0),d2=V(0,0,0);trail.visible=n>2;if(trail.visible){for(let i=0;i<TN;i++){const jj=Math.min(i,n-1),p=q[jj];d2.copy(q[Math.min(n-1,jj+1)]).sub(q[Math.max(0,jj-1)]);s2.copy(cam.position).sub(p);const l=s2.length();s2.cross(d2).normalize().multiplyScalar((cfg.fix&&!pt?.0056:.0034)*l*(.25+.75*jj/n));trP.set([p.x-s2.x,p.y-s2.y,p.z-s2.z,p.x+s2.x,p.y+s2.y,p.z+s2.z],i*6);trA[i*2]=trA[i*2+1]=i>=n?0:Math.pow(jj/n,.7)*clamp(l/3)}trG.attributes.position.needsUpdate=trG.attributes.a.needsUpdate=true}
    ren.render(scene,cam);x.drawImage(cv,sx,sy,sw,sh,0,0,OW,OH);srOver(x,OW,OH,k/FPS,tot,logo,fam,sp);
-   const fr=new VideoFrame(oc,{timestamp:Math.round(k*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(fr,{keyFrame:k%FPS===0});fr.close();
+   feedA((k+1)/FPS);if(aErr)throw aErr;const fr=new VideoFrame(oc,{timestamp:Math.round(k*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(fr,{keyFrame:k%FPS===0});fr.close();
    if(k%3===2){const pr=$('rcI');if(pr)pr.style.width=Math.round(k/N*100)+'%';while(enc.encodeQueueSize>6)await new Promise(r=>setTimeout(r,4));await new Promise(r=>setTimeout(r,0))}}
-  await enc.flush();enc.close();mux.finalize();
+  feedA(1e9);await enc.flush();enc.close();if(AE){await AE.flush();AE.close()}if(aErr)throw aErr;mux.finalize();
   const blob_=new Blob([mux.target.buffer],{type:'video/mp4'});url=URL.createObjectURL(blob_);okEnd=1;
   const file=new File([blob_],'Golfinger-repeticion.mp4',{type:'video/mp4'}),txt='Mi golpe en Golfinger · golfinger.vercel.app';
   const dl=()=>{const a=document.createElement('a');a.href=url;a.download='Golfinger-repeticion.mp4';document.body.appendChild(a);a.click();a.remove()};
-  box(`<h2 class="big">Tu repetición</h2><video class="rcv" src="${url}" playsinline muted loop autoplay controls></video><p class="rcs">Compártela por WhatsApp, Instagram (reel, historia o mensaje), TikTok o correo.</p><div class="cta"><button class="pill cp">Guardar</button><button class="pill big go">Compartir</button></div><button class="lnk x">Cerrar</button>`,q=>{
-   const v=q.querySelector('video');try{v.play()}catch(e){}
+  box(`<h2 class="big">Tu repetición</h2><video class="rcv" src="${url}" playsinline loop controls></video><p class="rcs">Compártela por WhatsApp, Instagram (reel, historia o mensaje), TikTok o correo.</p><div class="cta"><button class="pill cp">Guardar</button><button class="pill big go">Compartir</button></div><button class="lnk x">Cerrar</button>`,q=>{
+   const v=q.querySelector('video');v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})
    q.querySelector('.cp').onclick=()=>{tock();dl()};
    q.querySelector('.go').onclick=async()=>{tock();if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Golfinger',text:txt})}catch(e){if(e.name!=='AbortError')dl()}}else dl()};
    q.querySelector('.x').onclick=()=>{tock();unbox();setTimeout(()=>{try{URL.revokeObjectURL(url)}catch(e){}},400)}})
@@ -2594,7 +2619,7 @@ requestAnimationFrame(loop)})();
 /* Pantalla de arranque: la bola saltando, hasta que el juego está listo (mínimo 0,7 s para que se vea el salto) */
 setTimeout(()=>{const b=$('boot');if(!b)return;b.className='x';setTimeout(()=>{b.className='h'},340)},Math.max(60,700-(performance.now()-(window._b0||0))));
 setTimeout(async()=>{for(const k of ['D','E','C','B','A','P','Q','R']){await loadTile(k).catch(()=>{});await new Promise(q=>setTimeout(q,250))}},350);
-window.lab={SR,srExport,get srV(){return srV},get EX(){return EX},dvOpen,dvSign,duskSet,impMus,get SONG2(){return SONG},get mN2(){return mN},get RND2(){return RND},page,startImp,o6,OPT,fxUI,get RG(){return RG},bkCheck,bkHit,bkTick,FOR,get BK(){return BK},bkLoad,get S2(){return S},get cfg2(){return cfg},mapAim,get RG(){return RG},TGT,tgtHit,tmVals,tmOpen,tmAt,pickOn,pickAt,get tmD(){return tmD},api,playMatch,challenge,cpOpen,cpDraw,CP,flush,watch,get MT(){return MT},get FR(){return FR},get RP(){return RP},seeded,impact,get AC2(){return AC},eqOpen,eqClose,eqShow,refit,buildMan,get GE(){return GE},mark,marks,cl,turf,bU,cup,get cam(){return cam},get WN(){return WN},set WN(v){WN=v;label()},windy,windTo,windV,windTxt,faceUI,blow,label,openCard,paintCard,closeCard,shareCard,nextSong,get song(){return{n:mN,on:!!mS_,state:AC&&AC.state,lv:mLv,dec:SONG.map(q=>q.b&&q.b.duration)}},get AC(){return AC},get pos(){return bpos_},setPos,RND,HOLES,get HN(){return HN},plan,distAt,bsAt,carAt,sh,get TB(){return TB},get nest(){return nest},set nest(v){nest=v;tbKey='';pose();tick()},set lie(v){lie=v;tbKey='';pose();tick()},runOut,ren,startHole,teeOff,setSpot,get RD(){return RD},get C16(){return C16},loadTile,TL,HL,get lie(){return lie},mapOn:()=>$('mapB').click(),ST,hit:(a,c,p,s,l)=>{if(S.ph==='addr')hit(a,c,p,s,l)},frame,pause:v=>run=!v,S,cfg,setClub,apply,enter,menu,toAim,toAddr,moveBall,pose,st,set P(v){P=v;pose()},get P(){return P},get ball(){return b},get res(){return res},cupL};
+window.lab={finish,audio,cfg,get AC(){return AC},SR,srExport,get srV(){return srV},get EX(){return EX},dvOpen,dvSign,duskSet,impMus,get SONG2(){return SONG},get mN2(){return mN},get RND2(){return RND},page,startImp,o6,OPT,fxUI,get RG(){return RG},bkCheck,bkHit,bkTick,FOR,get BK(){return BK},bkLoad,get S2(){return S},get cfg2(){return cfg},mapAim,get RG(){return RG},TGT,tgtHit,tmVals,tmOpen,tmAt,pickOn,pickAt,get tmD(){return tmD},api,playMatch,challenge,cpOpen,cpDraw,CP,flush,watch,get MT(){return MT},get FR(){return FR},get RP(){return RP},seeded,impact,get AC2(){return AC},eqOpen,eqClose,eqShow,refit,buildMan,get GE(){return GE},mark,marks,cl,turf,bU,cup,get cam(){return cam},get WN(){return WN},set WN(v){WN=v;label()},windy,windTo,windV,windTxt,faceUI,blow,label,openCard,paintCard,closeCard,shareCard,nextSong,get song(){return{n:mN,on:!!mS_,state:AC&&AC.state,lv:mLv,dec:SONG.map(q=>q.b&&q.b.duration)}},get AC(){return AC},get pos(){return bpos_},setPos,RND,HOLES,get HN(){return HN},plan,distAt,bsAt,carAt,sh,get TB(){return TB},get nest(){return nest},set nest(v){nest=v;tbKey='';pose();tick()},set lie(v){lie=v;tbKey='';pose();tick()},runOut,ren,startHole,teeOff,setSpot,get RD(){return RD},get C16(){return C16},loadTile,TL,HL,get lie(){return lie},mapOn:()=>$('mapB').click(),ST,hit:(a,c,p,s,l)=>{if(S.ph==='addr')hit(a,c,p,s,l)},frame,pause:v=>run=!v,S,cfg,setClub,apply,enter,menu,toAim,toAddr,moveBall,pose,st,set P(v){P=v;pose()},get P(){return P},get ball(){return b},get res(){return res},cupL};
 }
 </script>
 </body></html>
