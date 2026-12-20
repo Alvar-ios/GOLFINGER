@@ -21,7 +21,7 @@ h1{font-size:19px;margin:0;color:var(--cy);letter-spacing:.2px}header small{colo
 .lg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-top:8px;flex-wrap:wrap}.lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
 .dn2{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.dn2 svg{width:150px;height:150px;flex:0 0 auto}.dn2 ul{list-style:none;margin:0;padding:0;flex:1;min-width:130px}.dn2 li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:13px}.dn2 li:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block;margin-right:7px;align-self:center}.dn2 li span{flex:1}.dn2 li b{color:var(--tx)}
 .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.rg svg{width:100%;max-width:96px;height:auto}.rg small{display:block;color:var(--mu);font-size:11px;margin-top:2px}
-.hb{display:grid;gap:7px}.hb div{display:grid;grid-template-columns:110px 1fr 42px;gap:8px;align-items:center;font-size:12.5px}.hb em{font-style:normal;color:#cfd8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb u{display:block;height:10px;border-radius:6px;background:#ffffff12;overflow:hidden;text-decoration:none}.hb u i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--cy),var(--vi))}.hb b{text-align:right}
+.hb{display:grid;gap:7px}.hb div{display:grid;grid-template-columns:110px 1fr 42px;gap:8px;align-items:center;font-size:12.5px}.hb em{font-style:normal;color:#cfd8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb u{display:block;height:10px;border-radius:6px;background:#ffffff12;overflow:hidden;text-decoration:none}.hb u i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--cy),var(--vi))}.hb b{text-align:right;white-space:nowrap}#ct div{grid-template-columns:110px 1fr 64px}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 8px;white-space:nowrap}th{color:var(--cy);font-weight:700;font-size:12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#101a47}tr:nth-child(even) td{background:#ffffff06}td{border-bottom:1px solid #1e2860}
 td.n,th.n{text-align:right}.sc{overflow:auto;max-height:520px;border-radius:10px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3a4585;margin-right:7px}.dot.g{background:var(--gr);box-shadow:0 0 8px var(--gr)}.dot.y{background:var(--ye)}
@@ -32,7 +32,7 @@ td.n,th.n{text-align:right}.sc{overflow:auto;max-height:520px;border-radius:10px
 </style></head><body><div class="wrap">
 <div id="lock"><h1>Golfinger · Panel</h1><p style="color:var(--mu)">Acceso privado</p><form id="f"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password" autofocus><button type="submit">Entrar</button></form><div id="err"></div></div>
 <div id="out">
-<header><div><h1>Golfinger · Análisis del juego</h1><small id="up"></small></div><div class="tabs"><button class="tab on" data-s="s1">Resumen</button><button class="tab" data-s="s2">Jugadores</button><button class="tab" data-s="s3">Vueltas</button><button class="tab" data-s="s4">Partidas</button><button class="btn" id="rf">↻</button><button class="btn" id="ex">Salir</button></div></header>
+<header><div><h1>Golfinger · Análisis del juego</h1><small id="up"></small></div><div class="tabs"><button class="tab on" data-s="s1">Resumen</button><button class="tab" data-s="s2">Jugadores</button><button class="tab" data-s="s3">Vueltas</button><button class="tab" data-s="s4">Partidas</button><button class="tab" data-s="s5">Rendimiento</button><button class="tab" data-s="s6">Capacidad</button><button class="btn" id="rf">↻</button><button class="btn" id="ex">Salir</button></div></header>
 <div class="sec on" id="s1">
  <div class="g4" id="kp"></div>
  <div class="card chart"><h2>Actividad · últimos 14 días <i>hora de Madrid</i></h2><div id="dy"></div><div class="lg"><span style="--c:var(--cy)">Visitantes</span><span style="--c:var(--mg)">Vueltas</span><span style="--c:var(--ye)">Jugadores nuevos</span></div></div>
@@ -43,6 +43,21 @@ td.n,th.n{text-align:right}.sc{overflow:auto;max-height:520px;border-radius:10px
 <div class="sec" id="s2"><div class="card"><h2>Jugadores <i id="pc"></i></h2><div class="sc"><table id="pl"></table></div></div></div>
 <div class="sec" id="s3"><div class="card"><h2>Rendimiento por campo</h2><div class="sc"><table id="cot"></table></div></div><div class="card"><h2>Últimas vueltas</h2><div class="sc"><table id="rc"></table></div></div></div>
 <div class="sec" id="s4"><div class="r2"><div class="card"><h2>Partidas y retos</h2><div class="sc"><table id="ma"></table></div></div><div class="card"><h2>Grupos</h2><div class="sc"><table id="gr"></table></div></div></div></div>
+<div class="sec" id="s5">
+ <div class="card" id="pw0" style="display:none;border-color:var(--ye)"><h2 style="margin:0">Esperando datos</h2><div class="s" style="color:var(--mu);margin-top:6px">El juego empieza a enviar FPS y errores con esta versión. En cuanto alguien juegue más de un minuto aparecerán aquí las medidas.</div></div>
+ <div class="g4" id="pk"></div>
+ <div class="card chart"><h2>FPS · últimos 14 días <i>media y peor 5 %</i></h2><div id="pf"></div><div class="lg"><span style="--c:var(--cy)">FPS medio</span><span style="--c:var(--mg)">FPS en los peores momentos</span></div></div>
+ <div class="r2"><div class="card chart"><h2>Errores y tirones por día</h2><div id="pe"></div><div class="lg"><span style="--c:var(--rd)">Errores</span><span style="--c:var(--ye)">Frames lentos (/100)</span></div></div><div class="card"><h2>Por campo <i>7 días</i></h2><div class="hb" id="pc2"></div><h2 style="margin-top:16px">Por versión <i>7 días</i></h2><div class="sc" style="max-height:200px"><table id="pv"></table></div></div></div>
+ <div class="card"><h2>Errores del juego <i>7 días, agrupados</i></h2><div class="sc"><table id="pr"></table></div></div>
+ <div class="r2"><div class="card"><h2>Dispositivos <i>7 días</i></h2><div class="sc"><table id="pd"></table></div></div><div class="card"><h2>Sesiones más lentas</h2><div class="sc"><table id="ps"></table></div></div></div>
+ <p style="color:var(--mu);font-size:12px">Datos anónimos enviados por el juego cada minuto jugado y al cerrar. Un tirón es un frame de más de 50 ms; un congelón, más de 200 ms.</p>
+</div>
+<div class="sec" id="s6">
+ <div class="g4" id="ck"></div>
+ <div class="r2"><div class="card"><h2>Base de datos · tablas de Golfinger</h2><div class="hb" id="ct"></div></div><div class="card chart"><h2>Escrituras al día <i>hits + golpes</i></h2><div id="cg"></div></div></div>
+ <div class="r2"><div class="card chart"><h2>Peticiones a la API <i>últimas 24 h, todo el proyecto</i></h2><div id="ca"></div></div><div class="card chart"><h2>Despliegues en Vercel por día</h2><div id="cv"></div><div class="lg"><span style="--c:var(--cy)">Despliegues</span></div></div></div>
+ <p style="color:var(--mu);font-size:12px" id="cn"></p>
+</div>
 </div></div>
 <script>
 const API='https://ejneuibfdtawgaykxbko.supabase.co/rest/v1/rpc/golf_admin',KEY='sb_publishable_HnIctPA8vUvZyukY4v1DJQ_omyFyVjr',$=i=>document.getElementById(i);
@@ -50,11 +65,14 @@ const CN={a:'Nacional 1-9',b:'Nacional 10-18',c:'Nacional 18',p:'Pedreña 1-9',q
 const h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ago=t=>{if(!t)return'—';const s=(Date.now()-new Date(t))/1000;if(s<90)return'ahora';if(s<3600)return Math.round(s/60)+' min';if(s<86400)return Math.round(s/3600)+' h';return Math.round(s/86400)+' d'};
 const fd=t=>t?new Date(t).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+const LIM={db:500*1048576,deps:100};
 let PW=sessionStorage.getItem('gp')||'',timer=0,UID=0;
+async function loadP(){const r=await fetch(API+'_perf',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_pw:PW})});const j=await r.json().catch(()=>null);if(!r.ok)throw Error(j&&j.message||'Error');return j}
+async function loadC(){try{const r=await fetch('capacidad.json?'+Date.now());return r.ok?await r.json():null}catch(e){return null}}
 async function load(){const r=await fetch(API,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_pw:PW})});const j=await r.json().catch(()=>null);if(!r.ok)throw Error(j&&j.message||'Error');return j}
 /* gráficos SVG */
 const smooth=p=>p.map((q,i)=>{if(!i)return`M${q[0]},${q[1]}`;const a=p[i-1],cx=(a[0]+q[0])/2;return`C${cx},${a[1]} ${cx},${q[1]} ${q[0]},${q[1]}`}).join(' ');
-function area(W,H,series,labels,opt={}){const pad={l:30,r:8,t:10,b:20},w=W-pad.l-pad.r,hh=H-pad.t-pad.b,mx=Math.max(1,...series.flatMap(s=>s.v)),n=labels.length,id='g'+(++UID);
+function area(W,H,series,labels,opt={}){const pad={l:30,r:8,t:10,b:20},w=W-pad.l-pad.r,hh=H-pad.t-pad.b,mx=Math.max(4,...series.flatMap(s=>s.v)),n=labels.length,id='g'+(++UID);
  const X=i=>pad.l+w*(n>1?i/(n-1):.5),Y=v=>pad.t+hh*(1-v/mx);let o=`<svg viewBox="0 0 ${W} ${H}"><defs>${series.map((s,k)=>`<linearGradient id="${id}${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.c}" stop-opacity=".45"/><stop offset="1" stop-color="${s.c}" stop-opacity="0"/></linearGradient>`).join('')}</defs>`;
  for(let k=0;k<=4;k++){const y=pad.t+hh*k/4;o+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="#ffffff14"/><text x="${pad.l-5}" y="${y+3}" fill="#8e9bd1" font-size="9" text-anchor="end">${Math.round(mx*(1-k/4))}</text>`}
  labels.forEach((l,i)=>{if(n<9||i%2===0)o+=`<text x="${X(i)}" y="${H-5}" fill="#8e9bd1" font-size="9" text-anchor="middle">${l}</text>`});
@@ -86,7 +104,30 @@ function show(d){const t=d.totals,D=d.days;$('up').textContent='Actualizado '+ne
  $('rc').innerHTML='<tr><th>Cuándo</th><th>Jugador</th><th>Campo</th><th>Salidas</th><th>Ayuda</th><th class="n">Golpes</th></tr>'+d.recent.map(r=>`<tr><td>${fd(r.at)}</td><td>${h(r.name)}</td><td>${h(CN[r.course]||r.course)}</td><td>${h(r.tee)}</td><td>${h(r.assist||'—')}</td><td class="n">${r.total??'—'}</td></tr>`).join('');
  $('ma').innerHTML='<tr><th>Cuándo</th><th>Creada por</th><th>Campo</th><th>Formato</th><th class="n">Jug.</th></tr>'+d.matches.map(m=>`<tr><td>${fd(m.at)}</td><td>${h(m.by||'—')}</td><td>${h(m.hole?'Hoyo '+m.hole:CN[m.course]||m.course||'—')}</td><td>${h(m.fmt||'—')}</td><td class="n">${m.players}</td></tr>`).join('');
  $('gr').innerHTML='<tr><th>Grupo</th><th>Dueño</th><th class="n">Miembros</th><th>Creado</th></tr>'+d.groups.map(g=>`<tr><td>${h(g.name)}</td><td>${h(g.owner||'—')}</td><td class="n">${g.members}</td><td>${fd(g.at)}</td></tr>`).join('')}
-async function go(first){try{const d=await load();sessionStorage.setItem('gp',PW);$('lock').style.display='none';$('out').style.display='block';show(d);clearInterval(timer);timer=setInterval(()=>go(0),30000)}catch(e){clearInterval(timer);if(first===1||!PW)$('err').textContent=e.message;sessionStorage.removeItem('gp');$('lock').style.display='block';$('out').style.display='none';$('pw').value=''}}
+const mb=b=>b>=1073741824?(b/1073741824).toFixed(2)+' GB':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB';
+const pc=(v,g,w)=>v==null?'var(--mu)':v>=g?'var(--gr)':v>=w?'var(--ye)':'var(--rd)';
+function bar(p,c){return`<u style="display:block;height:10px;border-radius:6px;background:#ffffff12;overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:${Math.min(100,p)}%;border-radius:6px;background:${c}"></i></u>`}
+function showP(d,cp){const P=d.perf,B=d.db,D=P.days,dl=D.map(x=>x.d.slice(8,10)+'/'+x.d.slice(5,7));
+ const empty=!P.n7&&!P.err24;$('pw0').style.display=empty?'block':'none';
+ const kp=(c,l,v,s,col)=>`<div class="card kp ${c}"><div class="l">${l}</div><div class="v" ${col?`style="color:${col}"`:''}>${v}</div><div class="s">${s}</div></div>`;
+ $('pk').innerHTML=kp('cy','FPS medio 24 h',P.fps24??'—','peor 5 %: '+(P.p524??'—'),pc(P.fps24,50,30))+kp('mg','Tirones / min',P.long_min??'—','frames de más de 50 ms',pc(P.long_min==null?null:60-P.long_min,45,30))+kp('ye','Congelones 24 h',P.freeze24,'frames de más de 200 ms',P.freeze24>20?'var(--rd)':P.freeze24>5?'var(--ye)':'var(--gr)')+kp('gr','Errores 24 h',P.err24,P.sess24+' sesiones medidas · '+P.low30+' por debajo de 30 FPS',P.err24>0?'var(--rd)':'var(--gr)');
+ $('pf').innerHTML=area(760,230,[{v:D.map(x=>x.fps||0),c:'#00e5ff'},{v:D.map(x=>x.p5||0),c:'#ff2d95'}],dl);
+ $('pe').innerHTML=area(520,200,[{v:D.map(x=>x.err),c:'#ff5a5f'},{v:D.map(x=>Math.round(x.long/100)),c:'#ffb800'}],dl);
+ $('pc2').innerHTML=(P.courses.length?P.courses:[]).map(x=>`<div><em>${x.k==='p'?'Pedreña':x.k==='n'?'Nacional':x.k}</em><u><i style="width:${Math.min(100,x.fps/60*100)}%"></i></u><b>${x.fps}</b></div>`).join('')||'<span style="color:var(--mu)">Sin datos todavía</span>';
+ $('pv').innerHTML='<tr><th>Versión</th><th class="n">Medidas</th><th class="n">FPS</th><th class="n">Errores</th></tr>'+P.vers.map(x=>`<tr><td>${h(x.k)}</td><td class="n">${x.n}</td><td class="n">${x.fps}</td><td class="n" style="color:${x.err?'var(--rd)':'inherit'}">${x.err}</td></tr>`).join('');
+ $('pr').innerHTML='<tr><th>Error</th><th>Dónde</th><th class="n">Veces</th><th class="n">Sesiones</th><th>Último</th></tr>'+(P.errors.length?P.errors.map(x=>`<tr><td style="white-space:normal;min-width:220px">${h(x.msg)}</td><td>${h(x.src||'—')}</td><td class="n">${x.n}</td><td class="n">${x.sess}</td><td>${ago(x.last)}</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--gr)">Sin errores registrados</td></tr>');
+ $('pd').innerHTML='<tr><th>Dispositivo</th><th class="n">Medidas</th><th class="n">FPS</th><th class="n">P5</th><th class="n">Tirones</th></tr>'+P.devs.map(x=>`<tr><td>${h(x.k)}</td><td class="n">${x.n}</td><td class="n" style="color:${pc(x.fps,50,30)}">${x.fps}</td><td class="n">${x.p5}</td><td class="n">${x.long}</td></tr>`).join('');
+ $('ps').innerHTML='<tr><th>Cuándo</th><th>Dispositivo</th><th>Campo</th><th class="n">FPS</th><th class="n">Mín</th><th class="n">Tirones</th><th class="n">Seg</th></tr>'+P.slow.map(x=>`<tr><td>${fd(x.at)}</td><td>${h(x.dev+' · '+x.os+' · '+x.br)}</td><td>${x.course==='p'?'Pedreña':x.course==='n'?'Nacional':'—'}</td><td class="n" style="color:${pc(x.fps,50,30)}">${x.fps}</td><td class="n">${x.min}</td><td class="n">${x.long}</td><td class="n">${x.secs}</td></tr>`).join('');
+ /* capacidad */
+ const dbp=B.size/LIM.db*100,gp=B.golf/B.size*100,cn=B.conns/B.maxconns*100,V=cp&&cp.vercel,A=cp&&cp.api,dpl=V?Object.values(V.deploys_by_day).slice(-1)[0]:null;
+ const ck=(c,l,v,s,p,col)=>`<div class="card kp ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div>${bar(p,col)}</div>`;
+ $('ck').innerHTML=ck('cy','Base de datos',mb(B.size),`de ${mb(LIM.db)} de referencia · Golfinger ${mb(B.golf)} (${gp.toFixed(0)} %)`,dbp,'linear-gradient(90deg,#00e5ff,#8b5cf6)')+ck('mg','Conexiones',B.conns,`de ${B.maxconns} · caché ${B.hit??'—'} %`,cn,'linear-gradient(90deg,#ff2d95,#ffb800)')+ck('ye','Peticiones API 24 h',A?A.requests_24h.toLocaleString('es-ES'):'—',A?`errores 4xx: ${A.errors4} · 5xx: ${A.errors5}`:'sin instantánea',A?Math.min(100,A.requests_24h/50000*100):0,'linear-gradient(90deg,#ffb800,#ff5a5f)')+ck('gr','Despliegues hoy',dpl??'—',V?`${V.deploys_total} en total · todos correctos`:'sin instantánea',dpl?dpl/LIM.deps*100:0,'linear-gradient(90deg,#2ee6a6,#00e5ff)');
+ const mx=Math.max(1,...B.tables.map(t=>t.b));$('ct').innerHTML=B.tables.map(t=>`<div><em>${t.t}</em><u><i style="width:${t.b/mx*100}%"></i></u><b style="width:auto">${mb(t.b)}</b></div>`).join('');
+ $('cg').innerHTML=area(520,200,[{v:B.growth.map(x=>x.rows),c:'#00e5ff'}],B.growth.map(x=>x.d.slice(8,10)+'/'+x.d.slice(5,7)));
+ if(A)$('ca').innerHTML=hbars(A.hourly.map(x=>({h:x[0].slice(-2),n:x[1]})));else $('ca').textContent='Sin instantánea';
+ if(V){const e=Object.entries(V.deploys_by_day);$('cv').innerHTML=area(520,200,[{v:e.map(x=>x[1]),c:'#00e5ff'}],e.map(x=>x[0].slice(8,10)+'/'+x[0].slice(5,7)))}
+ $('cn').textContent='Base de datos y rendimiento: en vivo. Vercel y API: instantánea del '+(cp?new Date(cp.updated).toLocaleString('es-ES'):'—')+' (se actualiza cuando se lo pides a Claude). La base de datos y la API son del proyecto Supabase completo, que comparten otras apps. Los límites son referencias del plan gratuito, no los de tu plan.'}
+async function go(first){try{const [d,pd,cp]=await Promise.all([load(),loadP().catch(()=>null),loadC()]);sessionStorage.setItem('gp',PW);$('lock').style.display='none';$('out').style.display='block';show(d);if(pd)showP(pd,cp);clearInterval(timer);timer=setInterval(()=>go(0),30000)}catch(e){clearInterval(timer);if(first===1||!PW)$('err').textContent=e.message;sessionStorage.removeItem('gp');$('lock').style.display='block';$('out').style.display='none';$('pw').value=''}}
 $('f').onsubmit=e=>{e.preventDefault();PW=$('pw').value;$('err').textContent='';go(1)};
 $('rf').onclick=()=>go(0);$('ex').onclick=()=>{PW='';sessionStorage.removeItem('gp');clearInterval(timer);$('out').style.display='none';$('lock').style.display='block'};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s))});
