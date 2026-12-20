@@ -29,3 +29,5 @@ D3.update({
 "seguidos":"in a row","te invita a su grupo.":"invites you to their group.","jugadores":"players","promesa:":"promise:","gana":"wins","ganan":"win","ganas":"you win",
 "El reto imposible":"The Challenge","mejor":"best",
 })
+D3.update({"Negras · Real · desde el 19 dic":"Black tees · Real · since Dec 19",
+"Todavía no hay nadie en The Challenge. Juega los 18 hoyos seguidos desde negras, con viento y swing Real, y la estrenas.":"Nobody has done The Challenge here yet. Play all 18 holes in a row from the black tees, with Real wind and swing, and you'll be first."})

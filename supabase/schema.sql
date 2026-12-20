@@ -779,3 +779,6 @@ CREATE TRIGGER rounds_hcp AFTER INSERT OR DELETE ON golf.rounds FOR EACH ROW EXE
 
 -- permisos: el juego llama a las funciones públicas golf_* con la clave publicable (rol anon)
 do $$ declare f record; begin for f in select p.oid::regprocedure as sig from pg_proc p where p.pronamespace='public'::regnamespace and p.proname like 'golf\_%' loop execute format('grant execute on function %s to anon, authenticated', f.sig); end loop; end $$;
+
+-- tabla mundial de The Challenge: 18 hoyos, negras, swing Real, rondas desde el 19-dic-2026 (solo lectura)
+-- (definición completa aplicada como migración golf_board_challenge)
