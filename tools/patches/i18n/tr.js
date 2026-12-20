@@ -3,7 +3,7 @@ if(window.I18N)return;
 var D=/*DICT*/{},PAT=/*PAT*/[];
 var lang='en';try{var c0=JSON.parse(localStorage.getItem('golpeo')||'{}');if(c0.lang==='es')lang='es'}catch(e){}
 var LET=/[A-Za-z\u00C0-\u00FF]/,cache=new Map();
-var NOFR={'Centro':1,'Real':1,'Normal':1,'Hcp':1,'Medio':1,'Libre':1,'Dentro':1,'Alta':1,'Baja':1,'Nuevo':1,'Tono':1,'Vale':1,'Efecto':1,'Recto':1,'Recta':1,'recta':1,'aro':1,'tras':1,'Camino':1,'Punta':1,'Bueno':1,'buena':1,'Mapa':1,'Menú':1};
+var NOFR={'Con':1,'Sin':1,'Hay':1,'Final':1,'Juega':1,'Individual':1,'Calles':1,'Siempre':1,'mejor':1,'gana':1,'ganan':1,'ganas':1,'Centro':1,'Real':1,'Normal':1,'Hcp':1,'Medio':1,'Libre':1,'Dentro':1,'Alta':1,'Baja':1,'Nuevo':1,'Tono':1,'Vale':1,'Efecto':1,'Recto':1,'Recta':1,'recta':1,'aro':1,'tras':1,'Camino':1,'Punta':1,'Bueno':1,'buena':1,'Mapa':1,'Menú':1};
 var keys=Object.keys(D).filter(function(k){return k.length>=3&&!NOFR[k]}).sort(function(a,b){return b.length-a.length});
 var esc=function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
 var lk=keys.filter(function(k){return LET.test(k.charAt(0))}),pk=keys.filter(function(k){return !LET.test(k.charAt(0))});
@@ -15,7 +15,7 @@ function core(s){
  for(var i=0;i<PAT.length;i++){var p=PAT[i];if(p[0].test(s)){s=s.replace(p[0],p[1]);break}}
  return FR?s.replace(FR,function(a,p,k,q){return q!==undefined?D[q]:p+D[k]}):s;
 }
-var POST=[[/\btras (\d+)/g,'after $1'],[/([a-z\u00E1-\u00FA]) y ([A-Z\u00C1-\u00DA])/g,'$1 and $2'],[/\bVas /g,"You're "],[/\ben (?=[A-Z\u00C1-\u00DA])/g,'at '],[/, a (\d[\d.,]* ?(?:m|cm|yd|yds)\b)/g,', $1 away'],[/\bplayed (\d+) days\b/g,'played $1 days ago'],[/\bhace (\d+) days\b/g,'$1 days ago'],[/\ba (\d+(?:[.,]\d+)? ?(?:km\/h|mph))/g,'at $1'],[/(\d) de (\d)/g,'$1 of $2'],[/\b([Tt])ees (yellow|white|black|red)\b/g,function(a,t,c){return (t==='T'?c.charAt(0).toUpperCase()+c.slice(1):c)+' tees'}],[/\bTees\b(?= [A-Z])/g,'Tees']];
+var POST=[[/\b(wind|swing) (flojo|medio|fuerte|f\u00E1cil|normal|real)\b/g,function(a,w,v){return w+' '+{flojo:'light',medio:'medium',fuerte:'strong','fácil':'easy',normal:'normal',real:'real'}[v]}],[/\blleva (\d+) holes?\b/g,'$1 holes played'],[/\bmejor (\d+):/g,'best $1:'],[/\btras (\d+)/g,'after $1'],[/([a-z\u00E1-\u00FA]) y ([A-Z\u00C1-\u00DA])/g,'$1 and $2'],[/\bVas /g,"You're "],[/\ben (?=[A-Z\u00C1-\u00DA])/g,'at '],[/, a (\d[\d.,]* ?(?:m|cm|yd|yds)\b)/g,', $1 away'],[/\bplayed (\d+) days\b/g,'played $1 days ago'],[/\bhace (\d+) days\b/g,'$1 days ago'],[/\ba (\d+(?:[.,]\d+)? ?(?:km\/h|mph))/g,'at $1'],[/(\d) de (\d)/g,'$1 of $2'],[/\b([Tt])ees (yellow|white|black|red)\b/g,function(a,t,c){return (t==='T'?c.charAt(0).toUpperCase()+c.slice(1):c)+' tees'}],[/\bTees\b(?= [A-Z])/g,'Tees']];
 function post(o){for(var i=0;i<POST.length;i++)o=o.replace(POST[i][0],POST[i][1]);return o}
 function tr(s){
  var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s);if(!m[2])return s;

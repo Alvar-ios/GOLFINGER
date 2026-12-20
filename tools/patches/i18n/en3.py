@@ -16,3 +16,16 @@ D3.update({
 D3.update({"del norte":"from the north","del nordeste":"from the northeast","del este":"from the east","del sureste":"from the southeast","del sur":"from the south","del suroeste":"from the southwest","del oeste":"from the west","del noroeste":"from the northwest"})
 D3.update({"al par":"even","jugó hoy":"played today","jugó ayer":"played yesterday","sin jugar":"hasn't played",", contra ":", vs ","jugó hace":"played","Invitar a un amigo":"Invite a friend",
 "Ver partida":"View match","Vuelta de":"Round of","Tu mejor vuelta.":"Your best round.","Tu mejor:":"Your best:","en Golfinger.":"on Golfinger."})
+D3.update({
+"Siempre":"All time","Partidas":"Matches","Marcas":"Scores","Victorias":"Wins","Formato":"Format","Por parejas":"Pairs","Individual":"Singles",
+"Dificultad del swing":"Swing difficulty","Sin":"Without","Con":"With","Calles":"Fairways","Cambiarme":"Switch",
+"Creando el vídeo del hoyo":"Creating your hole video","Creando tu repetición":"Creating your replay","Hay":"There are","Hay 1 jugador":"1 player",
+"Juega":"Play","Juega el hoyo":"Play the hole","Nadie todavía":"Nobody yet","Puntos ganados":"Points won","Reto de":"Challenge from",
+"Un momento…":"One moment…","Vuelta de 18":"18-hole round","Vuelta de 9":"9-hole round","Hoyos a jugar":"Holes",
+"Aún no hay vueltas guardadas. Juega con tu nombre puesto y aquí saldrán tus estadísticas.":"No rounds saved yet. Play with your name set and your stats will show up here.",
+"Ponte un nombre para entrar.":"Set a name to join.","Ponte un nombre para jugar.":"Set a name to play.",
+"de media":"on average","desde la salida":"from the tee","en regulación":"in regulation","golpes, puede tardar un poco…":"strokes, this may take a moment…",
+"los 18 hoyos del Centro Nacional":"all 18 holes at Centro Nacional","por 18 hoyos":"per 18 holes","por vuelta de 18":"per 18-hole round",
+"seguidos":"in a row","te invita a su grupo.":"invites you to their group.","jugadores":"players","promesa:":"promise:","gana":"wins","ganan":"win","ganas":"you win",
+"El reto imposible":"The Challenge","mejor":"best",
+})
