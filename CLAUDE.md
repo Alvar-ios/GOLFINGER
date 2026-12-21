@@ -39,7 +39,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 
 ## Forma de trabajar
 
-- `git pull` antes de empezar. Una rama y un pull request por cambio; commits en español.
+- `git pull` antes de empezar. Los cambios van directos a `main`, todos de golpe (decisión de los developers, 21 dic). Sin ramas ni pull requests salvo que se pida. Cada push a `main` despliega en Vercel: probar antes en local. Commits en español.
 - Publicar con `tools/publish.py`, no con `tools/web.py`.
 - Probar en local con `python -m http.server 8765`. **En local el juego usa por defecto la base de datos real**: en pruebas automáticas, bloquear `*.supabase.co` o usar `?db=` con un proyecto de pruebas.
 - Base de datos: Supabase, proyecto `drift-rush`, esquema `golf`, en la cuenta de Álvaro. Comparte organización con otros proyectos: no tocar sus tablas. Pendiente: cómo compartir el acceso entre los dos (opciones en `docs/COLABORACION.md`).
