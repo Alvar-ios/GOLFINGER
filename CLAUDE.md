@@ -1,0 +1,56 @@
+# Golfinger · contexto para Claude
+
+Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Publicado en https://golfinger.vercel.app (Vercel despliega cada push a `main`). Developers: Álvaro y Alfredo. Se habla y se escribe en español de España.
+
+## Objetivos
+
+1. Dominio propio para la web.
+2. Más adelante, posiblemente, app móvil.
+3. Más campos, siempre reales, empezando probablemente por España. Cuáles: por decidir.
+4. Leaderboard global como la actual, ordenada por campo y por color de barras. Hoy es «The Challenge» (antes «El reto imposible»): solo vueltas de 18 hoyos desde negras, con swing Real, desde el 19 de diciembre.
+5. Cuenta de Instagram muy comunitaria (los jugadores aportan vídeos, golpes y rondas) para atraer usuarios a la web.
+
+## Qué hay en el juego
+
+- Centro Nacional de Golf (par 72) y Real Golf de Pedreña (par 70), 18 hoyos cada uno, sueltos o por vueltas.
+- Práctica: campo, chip y putt.
+- Equipo (maderas, hierros, wedges, putter) con físicas propias, y ropa.
+- Competir: grupos, duelos por enlace, Stroke, Match y Ryder, tabla mundial («The Challenge»), perfil con hándicap y amigos. Sin correo ni contraseña: código personal.
+- Repeticiones: cada golpe se puede guardar o compartir como vídeo mp4 (jugador, golpe, campo, hoyo, logo de Golfinger y patrocinador). Se genera en el navegador.
+- Práctica de rango: banderas con hoyo real, dianas, aros, gongs y bosque.
+- Idioma: el juego arranca en inglés; el selector está en Ajustes y hay también español.
+- Modo Navidad: hecho pero desactivado. Los developers lo encienden con 3 toques arriba a la izquierda (o `?navidad`). Se activa en Navidades 2026.
+
+## Patrocinio
+
+- Patrocinador actual: **Traced**, con su logo en las repeticiones. Hay intención de extenderlo a más sitios; se hablará más adelante. Antes de añadir logos de terceros, confirmarlo con los developers.
+
+## Panel de administración
+
+- `/admin/`: contraseña comprobada en el servidor. Pestañas de estadísticas, Rendimiento (FPS y errores del juego) y Capacidad.
+
+## Código
+
+- Todo el juego está en `index.html` (≈6 MB: físicas, campos, fuentes y música). Sin compilación; three.js desde jsDelivr.
+- `<script id="phys">` define `Golf` (físicas, ejecutable en Node). El swing se interpreta en `cross` y `hit`.
+- El HUD es HTML superpuesto al canvas 3D.
+- Documentación: `docs/FISICAS.md`, `docs/CAMPOS.md`, `docs/COLABORACION.md`, `tools/README.md`.
+- Música del juego en `reto/` y en las carpetas de musica/navidad; Álvaro añade canciones en sus commits.
+
+## Forma de trabajar
+
+- `git pull` antes de empezar. Una rama y un pull request por cambio; commits en español.
+- Publicar con `tools/publish.py`, no con `tools/web.py`.
+- Probar en local con `python -m http.server 8765`. **En local el juego usa por defecto la base de datos real**: en pruebas automáticas, bloquear `*.supabase.co` o usar `?db=` con un proyecto de pruebas.
+- Base de datos: Supabase, proyecto `drift-rush`, esquema `golf`, en la cuenta de Álvaro. Comparte organización con otros proyectos: no tocar sus tablas. Pendiente: cómo compartir el acceso entre los dos (opciones en `docs/COLABORACION.md`).
+
+## Vídeos de marketing
+
+- Diseño del primero (presentación): `docs/VIDEO_PRESENTACION.md`. `docs/VIDEO_PROMOCIONAL.md` es un intento anterior descartado: el resultado no gustó.
+- Estilo: cartoon, muy dopamínico (stickers, pop-ups, cosas que entran y salen) pero con sentido, con buen hook. Que venda; no es una demo.
+- Gameplay real grabado por los developers en el móvil.
+- El primer vídeo lleva voz en off con ElevenLabs (chico, español de España, animada sin sonar excitada), además de música, efectos y rótulos. Montaje con Remotion. No usar Higgsfield ni OpenArt.
+- Instagram: `golfinger_game`. Cierre de los vídeos: `golfinger.vercel.app`, y se puede decir «gratis».
+- Música: siempre la del juego (tienen los derechos; los títulos con nombres de golfistas son bromas propias).
+- Puede salir todo: campos, Competir, ropa y un adelanto de Navidad.
+- Material bruto y renders fuera del repo.
