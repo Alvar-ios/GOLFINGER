@@ -17,7 +17,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 - Práctica: campo, chip y putt.
 - Equipo (maderas, hierros, wedges, putter) con físicas propias, y ropa.
 - Competir: grupos, duelos por enlace, Stroke, Match y Ryder, tabla mundial («The Challenge»), perfil con hándicap y amigos. Sin correo ni contraseña: código personal.
-- Repeticiones: cada golpe se puede guardar o compartir como vídeo mp4 (jugador, golpe, campo, hoyo, logo de Golfinger y patrocinador). Se genera en el navegador. Incluye la subida del palo (los 2,4 s antes del golpe) y las chuletas y piques aparecen cuando pasan.
+- Repeticiones: cada golpe se puede guardar o compartir como vídeo mp4 (jugador, golpe, campo, hoyo, logo de Golfinger y patrocinador). Se genera en el navegador. Incluye la subida del palo (los 2,4 s antes del golpe) y las chuletas y piques aparecen cuando pasan. También se puede mandar con un enlace (`golfinger.vercel.app/v/?c=…`, página en `v/`): el vídeo se sube al bucket `golf-clips` de Supabase y se borra a los 7 días (función `golf-clips-clean` cada noche con pg_cron; SQL en `supabase/clips.sql`). En el navegador de Instagram o TikTok es la única opción.
 - Vuelta a medias: se guarda en el móvil al acabar cada hoyo (`cfg.cur`); en la home sale «Sigue tu vuelta» y se retoma desde el hoyo siguiente. Los Match y Ryder se retoman desde Competir.
 - Burbujas rojas en Jugar, Competir, pestañas y grupos cuando te retan a un duelo o hay partida nueva en tu grupo (se calcula con `golf_home` y `golf_group`, sin tablas nuevas).
 - Práctica de rango: banderas con hoyo real, dianas, aros, gongs y bosque.

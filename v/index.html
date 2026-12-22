@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Golfinger · Repetición</title>
+<meta name="description" content="Mira este golpe en Golfinger, el juego de golf para jugar con un dedo. Gratis.">
+<meta property="og:title" content="Mira este golpe en Golfinger">
+<meta property="og:description" content="El juego de golf para jugar con un dedo. Gratis en golfinger.vercel.app">
+<meta property="og:image" content="https://golfinger.vercel.app/preview.jpg">
+<meta name="theme-color" content="#8fd3ff">
+<link rel="icon" href="/icon.svg">
+<style>
+html,body{margin:0}
+body{min-height:100svh;background:linear-gradient(#8fd3ff,#c8ecaa);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#16324a;display:grid;place-items:center}
+main{width:min(440px,92vw);display:grid;gap:14px;justify-items:center;padding:20px 0 28px}
+.l{width:88px;height:88px;border-radius:50%}
+video{width:100%;max-height:68svh;border:4px solid #16324a;border-radius:18px;background:#000;box-shadow:0 6px 0 #16324a}
+p{margin:0;font-weight:800;font-size:17px;text-align:center;line-height:1.3}
+.b{display:block;box-sizing:border-box;width:100%;text-align:center;background:#ffc93c;border:4px solid #16324a;border-radius:18px;box-shadow:0 6px 0 #16324a;padding:14px;font-weight:900;font-size:23px;color:#16324a;text-decoration:none}
+.d{font-weight:800;color:#16324a;font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img class="l" src="/icon.svg" alt="Golfinger">
+<video id="v" playsinline controls loop autoplay muted hidden></video>
+<p id="m"></p>
+<a class="b" id="j" href="/">Juega gratis</a>
+<a class="d" id="d" hidden>Descargar el vídeo</a>
+</main>
+<script>
+(function(){
+  var en=!/^es/i.test(navigator.language||''),c=new URLSearchParams(location.search).get('c')||'',v=document.getElementById('v'),m=document.getElementById('m'),d=document.getElementById('d');
+  if(en){document.documentElement.lang='en';document.getElementById('j').textContent='Play for free';d.textContent='Download the video'}
+  function bad(){v.hidden=true;d.hidden=true;m.textContent=en?'This video has expired: videos last 7 days.':'Este vídeo ya ha caducado: los vídeos duran 7 días.'}
+  if(!/^[0-9a-z]{12,24}$/.test(c))return bad();
+  var src='https://ejneuibfdtawgaykxbko.supabase.co/storage/v1/object/public/golf-clips/c/'+c+'.mp4';
+  v.onerror=bad;v.src=src;v.hidden=false;d.href=src+'?download=golfinger-'+c+'.mp4';d.hidden=false;
+  m.textContent=en?'A shot played in Golfinger':'Un golpe jugado en Golfinger';
+})();
+</script>
+</body>
+</html>
