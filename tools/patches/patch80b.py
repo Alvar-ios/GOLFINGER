@@ -1,6 +1,6 @@
 exec(open('/home/claude/golf/en80.py').read())
 css=open('/home/claude/golf/ui80.css').read();js=open('/home/claude/golf/ui80.js').read()
-rep('const NAVIDAD_ACTIVA=false;',"const NAVIDAD_ACTIVA=true;addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.BIP=e;dispatchEvent(new Event('bip'))});")
+rep('const NAVIDAD_ACTIVA=false;',"const NAVIDAD_ACTIVA=false;addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.BIP=e;dispatchEvent(new Event('bip'))});")
 _=s.index('.fw{position:relative;isolation');_=s.index('</style>',_);s=s[:_]+css+s[_:]
 _i=lambda p:f'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#16324a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 rep('<span><b class="big">Jugar</b><small>Centro Nacional y Pedreña</small></span></button>\n  </nav>','<span><b class="big">Jugar</b><small>Centro Nacional y Pedreña</small></span></button>\n    <div id="m1x"><button id="bTut" class="pill">'+_i('<path d="M6 21V4l11 4-11 4"/><circle cx="16" cy="19" r="2"/>')+'<span>Tutorial</span></button><button id="bMan" class="pill">'+_i('<path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/>')+'<span>Manual</span></button><button id="bIns" class="pill" hidden>'+_i('<path d="M12 3v11M7.500 10l4.500 4.500L16.500 10M5 20h14"/>')+'<span>Instalar</span></button></div>\n  </nav>')
