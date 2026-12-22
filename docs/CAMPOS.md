@@ -141,3 +141,11 @@ Vercel despliega solo cada push a `main` (proyecto `golfinger`). **Comprueba el 
 - [ ] Migración de base de datos (restricciones, `hole_info`, `tees` con CR/Slope)
 - [ ] Pruebas de render, rondas automáticas, ronda completa y base de datos
 - [ ] Publicar y verificar con una cadena exclusiva de la versión nueva
+
+## 11. Valderrama (secreto, hoyos 201–218)
+
+- Se abre con 3 toques en la esquina superior derecha de Ajustes. Sus resultados no se mandan a la base de datos y no tiene retos: para publicarlo falta la migración del punto 6 y añadirlo a los menús.
+- Teselas `VV` (3–6), `VW` (1, 2, 7–9), `VX` (10, 17, 18), `VY` (11, 16) y `VZ` (12–15). Recorridos `v`, `w` y `x`.
+- Scripts en `tools/valderrama/`, en este orden: `get_va.py` (foto y LiDAR), `masks.py`, `osm2.py`, `build_va.py <V|W|X|Y|Z>`, `holes_va.py`, y `tools/patches/patch71.py`.
+- Ambientación en `deco.js`: árboles y matas por especie, agrupados en celdas de 90 m que solo se dibujan si se ven.
+- Ojo con la altura base: la primera altura de la rejilla tiene que quedar por debajo de 65 m (enteros de 16 bits a 2 mm).

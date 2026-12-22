@@ -13,6 +13,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 ## Qué hay en el juego
 
 - Centro Nacional de Golf (par 72) y Real Golf de Pedreña (par 70), 18 hoyos cada uno, sueltos o por vueltas.
+- Valderrama (par 71), 18 hoyos, **escondido**: 3 toques arriba a la derecha en Ajustes. Detalles en `docs/CAMPOS.md`, punto 11.
 - Práctica: campo, chip y putt.
 - Equipo (maderas, hierros, wedges, putter) con físicas propias, y ropa.
 - Competir: grupos, duelos por enlace, Stroke, Match y Ryder, tabla mundial («The Challenge»), perfil con hándicap y amigos. Sin correo ni contraseña: código personal.
