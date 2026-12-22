@@ -252,3 +252,4 @@ Fotos fijas por campo (campos/*.jpg). Botón del reto sobre Práctica/Equipo/Com
 - `bst` multiplica la velocidad vertical de salida del bote: calle ×1,732 (3 veces más altura), hielo ×3 (3 veces la calle helada). `c0` y `c1` topan el primer bote y los siguientes. Driver, primer bote: 1,3 m normal, 3,9 m helada, 13 m en el lago.
 - En el hielo la bola sale con el 80 % del spin que traía. No hay penalidad: se juega encima (`lie='ice'`).
 - Muñecos de nieve (`snowmen`): macizos, solo cuentan congelado.
+- Greens helados (patch91): bote ×1,4, algo menos de agarre y rodada 0,050 (normal 0,066). Un pitching pasa de quedarse clavado a correr unos 7 m.

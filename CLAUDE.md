@@ -21,8 +21,8 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 - Práctica de rango: banderas con hoyo real, dianas, aros, gongs y bosque.
 - Idioma: el juego arranca en inglés; el selector está en Ajustes y hay también español.
 - Modo Navidad: hecho pero **desactivado** hasta que esté el reto de Navidad y la publicación de Instagram (decisión de Álvaro, 22 dic). Para activarlo a todos: `NAVIDAD_ACTIVA=true` al principio de `index.html`. 3 toques arriba a la izquierda (o `?navidad`) lo enciende solo en ese móvil.
-- Reto Navideño: hecho y **escondido** (`RETO_ACTIVO=false`). 3 toques seguidos en el botón Manual lo encienden o apagan en ese móvil, con vueltas a una tabla de pruebas. 18 hoyos del Centro Nacional congelado, amarillas, swing Normal, misma semilla de viento y banderas para todos. Top 10: gorro en el perfil. Se cierra solo el 31 de diciembre. SQL en `supabase/reto_navidad.sql`. Para lanzarlo: `NAVIDAD_ACTIVA=true` y `RETO_ACTIVO=true`.
-- Home: Tutorial (8 pasos con golpes reales: Range, chip y putt), Manual (13 páginas) e Instalar. Mini green con los jugadores de ahora: número real, sin multiplicar; función `golf_online`. Tabla de The Challenge con vista semanal (lunes a domingo) e histórica.
+- Reto Navideño: hecho y **escondido** (`RETO_ACTIVO=false`). 3 toques seguidos en el botón Manual lo encienden o apagan en ese móvil, con vueltas a una tabla de pruebas. 18 hoyos del Centro Nacional congelado, amarillas, swing Normal, misma semilla de viento y banderas para todos. De noche, con búnkeres de nieve, greens duros y rápidos y luces en la bandera. Top 10: gorro en el perfil. Se cierra solo el 31 de diciembre. SQL en `supabase/reto_navidad.sql`. Para lanzarlo: `NAVIDAD_ACTIVA=true` y `RETO_ACTIVO=true`.
+- Home: El reto imposible, Jugar (dentro: campos, Práctica y Competir) y una fila con Equipo, Tutorial (8 pasos con golpes reales: Range, chip y putt), Manual (13 páginas) e Instalar. Mini green con los jugadores de ahora: número real, sin multiplicar; función `golf_online`. Tabla de The Challenge con vista semanal (lunes a domingo) e histórica.
 
 ## Patrocinio
 
