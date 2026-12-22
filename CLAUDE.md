@@ -21,7 +21,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 - Práctica de rango: banderas con hoyo real, dianas, aros, gongs y bosque.
 - Idioma: el juego arranca en inglés; el selector está en Ajustes y hay también español.
 - Modo Navidad: hecho pero **desactivado** hasta que esté el reto de Navidad y la publicación de Instagram (decisión de Álvaro, 22 dic). Para activarlo a todos: `NAVIDAD_ACTIVA=true` al principio de `index.html`. 3 toques arriba a la izquierda (o `?navidad`) lo enciende solo en ese móvil.
-- Home: Tutorial (8 pasos con golpes reales: Range, chip y putt), Manual (13 páginas) e Instalar. Mini green con los jugadores de ahora: número real, sin multiplicar; sale solo si existe la función `golf_online`.
+- Home: Tutorial (8 pasos con golpes reales: Range, chip y putt), Manual (13 páginas) e Instalar. Mini green con los jugadores de ahora: número real, sin multiplicar; función `golf_online`. Tabla de The Challenge con vista semanal (lunes a domingo) e histórica.
 
 ## Patrocinio
 

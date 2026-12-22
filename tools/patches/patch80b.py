@@ -26,3 +26,8 @@ rep("if(AC.state!=='running')AC.resume();music()","if(AC.state!=='running')AC.re
 rep("document.hidden?AC.suspend():AC.resume()","(document.hidden?AC.suspend():AC.resume()).catch(()=>{})")
 
 rep('var POST=[',r"var POST=[[/\bhasta (\d+)/g,'up to $1'],")
+# tabla mundial: semana a semana e histórico
+rep("""The Challenge Conditions</span></div>`,filt=""","""The Challenge Conditions</span></div>${wkUI(q)}`,wkUI=q=>{const w=CP.wk===undefined?0:CP.wk,f=(n)=>{const e=new Date(q.from+'T12:00:00');e.setDate(e.getDate()+n);return e.toLocaleDateString(cfg.lang==='es'?'es-ES':'en-US',{day:'numeric',month:'short'})};return`<div class="sg">${btn('data-wk="0"',w!==null,'Semanal')}${btn('data-wk="h"',w===null,'Histórico')}</div>`+(w===null||!q.from?'':`<div class="wkn"><button type="button" data-wk="${w-1}" aria-label="Semana anterior" ${q.first?'disabled':''}>◀</button><span><b class="big">${w===0?'Esta semana':w===-1?'La semana pasada':'Semana'}</b><small>${f(0)} – ${f(6)}</small></span><button type="button" data-wk="${w+1}" aria-label="Semana siguiente" ${w>=0?'disabled':''}>▶</button></div>`)},filt=""")
+rep("const filtW=()=>`","const filtW=q=>`")
+rep("{p_code:ME()||null,p_course:wm});put(filtW()+(bw.rows.length?rows(bw,null):`<p class=\"mt\">Todavía","{p_code:ME()||null,p_course:wm,...(c.wk===null?{}:{p_week:c.wk||0})});put(filtW(bw)+(bw.rows.length?rows(bw,null):c.wk!==null?`<p class=\"mt\">${c.wk?'Nadie terminó The Challenge esa semana.':'Nadie ha terminado The Challenge esta semana. Puedes ser el primero.'}</p>`:`<p class=\"mt\">Todavía")
+rep("else if(has('m')&&CP.tab==='w')","else if(has('wk')){CP.wk=d.wk==='h'?null:+d.wk;cpDraw()}else if(has('m')&&CP.tab==='w')")
