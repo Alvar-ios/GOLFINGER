@@ -245,3 +245,10 @@ Fotos fijas por campo (campos/*.jpg). Botón del reto sobre Práctica/Equipo/Com
 - **Pedreña**: árboles colocados con el LiDAR y la ortofoto (`tools/pedrena/trees_pd.py`), con pino radiata, eucalipto, tilo y encina. `lin.py` deja libre la línea recomendada de las 54 salidas.
 - **Búnker**: wedge desde arena con tope de spin (lo que pasa de 2.600 rpm se queda en el 34 %), y abrir la cara ya no suma spin.
 - **Nieve**: solo color en el sombreador (`sw` fuera, `sl_` en el rough); no cambia la física.
+
+## patch90 · Campo congelado (Reto Navideño)
+
+- `Golf.freeze(1)` cambia las superficies y convierte `water` en `ice`; `Golf.freeze(0)` lo deja todo como estaba. Solo lo enciende `startHole` con `RND.xr`.
+- `bst` multiplica la velocidad vertical de salida del bote: calle ×1,732 (3 veces más altura), hielo ×3 (3 veces la calle helada). `c0` y `c1` topan el primer bote y los siguientes. Driver, primer bote: 1,3 m normal, 3,9 m helada, 13 m en el lago.
+- En el hielo la bola sale con el 80 % del spin que traía. No hay penalidad: se juega encima (`lie='ice'`).
+- Muñecos de nieve (`snowmen`): macizos, solo cuentan congelado.
