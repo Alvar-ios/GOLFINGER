@@ -750,7 +750,7 @@ const SURF={
  green:  {e:1,   mu:.46,soft:.85,keep:.96,hop:.80,roll:.066,slide:.28,bump:.006},
  fringe: {e:.95, mu:.44,soft:.85,keep:.93,hop:.95,roll:.12, slide:.40,bump:.012},
  tee:    {e:1,   mu:.42,soft:.60,keep:.93,hop:1.0,roll:.15, slide:.40},
- fairway:{e:1,   mu:.40,soft:.60,keep:.92,hop:1.1,roll:.17, slide:.40,bump:.022},
+ fairway:{e:.90, mu:.34,soft:.38,keep:.92,hop:1.1,roll:.17, slide:.40,bump:.022},
  semi:   {e:.80, mu:.36,soft:.90,keep:.80,hop:1.2,roll:.27, slide:.45,bump:.045},
  rough:  {e:.55, mu:.30,soft:1.1,keep:.56,hop:1.4,roll:.50, slide:.55,bump:.085},
  sand:   {e:.16, mu:.55,soft:1.6,keep:.22,hop:1.5,roll:.90, slide:.80,bump:.05},
@@ -759,11 +759,11 @@ const SURF={
  water:  {e:.1,  mu:.1, soft:0,  keep:.1, hop:1,  roll:9,   slide:1},
  ice:    {e:1,   mu:.05,soft:.60,keep:.97,hop:.55,roll:.075,slide:.05,bst:3,c0:.97,c1:.72,ice:1}};
 /* ---------- Campo congelado (Reto Navideño) ----------
-   La altura del bote va con el cuadrado de la velocidad de salida: por 1,73 son 3 veces más altura. La calle helada bota el triple que
-   la normal y el lago, el triple que la calle helada. bst multiplica el bote; c0 y c1 son los topes del primero y de los siguientes. */
+   La altura del bote va con el cuadrado de la velocidad de salida. La calle helada bota unas dos veces más alto que la normal,
+   pero tendida y hacia delante. bst multiplica el bote; c0 y c1 son los topes del primero y de los siguientes. */
 const SURF0=JSON.parse(JSON.stringify(SURF)),FZ={on:0},FROZEN={
- fairway:{bst:1.732,c0:.95,c1:.64,mu:.34,keep:.93,roll:.14,slide:.32},tee:{bst:1.732,c0:.95,c1:.64,mu:.36},
- semi:{bst:1.45,c0:.8,c1:.6},rough:{bst:1.1,c0:.6,c1:.5},fringe:{bst:1.5,c0:.8,c1:.6,soft:.50,mu:.35,roll:.09},green:{bst:1.4,c0:.75,c1:.6,soft:.62,mu:.40,roll:.050,slide:.25},stone:{}};
+ fairway:{bst:1.45,c0:.62,c1:.46,mu:.30,soft:.34,keep:.93,roll:.14,slide:.32},tee:{bst:1.732,c0:.95,c1:.64,mu:.36},
+ semi:{bst:1.25,c0:.62,c1:.48},rough:{bst:1.1,c0:.6,c1:.5},fringe:{bst:1.5,c0:.8,c1:.6,soft:.50,mu:.35,roll:.09},green:{bst:1.4,c0:.75,c1:.6,soft:.62,mu:.40,roll:.050,slide:.25},stone:{}};
 const freeze=v=>{FZ.on=v?1:0;for(const k in FROZEN)Object.assign(SURF[k],{bst:0},SURF0[k],v?FROZEN[k]:{})};
 /* ---------- Árboles ----------
    El tronco es un cilindro macizo: la bola rebota y pierde fuerza. La copa es un elipsoide de hojas: frena a cada metro y,
