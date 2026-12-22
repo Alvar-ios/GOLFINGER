@@ -238,3 +238,10 @@ Un golpe completo con `bs = 1`, `sp = 1`, `path = 0`, `strike = 0` debe volar el
 
 ## patch54 — El reto imposible: contrato
 Fotos fijas por campo (campos/*.jpg). Botón del reto sobre Práctica/Equipo/Competir. Al pulsarlo: música Lacrimosa (reto/), fondo oscuro, contrato con mano del diablo; al firmar se quema, fundido a negro y al campo con luz de atardecer permanente (SS/duskSet). Tras Lacrimosa suena Sun Day Red Knight. `endImp()` restaura música, luz y ajustes.
+
+## patch80 · Árboles sólidos y búnker
+
+- **Árboles** (`Golf.grove`, `treeHit`): en los tres campos. Tronco = cilindro macizo (rebote 0,20-0,34, pierde el 75 % del spin). Copa = elipsoide de hojas: frena según los metros recorridos dentro y a veces una rama desvía. Sin azar: mismo golpe, mismo resultado. Medidas por especie en `TDIM`. La línea de apuntado no los tiene en cuenta.
+- **Pedreña**: árboles colocados con el LiDAR y la ortofoto (`tools/pedrena/trees_pd.py`), con pino radiata, eucalipto, tilo y encina. `lin.py` deja libre la línea recomendada de las 54 salidas.
+- **Búnker**: wedge desde arena con tope de spin (lo que pasa de 2.600 rpm se queda en el 34 %), y abrir la cara ya no suma spin.
+- **Nieve**: solo color en el sombreador (`sw` fuera, `sl_` en el rough); no cambia la física.
