@@ -17,7 +17,9 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 - Práctica: campo, chip y putt.
 - Equipo (maderas, hierros, wedges, putter) con físicas propias, y ropa.
 - Competir: grupos, duelos por enlace, Stroke, Match y Ryder, tabla mundial («The Challenge»), perfil con hándicap y amigos. Sin correo ni contraseña: código personal.
-- Repeticiones: cada golpe se puede guardar o compartir como vídeo mp4 (jugador, golpe, campo, hoyo, logo de Golfinger y patrocinador). Se genera en el navegador.
+- Repeticiones: cada golpe se puede guardar o compartir como vídeo mp4 (jugador, golpe, campo, hoyo, logo de Golfinger y patrocinador). Se genera en el navegador. Incluye la subida del palo (los 2,4 s antes del golpe) y las chuletas y piques aparecen cuando pasan.
+- Vuelta a medias: se guarda en el móvil al acabar cada hoyo (`cfg.cur`); en la home sale «Sigue tu vuelta» y se retoma desde el hoyo siguiente. Los Match y Ryder se retoman desde Competir.
+- Burbujas rojas en Jugar, Competir, pestañas y grupos cuando te retan a un duelo o hay partida nueva en tu grupo (se calcula con `golf_home` y `golf_group`, sin tablas nuevas).
 - Práctica de rango: banderas con hoyo real, dianas, aros, gongs y bosque.
 - Idioma: el juego arranca en inglés; el selector está en Ajustes y hay también español.
 - Modo Navidad: **activo para todos** desde el 22 de diciembre (`NAVIDAD_ACTIVA=true` al principio de `index.html`). 3 toques seguidos arriba a la izquierda del menú dejan ese móvil en la versión normal, y otros 3 la devuelven. Home de noche, copo en el botón Jugar y fotos nevadas de los campos (`campos/*-nieve.jpg`). No se apaga sola: poner la constante en `false`.
