@@ -2,10 +2,11 @@
 
 Scripts con los que se construye y prueba el juego. Documentación: `../docs/CAMPOS.md` (creación de campos) y `../docs/FISICAS.md` (físicas y swing).
 
-- `patches/`: parches en Python (`patchNN.py`) que parten de una copia versionada del HTML (`vNN.html`) y escriben `index.html`. Cada uno falla si el texto que busca no aparece exactamente una vez. El último es `patch38.py`.
+- `patches/`: parches en Python (`patchNN.py`) que parten de una copia versionada del HTML (`vNN.html`) y escriben `index.html`. Cada uno falla si el texto que busca no aparece exactamente una vez. El último es el del número más alto; en `patches/pendiente/` está lo que espera un visto bueno.
 - `pedrena/`: pipeline de Pedreña (descarga IGN, OpenStreetMap, construcción de teselas y hoyos).
 - `nacional/`, `g19/`: scripts del Centro Nacional y utilidades de descarga (`get.py`).
 - `tests/`: pruebas con Playwright (render de hoyos, rondas automáticas, formatos de grupo, base de datos).
+- `ingles.js`: `node tools/ingles.js index.html` enseña los textos que siguen en español con el juego en inglés.
 - `publish.py` (+ `head.html`): publica `index.html` añadiendo las etiquetas de cabecera. Es idempotente y no toca el README. **Úsalo en lugar de `web.py`.**
 - `web.py`: regenera iconos, manifest y README (sobrescribe el README: no lo uses salvo que quieras regenerarlos).
 - `hl.py`: utilidades comunes de las pruebas (lanza el navegador, carga las teselas).
