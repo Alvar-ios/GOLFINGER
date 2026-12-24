@@ -6,6 +6,15 @@
 set check_function_bodies = off;
 create schema if not exists golf;
 
+-- (va antes que las tablas: golf.players la usa en su valor por defecto)
+CREATE OR REPLACE FUNCTION golf.short(n integer)
+ RETURNS text
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare a text := '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; b bytea := uuid_send(gen_random_uuid())||uuid_send(gen_random_uuid()); o text := ''; i int; begin
+ for i in 0..n-1 loop o := o||substr(a, 1+(get_byte(b, (case when i<6 then i else i+10 end)) % 31), 1); end loop; return o; end $function$;
+
 create table golf.conf (
   k text not null,
   v text not null
@@ -54,7 +63,7 @@ create table golf.hits (
 );
 
 create table golf.scores (
-  id bigint not null,
+  id bigint generated always as identity not null,
   player uuid not null,
   rid uuid not null,
   hole smallint not null,
@@ -254,14 +263,6 @@ CREATE OR REPLACE FUNCTION golf.who(p_code text)
  SET search_path TO ''
 AS $function$
 declare i uuid; begin update golf.players set seen_at=now() where token=golf.tok(p_code) returning id into i; if i is null then raise exception 'Ese código no es de ningún jugador.' using errcode='P0002'; end if; return i; end $function$;
-
-CREATE OR REPLACE FUNCTION golf.short(n integer)
- RETURNS text
- LANGUAGE plpgsql
- SET search_path TO ''
-AS $function$
-declare a text := '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; b bytea := uuid_send(gen_random_uuid())||uuid_send(gen_random_uuid()); o text := ''; i int; begin
- for i in 0..n-1 loop o := o||substr(a, 1+(get_byte(b, (case when i<6 then i else i+10 end)) % 31), 1); end loop; return o; end $function$;
 
 CREATE OR REPLACE FUNCTION golf.clean(p text, lo integer, hi integer)
  RETURNS text
