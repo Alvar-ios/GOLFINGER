@@ -1,7 +1,9 @@
 # App de iPhone de Golfinger, compilada en un Mac de GitHub (gratis: el repositorio es público).
-# - Al tocar app/ en main: comprueba que compila, la abre en el simulador y guarda capturas. No firma ni sube nada.
+# - Al tocar app/ en main: comprueba que compila. No firma ni sube nada.
 # - A mano (Actions, «App de iPhone», Run workflow): la firma y la sube a TestFlight, o pone los textos de la ficha.
 #   Nunca envía a revisión: eso se hace a mano en App Store Connect.
+# - A mano, «probar en el simulador»: la abre en un iPhone simulado, a baja resolución, y guarda capturas. Va aparte porque el 3D puede
+#   dejar colgado el Mac de GitHub, y así no estorba a lo demás.
 # Secretos (Settings, Secrets and variables, Actions; nunca en el repositorio, que es público):
 #   APPLE_TEAM_ID   ASC_KEY_ID   ASC_ISSUER_ID   ASC_KEY_P8      (cómo sacarlos: app/README.md)
 name: App de iPhone
@@ -14,7 +16,7 @@ on:
       que:
         description: 'Qué hacer'
         type: choice
-        options: [subir a TestFlight, textos de la ficha]
+        options: [subir a TestFlight, textos de la ficha, probar en el simulador]
         default: subir a TestFlight
       version:
         description: 'Versión (por ejemplo 1.0.0)'
@@ -27,6 +29,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   ios:
+    if: ${{ inputs.que != 'probar en el simulador' }}
     runs-on: macos-26
     timeout-minutes: 60
     env:
@@ -47,15 +50,6 @@ jobs:
           set -o pipefail
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -40
-      - name: Abrirla en el simulador
-        if: ${{ github.event_name == 'push' }}
-        continue-on-error: true
-        timeout-minutes: 14
-        working-directory: app
-        run: bash scripts/simulador.sh "$(find "$RUNNER_TEMP/dd/Build/Products" -name App.app | head -1)"
-      - uses: actions/upload-artifact@v4
-        if: ${{ always() && github.event_name == 'push' }}
-        with: { name: simulador, path: app/simulador, if-no-files-found: ignore }
       - name: Firmar y subir, o poner la ficha
         if: ${{ github.event_name == 'workflow_dispatch' }}
         working-directory: app/ios/App
@@ -73,3 +67,25 @@ jobs:
           export ASC_KEY_PATH="$KEY" KC_PASS="$(openssl rand -hex 16)"
           which fastlane >/dev/null 2>&1 || brew install fastlane
           if [ "$QUE" = "textos de la ficha" ]; then fastlane ficha; else fastlane subir; fi
+  simulador:
+    if: ${{ inputs.que == 'probar en el simulador' }}
+    runs-on: macos-26
+    timeout-minutes: 25
+    env: { SIM: '1' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - working-directory: app
+        run: npm ci --no-audit --no-fund && npm run ios
+      - working-directory: app/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -5
+      - working-directory: app
+        timeout-minutes: 12
+        run: bash scripts/simulador.sh "$(find "$RUNNER_TEMP/dd/Build/Products" -name App.app | head -1)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: simulador, path: app/simulador, if-no-files-found: ignore }

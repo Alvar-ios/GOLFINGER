@@ -25,6 +25,8 @@ if (cfg.nombres === 'neutros') { todo(/Centro Nacional( de Golf)?/g, 'Campo Madr
 // 4) lo que no se puede usar en la app no viaja en ella: el campo escondido (Apple no admite funciones ocultas) y la voz de elBokeron
 todo(/<script type="application\/json" id="campoV[V-Z]">[\s\S]*?<\/script>/g, '', 'Valderrama');
 todo(/(<script type="text\/plain" id="bokD">)[\s\S]*?(<\/script>)/g, '$1$2', 'voz de elBokeron');
+// (solo para el simulador de GitHub, que no tiene tarjeta gráfica: SIM=1) poca resolución y pocos fotogramas
+if (process.env.SIM) { cambia('let maxPR=2,', 'let maxPR=.4,', 'resolución'); cambia('okN=slowN=0}}requestAnimationFrame(loop)}', 'okN=slowN=0}}setTimeout(()=>requestAnimationFrame(loop),400)}', 'fotogramas'); }
 fs.writeFileSync(path.join(WWW, 'index.html'), h);
 
 // 5) solo los archivos que usa el juego (ni panel de administración, ni herramientas, ni documentación)

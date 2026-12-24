@@ -19,7 +19,7 @@ cd app && npm ci && npm run copiar      # deja el juego en app/www
 npx cap sync ios                        # solo si vas a abrirlo en Xcode
 ```
 
-Cada push que toque `app/` comprueba que compila, abre la app en el simulador y guarda capturas (Actions, la ejecución, artefacto «simulador»).
+Cada push que toque `app/` comprueba que compila. Para verla en un iPhone simulado: Actions, «App de iPhone», Run workflow, «probar en el simulador»; las capturas quedan en la ejecución, en el artefacto «simulador».
 
 ## Subirla al App Store
 

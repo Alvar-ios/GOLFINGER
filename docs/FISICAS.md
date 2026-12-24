@@ -254,3 +254,10 @@ Fotos fijas por campo (campos/*.jpg). Botón del reto sobre Práctica/Equipo/Com
 - En el hielo la bola sale con el 80 % del spin que traía. No hay penalidad: se juega encima (`lie='ice'`).
 - Muñecos de nieve (`snowmen`): macizos, solo cuentan congelado.
 - Greens helados (patch91): bote ×1,4, algo menos de agarre y rodada 0,050 (normal 0,066). Un pitching pasa de quedarse clavado a correr unos 7 m.
+
+## Normas del evento de la semana (`Golf.mod`, 24 dic)
+
+- `Golf.mod({g,cr,b,w})`: `g` gravedad (1 = 9,81), `cr` veces el radio del hoyo, `b` bote de goma (0 = apagado; conserva esa parte de la velocidad de caída en cada bote y agarra un 40 %), `w` tope del viento. `Golf.mod({})` lo deja todo como estaba.
+- `Golf.lejos(palo)`: vuelo del golpe completo con la gravedad que haya; lo usa `reachOf`. La velocidad máxima de cada palo (`solveV`) se calcula siempre con la gravedad normal, aunque se cambie de palos en mitad de un evento.
+- El agujero del suelo se recorta con el uniforme `crU`, y los dos vasos (`cup.pit`) se escalan a la vez.
+- Valores: hoyo XXL `cr 8` (1,2 m), Luna `g .5` (driver 298 m de vuelo; el tiempo corre un 60 % más deprisa con la bola en el aire), bola de goma `b .8`, vendaval 55 km/h de lado.
