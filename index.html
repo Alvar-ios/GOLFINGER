@@ -3509,7 +3509,7 @@ function trInicio(){if(cfg.tr0)return;cfg.tr0=1;let h=0,p=0,b=0,g=0,o=0;for(cons
  tope('hoyos',h);tope('par',p);tope('bir',b);tope('eag',g);tope('hio',o);for(const q of['c','r'])for(const t of ORD){const n=cfg[CO[q].k+t];if(n){tope('vu18',1);if(n<parC(q))tope('bajo',1)}}
  const n=trMira(1);save();if(n)setTimeout(()=>{if(S.ph==='menu'&&!$('bx').classList.contains('on'))trAviso(n)},2600)}
 /* las cuentas del perfil, que suman lo jugado en otros móviles */
-function trPerfil(s){if(!s)return;tope('hoyos',s.holes||0);tope('par',s.pares||0);tope('bir',s.birdies||0);tope('eag',s.eagles||0);tope('hio',s.aces||0);tope('alb',s.albatros||0);tope('chip',s.chip_ins||0);tope('putt',s.putt_max||0);tope('drive',s.drive_max||0);const n=trMira(1);if(n)trAviso(n)}
+function trPerfil(s){if(!s)return;tope('hoyos',s.holes||0);tope('par',s.pares||0);tope('bir',s.birdies||0);tope('eag',s.eagles||0);tope('hio',s.aces||0);tope('alb',s.albatros||0);tope('chip',s.chip_ins||0);tope('putt',s.putt_max||0);tope('drive',s.drive_max||0);if(s.best18)tope('vu18',1);if((s.recent||[]).some(q=>(q.c==='c'||q.c==='r')&&q.d<0))tope('bajo',1);const n=trMira(1);if(n)trAviso(n)}
 let trR=0;
 function trHoyo(n,last){if(HN>200||RND.ev)return;const k=n-HO.par,h=RD.h;suma('hoyos');if(n===1)suma('hio');if(k===0)suma('par');else if(k===-1)suma('bir');else if(k===-2&&n>1)suma('eag');else if(k<-2&&n>1)suma('alb');
  trR=k<0?trR+1:0;tope('racha',trR);const u=h[h.length-1];if(u&&u.to==='Dentro'&&n>1&&u.c!=='Putter')suma('chip');if(u&&u.to==='Dentro'&&u.c==='Putter')tope('putt',Math.round((u.d||0)*10)/10);
