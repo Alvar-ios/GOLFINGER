@@ -1,0 +1,19 @@
+{
+  "appId": "com.golfinger.app",
+  "appName": "Golfinger",
+  "webDir": "www",
+  "backgroundColor": "#8fd8f5",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "backgroundColor": "#8fd8f5",
+      "showSpinner": false
+    }
+  }
+}

@@ -1,0 +1,73 @@
+# App de iPhone de Golfinger, compilada en un Mac de GitHub (gratis: el repositorio es público).
+# - Al tocar app/ en main: comprueba que compila, la abre en el simulador y guarda capturas. No firma ni sube nada.
+# - A mano (Actions, «App de iPhone», Run workflow): la firma y la sube a TestFlight, o pone los textos de la ficha.
+#   Nunca envía a revisión: eso se hace a mano en App Store Connect.
+# Secretos (Settings, Secrets and variables, Actions; nunca en el repositorio, que es público):
+#   APPLE_TEAM_ID   ASC_KEY_ID   ASC_ISSUER_ID   ASC_KEY_P8      (cómo sacarlos: app/README.md)
+name: App de iPhone
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+    inputs:
+      que:
+        description: 'Qué hacer'
+        type: choice
+        options: [subir a TestFlight, textos de la ficha]
+        default: subir a TestFlight
+      version:
+        description: 'Versión (por ejemplo 1.0.0)'
+        required: true
+        default: '1.0.0'
+permissions:
+  contents: read
+concurrency:
+  group: ios
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      TIENE_FIRMA: ${{ secrets.ASC_KEY_P8 != '' && secrets.APPLE_TEAM_ID != '' && 'si' || 'no' }}
+      VERSION: ${{ inputs.version || '1.0.0' }}
+      BUILD: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Meter el juego en la app
+        working-directory: app
+        run: xcodebuild -version && npm ci --no-audit --no-fund && npm run ios
+      - name: Comprobar que compila (simulador, sin firmar)
+        if: ${{ github.event_name == 'push' }}
+        working-directory: app/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -40
+      - name: Abrirla en el simulador
+        if: ${{ github.event_name == 'push' }}
+        continue-on-error: true
+        working-directory: app
+        run: bash scripts/simulador.sh "$(find "$RUNNER_TEMP/dd/Build/Products" -name App.app | head -1)"
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'push' }}
+        with: { name: simulador, path: app/simulador, if-no-files-found: ignore }
+      - name: Firmar y subir, o poner la ficha
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        working-directory: app/ios/App
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          QUE: ${{ inputs.que }}
+        run: |
+          set -eo pipefail
+          if [ "$TIENE_FIRMA" != si ]; then echo "::error::Faltan los secretos de Apple (app/README.md)"; exit 1; fi
+          KEY="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"; trap 'rm -f "$KEY"' EXIT
+          printf '%s' "$ASC_KEY_P8" > "$KEY"
+          export ASC_KEY_PATH="$KEY" KC_PASS="$(openssl rand -hex 16)"
+          which fastlane >/dev/null 2>&1 || brew install fastlane
+          if [ "$QUE" = "textos de la ficha" ]; then fastlane ficha; else fastlane subir; fi

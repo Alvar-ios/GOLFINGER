@@ -1,0 +1,25 @@
+{
+  "name": "golfinger-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Golfinger para iPhone (Capacitor): mete el juego dentro de la app. Ver README.md.",
+  "scripts": {
+    "copiar": "node scripts/copiar.js",
+    "ios": "node scripts/copiar.js && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.5.3",
+    "@capacitor/filesystem": "8.1.5",
+    "@capacitor/haptics": "8.0.2",
+    "@capacitor/ios": "8.5.3",
+    "@capacitor/preferences": "8.0.1",
+    "@capacitor/share": "8.0.3",
+    "@capacitor/splash-screen": "8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.3",
+    "esbuild": "0.25.10",
+    "three": "0.149.0"
+  }
+}
