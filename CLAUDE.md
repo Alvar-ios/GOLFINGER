@@ -21,7 +21,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 - Vuelta a medias: se guarda en el móvil al acabar cada hoyo (`cfg.cur`); en la home sale «Sigue tu vuelta» y se retoma desde el hoyo siguiente. Los Match y Ryder se retoman desde Competir.
 - Burbujas rojas en Jugar, Competir, pestañas y grupos cuando te retan a un duelo o hay partida nueva en tu grupo (se calcula con `golf_home` y `golf_group`, sin tablas nuevas).
 - Medidor: es una calle segada con la bola que la recorre y la bandera donde está el hoyo (en juego corto). Dos opciones en Ajustes (`cfg.mtr`), «Clásico» por defecto y «Con puntos», que añade carteles de distancia (dónde PARA la bola; no cuentan el viento). En Real no hay bandera ni puntos: con wedge y putter salen tres carteles con la chuleta del palo.
-- Flechas: todas con el mismo trazo redondo y contorno (`capsG`, `copias`). Puntos hacia el objetivo, tres flechas en el suelo al pegar, puntas macizas para la caída y flecha que bota donde cae la bola.
+- Flechas: todas con el mismo trazo redondo y contorno (`capsG`, `copias`). Puntos hacia el objetivo, tres flechas en el suelo al pegar, puntas pequeñas y translúcidas para la caída (que indiquen sin molestar: pedido por Álvaro) y flecha que bota donde cae la bola.
 - Lupa del green (`#grB`, `S.gv`): al apuntar, vista desde arriba con las caídas y dónde bota la bola (con la cuesta, sin viento; en Real, el dato del palo en llano). Arrastrando se mueve la línea.
 - Práctica de rango: banderas con hoyo real, dianas, aros, gongs y bosque.
 - Idioma: el juego arranca en inglés; el selector está en Ajustes y hay también español.
