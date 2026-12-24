@@ -23,7 +23,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ios
+  group: ios-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   ios:
     runs-on: macos-26
@@ -49,10 +50,11 @@ jobs:
       - name: Abrirla en el simulador
         if: ${{ github.event_name == 'push' }}
         continue-on-error: true
+        timeout-minutes: 14
         working-directory: app
         run: bash scripts/simulador.sh "$(find "$RUNNER_TEMP/dd/Build/Products" -name App.app | head -1)"
       - uses: actions/upload-artifact@v4
-        if: ${{ github.event_name == 'push' }}
+        if: ${{ always() && github.event_name == 'push' }}
         with: { name: simulador, path: app/simulador, if-no-files-found: ignore }
       - name: Firmar y subir, o poner la ficha
         if: ${{ github.event_name == 'workflow_dispatch' }}

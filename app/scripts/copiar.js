@@ -18,16 +18,23 @@ cambia('https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js', 'lib/thr
 fs.copyFileSync(path.join(APP, 'node_modules', 'three', 'build', 'three.min.js'), path.join(WWW, 'lib', 'three.min.js'));
 // 2) avisa al juego de que va dentro de la app, antes que cualquier otra cosa
 cambia('<head>', `<head><script>window.GAPP=${JSON.stringify({ v: VERSION, nombres: cfg.nombres })}</script><script src="nativo.js"></script>`, 'cabecera');
+// 3) nombres: «Ryder» es una marca; en la app se llama Team Cup. Los campos pueden ir con su nombre o con uno neutro (ajustes.json: "reales" o "neutros")
+const todo = (re, a, que) => { const n = (h.match(re) || []).length; if (!n) { console.error(`✗ ${que}: no aparece`); process.exit(1); } h = h.replace(re, a); };
+todo(/\bRyder\b/g, 'Team Cup', 'Ryder');
+if (cfg.nombres === 'neutros') { todo(/Centro Nacional( de Golf)?/g, 'Campo Madrid', 'Centro Nacional'); todo(/(Real Golf de )?Pedreña/g, 'La Bahía', 'Pedreña'); }
+// 4) lo que no se puede usar en la app no viaja en ella: el campo escondido (Apple no admite funciones ocultas) y la voz de elBokeron
+todo(/<script type="application\/json" id="campoV[V-Z]">[\s\S]*?<\/script>/g, '', 'Valderrama');
+todo(/(<script type="text\/plain" id="bokD">)[\s\S]*?(<\/script>)/g, '$1$2', 'voz de elBokeron');
 fs.writeFileSync(path.join(WWW, 'index.html'), h);
 
-// 3) solo los archivos que usa el juego (ni panel de administración, ni herramientas, ni documentación)
-for (const f of ['lib/mp4-muxer.min.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'campos', 'musica', 'navidad', 'assets']) if (fs.existsSync(path.join(RAIZ, f))) copia(f);
+// 5) solo los archivos que usa el juego (ni panel de administración, ni herramientas, ni documentación)
+for (const f of ['lib/mp4-muxer.min.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'campos', 'musica', 'navidad', 'brand/svg/golfinger-logo.svg', 'brand/traced-logo.png']) if (fs.existsSync(path.join(RAIZ, f))) copia(f);
 for (const f of fs.readdirSync(path.join(RAIZ, 'reto'))) if (/\.m4a$/.test(f)) copia('reto/' + f);
 
-// 4) la parte nativa (vibración, compartir, copia de seguridad del jugador, enlaces)
+// 6) la parte nativa (vibración, compartir, copia de seguridad del jugador, enlaces)
 execFileSync(path.join(APP, 'node_modules', '.bin', 'esbuild'), [path.join(APP, 'nativo-src.js'), '--bundle', '--minify', '--format=iife', '--target=safari16', '--outfile=' + path.join(WWW, 'nativo.js')], { stdio: 'inherit' });
 
 const peso = d => fs.readdirSync(d, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? peso(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0);
-// 5) comprobación: nada del juego puede cargar código de fuera
+// 7) comprobación: nada del juego puede cargar código de fuera
 const fuera = [...h.matchAll(/<script[^>]+src="(https?:[^"]+)"/g)].map(m => m[1]); if (fuera.length) { console.error('✗ código de fuera:', fuera); process.exit(1); }
 console.log(`✓ app/www lista: versión ${VERSION}, ${(peso(WWW) / 1e6).toFixed(1)} MB, nombres de campos «${cfg.nombres}»`);

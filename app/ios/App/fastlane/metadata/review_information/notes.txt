@@ -1,0 +1,21 @@
+No account is needed. The app opens straight into the game.
+
+HOW TO PLAY (10 seconds)
+1. On the home screen tap Play, choose a course and then One hole, 9 or 18 holes.
+2. Tap "To the tee", then "Hit it!".
+3. Put your finger anywhere, drag RIGHT to take the club back, then sweep LEFT quickly past the ball.
+There is also a two-minute Tutorial on the home screen.
+
+ONLINE FEATURES (optional)
+Groups, duels and leaderboards only ask for a nickname. No email or password. A nickname can be anything up to 16 characters.
+- Delete everything: Profile, scroll to the bottom, "Delete my player and my results".
+- Offensive nicknames are filtered. Tap any name on a leaderboard to hide that player or report the name. We review reports within 24 hours.
+- Contact: Settings, "Help and contact".
+
+CHALLENGES
+Rules are in Settings, "Challenge rules". They are free, there are no prizes of monetary value and Apple is not a sponsor.
+
+OTHER NOTES
+- All game code is inside the app. It only connects to our own server for scores and to our website for the privacy, help and rules pages.
+- Replay videos are made on the device. They are uploaded only if the player taps to send one with a link, and are deleted after 7 days.
+- Terrain data for the courses comes from the Spanish National Geographic Institute (MDT05 and PNOA, CC BY 4.0), credited in Settings.
