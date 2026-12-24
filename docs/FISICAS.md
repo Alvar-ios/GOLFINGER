@@ -102,8 +102,8 @@ En golpes cortos, `vExp(k)` es tu velocidad natural para esa subida y el juego *
 
 En chips, pitches y putts la **longitud de la subida** manda (el doble de subida = el doble de velocidad de bola) y la velocidad del dedo solo cuenta como ritmo:
 
-- `TEMPO` por nivel: fácil `{w .16, dead .34, mis 0}`, normal `{.34, .24, .65}`, real `{.42, .18, 1}` (antes `{.75, .10, 1}`: con wedge fallaba ±35 % entre 30 y 75 m, y ±47 % por debajo de 30 m; medido con unos 2.200 golpes de wedge reales el 23 dic).
-- **Chuleta** (`nota()`, clase `nota` en el body): en swing Real la barra marca, con wedge, dónde bota la bola en llano con ½, ¾ y subida entera; con el putter, dónde para con ¼, ½ y ¾. No cuenta cuesta, viento ni mala posición.
+- `TEMPO` por nivel: fácil `{w .16, dead .34, mis 0}`, normal `{.34, .24, .65}`, real `{.75, .10, 1}`. **En modo pruebas** (`pru('app')`, pendiente del visto bueno de Álvaro): real `{.42, .18, 1}`, porque con el valor publicado un wedge falla ±35 % entre 30 y 75 m, y ±47 % por debajo de 30 m (medido con unos 2.200 golpes de wedge reales el 23 dic).
+- **Chuleta** (`nota()`, clase `nota` en el body; también en modo pruebas): en swing Real la barra marca, con wedge, dónde bota la bola en llano con ½, ¾ y subida entera; con el putter, dónde para con ¼, ½ y ¾. No cuenta cuesta, viento ni mala posición.
 - Si pasas de ritmo (`lr` alto) → **tirón/filazo** (`thin`): la bola baja y sale con poco spin. Si te frenas (`lr` bajo) → **pesada** (`fat`): corta y sin velocidad.
 - Dentro de la zona muerta del nivel, el ritmo no cambia nada. Fuera, `potencia` se multiplica por `exp(w·x)` (limitado entre −0,5 y +0,25).
 - A menos potencia, más ángulo (`la += 7·(1−potencia)`) y menos spin (`rpm ·= potencia^0,72`).
