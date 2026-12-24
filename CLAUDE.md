@@ -14,6 +14,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 
 - Centro Nacional de Golf (par 72) y Real Golf de Pedreña (par 70), 18 hoyos cada uno, sueltos o por vueltas.
 - Valderrama (par 71), 18 hoyos, **escondido**: 3 toques arriba a la derecha en Ajustes. Detalles en `docs/CAMPOS.md`, punto 11.
+- Club de Campo Villa de Madrid, Recorrido Negro (par 71, hoyos 301 a 318), **en modo pruebas** (`pru('cc')`): sale como tercer campo en Jugar. Teselas en `campos/cc/*.json`, que solo se bajan al elegirlo. Scripts en `tools/clubdecampo/`. Aún no cuenta para tablas ni Competir (faltan las letras j, k, l en las funciones de Supabase).
 - Práctica: campo, chip y putt.
 - Equipo (maderas, hierros, wedges, putter) con físicas propias, y ropa.
 - Competir: grupos, duelos por enlace, Stroke, Match y Ryder, tabla mundial («The Challenge»), perfil con hándicap y amigos. Sin correo ni contraseña: código personal.
@@ -63,7 +64,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 ## Forma de trabajar
 
 - `git pull` antes de empezar. Los cambios van directos a `main`, todos de golpe (decisión de los developers, 21 dic). Sin ramas ni pull requests salvo que se pida. Cada push a `main` despliega en Vercel: probar antes en local. Commits en español.
-- **Lo que cambia el balance del juego no se publica** (pedido por Álvaro, 24 dic): va al modo pruebas para que lo pruebe él antes. Se abre con 3 toques seguidos en Manual, en la home, o con `golfinger.vercel.app/?pruebas=1`; cada cambio tiene su interruptor, solo en ese móvil, y con algo encendido no se guarda ningún resultado. En el código: `PRU_OK` (lo publicado), `PRU` y `pru('nombre')`; la lista del panel es `PRUL`. Para publicar uno, ponerlo a 1 en `PRU_OK`. Ahora mismo: `app`, el approach nuevo de swing Real, y `ev`, el evento de la semana (en el panel se elige cuál).
+- **Lo que cambia el balance del juego no se publica** (pedido por Álvaro, 24 dic): va al modo pruebas para que lo pruebe él antes. Se abre con 3 toques seguidos en Manual, en la home, o con `golfinger.vercel.app/?pruebas=1`; cada cambio tiene su interruptor, solo en ese móvil, y con algo encendido no se guarda ningún resultado. En el código: `PRU_OK` (lo publicado), `PRU` y `pru('nombre')`; la lista del panel es `PRUL`. Para publicar uno, ponerlo a 1 en `PRU_OK`. Ahora mismo: `app`, el approach nuevo de swing Real, `ev`, el evento de la semana, y `cc`, el Club de Campo (en el panel se elige cuál).
 - Publicar con `tools/publish.py`, no con `tools/web.py`.
 - Probar en local con `python -m http.server 8765`. **En local el juego usa por defecto la base de datos real**: en pruebas automáticas, bloquear `*.supabase.co` o usar `?db=` con un proyecto de pruebas.
 - Base de datos: Supabase, proyecto `drift-rush`, esquema `golf`, en la cuenta de Álvaro. Comparte organización con otros proyectos: no tocar sus tablas. Pendiente: cómo compartir el acceso entre los dos (opciones en `docs/COLABORACION.md`).

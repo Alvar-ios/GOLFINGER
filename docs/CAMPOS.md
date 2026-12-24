@@ -149,3 +149,8 @@ Vercel despliega solo cada push a `main` (proyecto `golfinger`). **Comprueba el 
 - Scripts en `tools/valderrama/`, en este orden: `get_va.py` (foto y LiDAR), `masks.py`, `osm2.py`, `build_va.py <V|W|X|Y|Z>`, `holes_va.py`, y `tools/patches/patch71.py`.
 - Ambientación en `deco.js`: árboles y matas por especie, agrupados en celdas de 90 m que solo se dibujan si se ven.
 - Ojo con la altura base: la primera altura de la rejilla tiene que quedar por debajo de 65 m (enteros de 16 bits a 2 mm).
+
+
+## 12. Club de Campo Villa de Madrid, Recorrido Negro (dic. 2026)
+
+En `tools/clubdecampo/`. Mismo método que Valderrama: `get_ccv.py` (ortofoto y LiDAR), `masks.py` y `sand.py` (copas y búnkeres de la foto), `ccdata.py` (calles, greens, salidas y pianos calcados a mano), `build_cc.py <K|L|M|N>` (terreno, arroyo Pozuelo, superficies) con `veg_cc.py` (árboles por especie: encina, pino, olivo, chopo, cedro, árbol del amor), `holes_cc.py` (hoyos 301-318 y vuelo de presentación sin atravesar copas). En el juego: `deco_cc.js` (casa club de pizarra, hockey, piscina, puentes, sierra y horizonte de Madrid en sus rumbos reales) y `ui115.py` (menús), aplicados por `patch115.py`; `patch116.py` saca las teselas a `campos/cc/`. Los greens se limitan a un 6 % de pendiente (el juego rueda con 0,066). `bk.py` juega las 18 con un robot.
