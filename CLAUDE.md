@@ -27,6 +27,17 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 - Reto Navideño: **activo para todos** desde el 22 de diciembre (`RETO_ACTIVO=true`); la prueba de 3 toques en Manual queda anulada. 18 hoyos del Centro Nacional congelado, amarillas, swing Normal, misma semilla de viento y banderas para todos. De noche, con búnkeres de nieve, greens duros y rápidos y luces en la bandera. Top 10: gorro en el perfil (1.º oro, 2.º plata, 3.º bronce, 4.º-7.º rojo, 8.º-10.º de paje; `htier` en `index.html`). Se cierra solo el 31 de diciembre. SQL en `supabase/reto_navidad.sql`.
 - Home: El reto imposible, Jugar (dentro: campos, Práctica y Competir) y una fila con Equipo, Tutorial (8 pasos con golpes reales: Range, chip y putt), Manual (13 páginas) e Instalar. Mini green con los jugadores de ahora: número real, sin multiplicar; función `golf_online`. Tabla de The Challenge con vista semanal (lunes a domingo) e histórica.
 
+- Enlace a un hoyo: `golfinger.vercel.app/?h=18` (del 1 al 18, Centro Nacional; del 101 al 118, Pedreña) abre el juego con ese hoyo listo.
+- Nombres: `feo()` rechaza los ofensivos al ponerlos y los tapa en las tablas. Al tocar un nombre en una tabla se puede ocultar o denunciar (correo a `MAIL`).
+- Páginas de texto en español e inglés: `privacidad/`, `soporte/` y `reglas/` (las pide el App Store y se enlazan desde Ajustes).
+
+## App de iPhone
+
+- `app/`: proyecto Capacitor (`com.golfinger.app`) que mete la web dentro de una app. Pasos en `app/README.md`. La web no cambia: `app/scripts/copiar.js` hace los cambios al copiar.
+- Dentro de la app existe `window.GAPP`: sin secretos de 3 toques, sin Instalar, escudos neutros y canciones con otro título.
+- Se compila en GitHub Actions («App de iPhone»). Nunca envía a revisión: eso lo hacen los developers en App Store Connect.
+- `app.json`: versión mínima de la app. Si se sube `minima`, las apps viejas piden actualizar.
+
 ## Patrocinio
 
 - Patrocinador actual: **Traced**, con su logo en las repeticiones. Hay intención de extenderlo a más sitios; se hablará más adelante. Antes de añadir logos de terceros, confirmarlo con los developers.
