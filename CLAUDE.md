@@ -50,6 +50,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 ## Panel de administración
 
 - `/admin/`: contraseña comprobada en el servidor. Pestañas de estadísticas, Rendimiento (FPS y errores del juego) y Capacidad.
+- Pestaña Redes: métricas de cada publicación de Instagram y TikTok, comparadas con la mediana de su red, y jugadores nuevos en las 24 horas siguientes. Mientras no esté la tabla `golf.social` (en `supabase/pendiente/`), se alimenta de los CSV que descargan las redes o Metricool, guardados solo en ese navegador. Para que sea automática hay que conectar `golfinger_game` a Metricool: a 24 de diciembre la cuenta solo tiene la marca de PalomApp.
 
 ## Código
 
