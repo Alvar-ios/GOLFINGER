@@ -16,6 +16,7 @@ CHALLENGES
 Rules are in Settings, "Challenge rules". They are free, there are no prizes of monetary value and Apple is not a sponsor.
 
 OTHER NOTES
-- All game code is inside the app. It only connects to our own server for scores and to our website for the privacy, help and rules pages. Settings also has a link to our Instagram page, which opens outside the app.
+- All game code is inside the app. It only connects to our own server for scores and to our website for the privacy, help and rules pages. Settings also has links to our Instagram and TikTok pages, which open outside the app.
+- Game Center is optional: open Profile, Trophies, Game Center. Trophies are achievements and The Challenge has its leaderboards.
 - Replay videos are made on the device. They are uploaded only if the player taps to send one with a link, and are deleted after 7 days.
 - Terrain data for the courses comes from the Spanish National Geographic Institute (MDT05 and PNOA, CC BY 4.0), credited in Settings.

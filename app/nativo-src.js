@@ -1,5 +1,6 @@
 // Lo que la app hace y la web no puede: vibración de verdad, hoja de compartir de iOS con el vídeo,
 // copia de seguridad de tu jugador, enlaces de reto que abren la app y aviso de versión nueva.
+import { registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 import { Share } from '@capacitor/share';
@@ -55,9 +56,20 @@ App.addListener('pause', guarda);
 setInterval(guarda, 60000);
 
 /* ---- enlaces: golfinger://?d=… y https://golfinger.vercel.app/?d=… entran por la misma puerta que en la web ---- */
-const abre = u => { try { const q = new URL(u).search; if (/[?&](d|g|f|h|c)=/.test(q)) location.replace('index.html' + q); } catch (e) {} };
+const abre = u => { try { const q = new URL(u).search; if (/[?&]((d|g|f|h|c)=|reto\b)/.test(q)) location.replace('index.html' + q); } catch (e) {} };
 App.addListener('appUrlOpen', e => abre(e.url));
 if (!sessionStorage.getItem('gIni')) { sessionStorage.setItem('gIni', '1'); App.getLaunchUrl().then(r => r && r.url && abre(r.url)).catch(nada); }
+
+/* ---- Game Center (SceneDelegate.swift): entra callado al abrir; su ventana de acceso solo sale si se toca el botón ---- */
+const GC = registerPlugin('GameCenter');
+G.gc = {
+  dentro: false, alEntrar: null,
+  marca: (valor, tablas) => GC.marca({ valor, tablas }).catch(nada),
+  logros: lista => GC.logros({ lista }).catch(nada),
+  abre: async () => { try { const r = await GC.abre(); if (!r.ok) alert(JSON.parse(localStorage.getItem('golpeo') || '{}').lang === 'es' ? 'Para usarlo, entra en Game Center en los Ajustes del iPhone.' : 'To use it, sign in to Game Center in your device Settings.'); } catch (e) {} }
+};
+GC.addListener('estado', e => { const antes = G.gc.dentro; G.gc.dentro = !!e.dentro; if (e.dentro && !antes && G.gc.alEntrar) G.gc.alEntrar(); }).catch(nada);
+setTimeout(() => GC.entra().catch(nada), 1500);
 
 /* ---- pantalla de carga: se quita cuando la del juego ya está pintada ---- */
 const quita = () => requestAnimationFrame(() => requestAnimationFrame(() => SplashScreen.hide({ fadeOutDuration: 180 }).catch(nada)));

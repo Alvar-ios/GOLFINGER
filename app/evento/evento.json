@@ -1,0 +1,12 @@
+{
+  "referencia": "The Challenge, semana del 18 de enero",
+  "tipo": "COMPETITION",
+  "enlace": "golfinger://jugar?reto=1",
+  "anuncio": "2027-01-11T08:00:00Z",
+  "empieza": "2027-01-17T23:00:00Z",
+  "acaba": "2027-01-24T22:59:00Z",
+  "textos": {
+    "en-US": ["The Challenge: 18 Holes", "18 holes, one week, one world leaderboard", "Back tees, strong wind and Real swing. The board starts from zero on Monday. Can you finish the week on top?"],
+    "es-ES": ["The Challenge: 18 hoyos", "18 hoyos, una semana y una tabla mundial", "Barras negras, viento fuerte y swing Real. La tabla empieza de cero el lunes. ¿Acabas la semana arriba?"]
+  }
+}

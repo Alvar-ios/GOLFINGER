@@ -44,7 +44,8 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 
 - `app/`: proyecto Capacitor (`com.golfinger.app`) que mete la web dentro de una app. Pasos en `app/README.md`. La web no cambia: `app/scripts/copiar.js` hace los cambios al copiar.
 - Dentro de la app existe `window.GAPP`: sin secretos de 3 toques, sin Instalar, escudos neutros y canciones con otro título. Los campos se llaman Centro Español, Pedreña y Club de Campo (`app/ajustes.json`, pedido por Álvaro el 25 de diciembre); la web mantiene los nombres reales.
-- Se compila en GitHub Actions («App de iPhone»). Nunca envía a revisión: eso lo hacen los developers en App Store Connect.
+- Vale para iPhone, iPhone Duo e iPad (en iPad, también tumbada). Game Center: The Challenge y los trofeos (`gcManda`, `gcReto`), con las fichas en `app/scripts/apple.js`.
+- Se compila en GitHub Actions («App de iPhone»), con Xcode 27.1. Nunca envía a revisión: eso lo hacen los developers en App Store Connect.
 - `app.json`: versión mínima de la app. Si se sube `minima`, las apps viejas piden actualizar.
 
 ## Patrocinio

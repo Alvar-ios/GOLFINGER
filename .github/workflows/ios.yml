@@ -4,6 +4,7 @@
 #   Nunca envía a revisión: eso se hace a mano en App Store Connect.
 # - A mano, «probar en el simulador»: la abre en un iPhone simulado, a baja resolución, y guarda capturas. Va aparte porque el 3D puede
 #   dejar colgado el Mac de GitHub, y así no estorba a lo demás.
+# Va con Xcode 27.1 (runs-on: xcode-27): hace falta para que la app llene la pantalla del iPhone Duo.
 # Secretos (Settings, Secrets and variables, Actions; nunca en el repositorio, que es público):
 #   APPLE_TEAM_ID   ASC_KEY_ID   ASC_ISSUER_ID   ASC_KEY_P8      (cómo sacarlos: app/README.md)
 name: App de iPhone
@@ -16,7 +17,7 @@ on:
       que:
         description: 'Qué hacer'
         type: choice
-        options: [subir a TestFlight, textos de la ficha, probar en el simulador]
+        options: [subir a TestFlight, textos de la ficha, Game Center, evento, probar en el simulador]
         default: subir a TestFlight
       version:
         description: 'Versión (por ejemplo 1.0.0)'
@@ -30,7 +31,7 @@ concurrency:
 jobs:
   ios:
     if: ${{ github.event_name == 'push' || inputs.que == 'subir a TestFlight' }}
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
     env:
       TIENE_FIRMA: ${{ secrets.ASC_KEY_P8 != '' && secrets.APPLE_TEAM_ID != '' && 'si' || 'no' }}
@@ -89,11 +90,26 @@ jobs:
           printf '%s' "$ASC_KEY_P8" > "$KEY"
           export ASC_KEY_PATH="$KEY"
           fastlane ficha
+  # Game Center y evento dentro de la app: por la API de Apple, en borrador
+  apple:
+    if: ${{ inputs.que == 'Game Center' || inputs.que == 'evento' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node app/scripts/apple.js ${{ inputs.que == 'evento' && 'evento' || 'gamecenter' }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
   simulador:
     if: ${{ inputs.que == 'probar en el simulador' }}
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 25
-    env: { SIM: '1' }
+    strategy: { fail-fast: false, matrix: { simu: ['iPhone Duo', 'iPad Pro 13-inch.*'] } }
+    env: { SIM: '1', SIMU: '${{ matrix.simu }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -110,4 +126,4 @@ jobs:
         run: bash scripts/simulador.sh "$(find "$RUNNER_TEMP/dd/Build/Products" -name App.app | head -1)"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: simulador, path: app/simulador, if-no-files-found: ignore }
+        with: { name: 'simulador ${{ strategy.job-index }}', path: app/simulador, if-no-files-found: ignore }
