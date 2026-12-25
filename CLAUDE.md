@@ -14,7 +14,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 
 - Centro Nacional de Golf (par 72) y Real Golf de Pedreña (par 70), 18 hoyos cada uno, sueltos o por vueltas.
 - Valderrama (par 71), 18 hoyos, **escondido**: 3 toques arriba a la derecha en Ajustes. Detalles en `docs/CAMPOS.md`, punto 11.
-- Club de Campo Villa de Madrid, Recorrido Negro (par 71, hoyos 301 a 318): **abierto a todos desde el 25 de diciembre** (`PRU_OK.cc=1`), tercer campo en Jugar. Teselas en `campos/cc/*.json`, que solo se bajan al elegirlo. Scripts en `tools/clubdecampo/`. Aún no cuenta para tablas ni Competir (faltan las letras j, k, l y los hoyos 301-318 en las funciones de Supabase; en el juego se corta con `HN>300`).
+- Club de Campo Villa de Madrid, Recorrido Negro (par 71, hoyos 301 a 318): **abierto a todos desde el 25 de diciembre** (`PRU_OK.cc=1`), tercer campo en Jugar. Teselas en `campos/cc/*.json`, que solo se bajan al elegirlo. Scripts en `tools/clubdecampo/`. Cuenta para estadísticas, hándicap, tablas, The Challenge y Competir desde el 25 de diciembre (vueltas j, k, l; SQL en `supabase/club_de_campo.sql`). El slope y valor de campo de negras y rojas son estimados. En el juego, `VLD(h)` deja fuera solo a Valderrama.
 - Práctica: campo, chip y putt.
 - Equipo (maderas, hierros, wedges, putter) con físicas propias, y ropa.
 - Competir: grupos, duelos por enlace, Stroke, Match y Ryder, tabla mundial («The Challenge»), perfil con hándicap y amigos. Sin correo ni contraseña: código personal.
