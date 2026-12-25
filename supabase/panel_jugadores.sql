@@ -1,7 +1,7 @@
--- Golfinger · panel: jugadores a fondo, país y CSV de redes compartidos. Propuesta del 25 de diciembre de 2026.
+-- Golfinger · panel: jugadores a fondo, país y CSV de redes compartidos. APLICADO el 25 de diciembre de 2026.
 -- Todo es nuevo: no cambia ninguna tabla ni función que ya exista, ni toca datos de nadie.
 -- Para deshacerlo:
---   drop trigger golf_geo on golf.players; drop function golf.geo_apunta(), public.golf_admin_players(text), public.golf_admin_social_put(text,jsonb); drop table golf.geo;
+--   drop trigger golf_geo on golf.players; drop function golf.geo_apunta(), public.golf_admin_players(text), public.golf_admin_social_put(text,jsonb); drop table golf.geo; select cron.unschedule('golf-geo-clean');
 
 -- ---------- 1. País y tipo de dispositivo ----------
 -- Se guarda el país (lo da la red a partir de la IP; la IP no se guarda) y si es iPhone, Android, ordenador, la app o un programa. Se borra a los 180 días sin volver.

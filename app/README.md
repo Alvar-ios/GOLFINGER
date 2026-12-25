@@ -29,7 +29,8 @@ Cada push que toque `app/` comprueba que compila. Para verla en un iPhone simula
    - `ASC_KEY_ID`, `ASC_ISSUER_ID` y `ASC_KEY_P8`: App Store Connect, Usuarios y acceso, Integraciones, claves de la API. Rol «Gestor de apps» con acceso a certificados. El `.p8` se descarga una sola vez.
 3. **Subir a TestFlight**: Actions, «App de iPhone», Run workflow, con la versión.
 4. **Textos de la ficha**: el mismo workflow, opción «textos de la ficha». Capturas y vídeo se suben a mano.
-5. **Enviar a revisión**: a mano en App Store Connect. El workflow nunca lo hace.
+5. **Privacidad de la app** (App Store Connect, a mano): además de lo que ya hay, marcar «Ubicación aproximada», vinculada al usuario, sin rastreo, para analíticas y funcionamiento de la app. Es el país de conexión, que se guarda junto al jugador.
+6. **Enviar a revisión**: a mano en App Store Connect. El workflow nunca lo hace.
 
 ## Antes de cada versión
 
