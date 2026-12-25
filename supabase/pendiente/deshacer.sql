@@ -1,6 +1,6 @@
 -- Deshace amigos_eventos_torneos.sql: borra lo nuevo y deja las tres funciones de amigos como estaban.
--- Ojo: se pierden los torneos, las marcas del evento de la semana y las métricas guardadas. Las partidas ya jugadas no.
-drop function if exists public.golf_admin_social(text), public.golf_cup_del(text,text), public.golf_cups(text,text), public.golf_cup_new(text,text,text,text[],text,text,integer), public.golf_evt_board(text,integer), public.golf_evt(text,integer,uuid,integer[]), public.golf_friend_ask(text,text,text);
+-- Ojo: se pierden los torneos, y las marcas del evento de la semana. Las partidas ya jugadas no.
+drop function if exists public.golf_cup_del(text,text), public.golf_cups(text,text), public.golf_cup_new(text,text,text,text[],text,text,integer), public.golf_evt_board(text,integer), public.golf_evt(text,integer,uuid,integer[]), public.golf_friend_ask(text,text,text);
 drop function if exists golf.cup_j(golf.cups,uuid), golf.cup_abre(golf.cups), golf.cup_fin(golf.cups);
 
 CREATE OR REPLACE FUNCTION public.golf_friend_ask(p_code text, p_tag text)
@@ -46,7 +46,7 @@ declare me uuid := golf.who(p_code); begin
    'last',(select max(at) from golf.scores s where s.player=p.id)) order by p.name) from golf.friends f join golf.players p on p.id=f.friend where f.player=me),'[]'::jsonb));
 end $function$;
 
-drop table if exists golf.cup_days, golf.cups, golf.evt, golf.social, golf.fno;
+drop table if exists golf.cup_days, golf.cups, golf.evt, golf.fno;
 drop function if exists golf.amk(uuid);
 grant execute on function public.golf_friend_ask(text,text), public.golf_friend_answer(text,text,boolean), public.golf_friends(text) to anon, authenticated, service_role;
 notify pgrst, 'reload schema';

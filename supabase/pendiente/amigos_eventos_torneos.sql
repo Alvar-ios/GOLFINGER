@@ -173,31 +173,8 @@ create function public.golf_cup_del(p_code text, p_cup text) returns jsonb
 language plpgsql security definer set search_path to '' as $function$
 declare i uuid := golf.who(p_code); begin delete from golf.cups where code=upper(btrim(p_cup)) and autor=i; if not found then raise exception 'Solo puede quitarlo quien lo creó.'; end if; return '{"ok":true}'::jsonb; end $function$;
 
--- ---------- 4. Métricas de cada publicación en redes, para el panel ----------
--- Solo se lee con la contraseña del panel. altas: jugadores nuevos en las 24 horas siguientes; antes: media de altas al día de la semana anterior.
-create table golf.social (
-  red text not null check (red in ('ig','tt')),
-  id text not null,
-  url text,
-  tipo text,
-  texto text,
-  at timestamptz not null,
-  v jsonb not null default '{}'::jsonb,
-  upd timestamptz not null default now(),
-  primary key (red, id)
-);
-alter table golf.social enable row level security;
-revoke all on golf.social from public, anon, authenticated;
-
-create function public.golf_admin_social(p_pw text) returns jsonb
-language plpgsql security definer set search_path to '' as $function$
-begin perform golf.admin_check(p_pw);
- return jsonb_build_object('upd',(select max(upd) from golf.social),'posts',coalesce((select jsonb_agg(jsonb_build_object('red',s.red,'id',s.id,'url',s.url,'tipo',s.tipo,'texto',s.texto,'at',s.at,'v',s.v,
-  'altas',(select count(*) from golf.players p where p.created_at>=s.at and p.created_at<s.at+interval '24 hours'),
-  'antes',(select round(count(*)/7.0,1) from golf.players p where p.created_at>=s.at-interval '7 days' and p.created_at<s.at)) order by s.at desc) from golf.social s),'[]'::jsonb)); end $function$;
-
 -- ---------- permisos ----------
 revoke all on function golf.amk(uuid), golf.cup_fin(golf.cups), golf.cup_abre(golf.cups), golf.cup_j(golf.cups,uuid) from public;
-revoke all on function public.golf_friend_ask(text,text,text), public.golf_friend_answer(text,text,boolean), public.golf_friends(text), public.golf_evt(text,integer,uuid,integer[]), public.golf_evt_board(text,integer), public.golf_cup_new(text,text,text,text[],text,text,integer), public.golf_cups(text,text), public.golf_cup_del(text,text), public.golf_admin_social(text) from public;
-grant execute on function public.golf_friend_ask(text,text,text), public.golf_friend_answer(text,text,boolean), public.golf_friends(text), public.golf_evt(text,integer,uuid,integer[]), public.golf_evt_board(text,integer), public.golf_cup_new(text,text,text,text[],text,text,integer), public.golf_cups(text,text), public.golf_cup_del(text,text), public.golf_admin_social(text) to anon, authenticated, service_role;
+revoke all on function public.golf_friend_ask(text,text,text), public.golf_friend_answer(text,text,boolean), public.golf_friends(text), public.golf_evt(text,integer,uuid,integer[]), public.golf_evt_board(text,integer), public.golf_cup_new(text,text,text,text[],text,text,integer), public.golf_cups(text,text), public.golf_cup_del(text,text) from public;
+grant execute on function public.golf_friend_ask(text,text,text), public.golf_friend_answer(text,text,boolean), public.golf_friends(text), public.golf_evt(text,integer,uuid,integer[]), public.golf_evt_board(text,integer), public.golf_cup_new(text,text,text,text[],text,text,integer), public.golf_cups(text,text), public.golf_cup_del(text,text) to anon, authenticated, service_role;
 notify pgrst, 'reload schema';
