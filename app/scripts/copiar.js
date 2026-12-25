@@ -23,15 +23,16 @@ const todo = (re, a, que) => { const n = (h.match(re) || []).length; if (!n) { c
 todo(/\bRyder\b/g, 'Team Cup', 'Ryder');
 if (cfg.nombres === 'neutros') { todo(/Centro Nacional( de Golf)?/g, 'Campo Madrid', 'Centro Nacional'); todo(/(Real Golf de )?Pedreña/g, 'La Bahía', 'Pedreña'); }
 // 4) lo que no se puede usar en la app no viaja en ella: el campo escondido (Apple no admite funciones ocultas) y la voz de elBokeron
-todo(/<script type="application\/json" id="campoV[V-Z]">[\s\S]*?<\/script>/g, '', 'Valderrama');
 todo(/(<script type="text\/plain" id="bokD">)[\s\S]*?(<\/script>)/g, '$1$2', 'voz de elBokeron');
 // (solo para el simulador de GitHub, que no tiene tarjeta gráfica: SIM=1) poca resolución y pocos fotogramas
 if (process.env.SIM) { cambia('let maxPR=2,', 'let maxPR=.4,', 'resolución'); cambia('okN=slowN=0}}requestAnimationFrame(loop)}', 'okN=slowN=0}}setTimeout(()=>requestAnimationFrame(loop),400)}', 'fotogramas'); }
 fs.writeFileSync(path.join(WWW, 'index.html'), h);
 
 // 5) solo los archivos que usa el juego (ni panel de administración, ni herramientas, ni documentación)
-for (const f of ['lib/mp4-muxer.min.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'campos', 'musica', 'navidad', 'brand/svg/golfinger-logo.svg', 'brand/traced-logo.png']) if (fs.existsSync(path.join(RAIZ, f))) copia(f);
+for (const f of ['lib/mp4-muxer.min.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'campos', 'musica', 'sonidos', 'navidad', 'brand/boot.webp', 'brand/svg/golfinger-logo.svg', 'brand/traced-logo.png']) if (fs.existsSync(path.join(RAIZ, f))) copia(f);
 for (const f of fs.readdirSync(path.join(RAIZ, 'reto'))) if (/\.m4a$/.test(f)) copia('reto/' + f);
+
+fs.rmSync(path.join(WWW, 'campos', 'va'), { recursive: true, force: true });   // las teselas del campo escondido tampoco viajan
 
 // 6) la parte nativa (vibración, compartir, copia de seguridad del jugador, enlaces)
 execFileSync(path.join(APP, 'node_modules', '.bin', 'esbuild'), [path.join(APP, 'nativo-src.js'), '--bundle', '--minify', '--format=iife', '--target=safari16', '--outfile=' + path.join(WWW, 'nativo.js')], { stdio: 'inherit' });

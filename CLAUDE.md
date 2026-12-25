@@ -18,6 +18,8 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 - Práctica: campo, chip y putt.
 - Equipo (maderas, hierros, wedges, putter) con físicas propias, y ropa.
 - Competir: grupos, duelos por enlace, Stroke, Match y Ryder, tabla mundial («The Challenge»), perfil con hándicap y amigos. Sin correo ni contraseña: código personal.
+- Cámaras de televisión: la repetición del hoyo entero y el resumen de la vuelta (con los mejores golpes, `localStorage.golfRecs`, 4 últimas vueltas) se ven desde varios ángulos; un golpe suelto va desde el jugador, con botón para verlo como en la tele.
+- Salir a mitad de un hoyo no lo reinicia en ningún modo (tampoco A tu bola): se sigue donde estaba la bola.
 - Repeticiones: cada golpe se puede guardar o compartir como vídeo mp4 (jugador, golpe, campo, hoyo, logo de Golfinger y patrocinador). Se genera en el navegador. Incluye la subida del palo (los 2,4 s antes del golpe) y las chuletas y piques aparecen cuando pasan. También se puede mandar con un enlace (`golfinger.vercel.app/v/?c=…`, página en `v/`): el vídeo se sube al bucket `golf-clips` de Supabase y se borra a los 7 días (función `golf-clips-clean` cada noche con pg_cron; SQL en `supabase/clips.sql`). En el navegador de Instagram o TikTok es la única opción.
 - Vuelta a medias: se guarda en el móvil (`cfg.cur`); en la home sale «Sigue tu vuelta». Además, cada golpe se guarda nada más pegar, con dónde va a acabar la bola (`midSave`, `cfg.mids`), en vueltas y partidas: salir a mitad de hoyo, incluso con la bola en el aire, no permite repetirlo. Los Match y Ryder se retoman desde Competir.
 - Recorridos para vídeos: al acabar un hoyo que cuenta, se manda el recorrido de la bola y la bandera (`sendReplay`, tabla `golf.replays`, 30 días; SQL en `supabase/repeticiones.sql`). El Reto Navideño va con `golf_replay_xmas` (`xr=true`). Los de partidas están además en `golf.shots`. En los vídeos, nombres solo de quien sale en la tabla mundial (`players.world` y no `hidden`).
@@ -30,7 +32,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 - Trofeos: pestaña en el perfil, también sin nombre puesto (`TRO`). Bronce 15 puntos, plata 30, oro 90, diamante 300. Con los puntos se abren bolas y estelas de colores (`PREM`), solo adorno: nunca se cierra nada que ya tuviera la gente. Se guardan en el móvil (`cfg.tc`, `cfg.tr`) y se avisan con el juego parado, nunca durante el golpe.
 - Evento de la semana (**en modo pruebas**, `pru('ev')`): tres hoyos con una norma rara que cambia cada lunes (`EVS`): hoyo gigante, Luna, solo sand, vendaval, bola de goma, con la otra mano y a oscuras. Misma semilla para todos, no cuenta para estadísticas ni tablas y de momento guarda solo la mejor marca de cada móvil. Las físicas se cambian con `Golf.mod` y vuelven a su sitio en `endEv()`.
 - Idioma: el juego arranca en inglés; el selector está en Ajustes y hay también español.
-- Modo Navidad: **activo para todos** desde el 22 de diciembre (`NAVIDAD_ACTIVA=true` al principio de `index.html`). 3 toques seguidos arriba a la izquierda del menú dejan ese móvil en la versión normal, y otros 3 la devuelven. Home de noche, copo en el botón Jugar y fotos nevadas de los campos (`campos/*-nieve.jpg`). No se apaga sola: poner la constante en `false`.
+- Modo Navidad: **activo para todos** desde el 22 de diciembre (`NAVIDAD_ACTIVA=true` al principio de `index.html`). 3 toques seguidos arriba a la izquierda del menú dejan ese móvil en la versión normal, y otros 3 la devuelven. Home de noche, copo en el botón Jugar y fotos nevadas de los campos (`campos/*-nieve.jpg`). Se apaga sola el 7 de enero (en la app, fuera del 1 de diciembre al 6 de enero).
 - Reto Navideño: **activo para todos** desde el 22 de diciembre (`RETO_ACTIVO=true`); la prueba de 3 toques en Manual queda anulada. 18 hoyos del Centro Nacional congelado, amarillas, swing Normal, misma semilla de viento y banderas para todos. De noche, con búnkeres de nieve, greens duros y rápidos y luces en la bandera. Top 10: gorro en el perfil (1.º oro, 2.º plata, 3.º bronce, 4.º-7.º rojo, 8.º-10.º de paje; `htier` en `index.html`). Se cierra solo el 31 de diciembre. SQL en `supabase/reto_navidad.sql`.
 - Home: El reto imposible, Jugar (dentro: campos, Práctica y Competir) y una fila con Equipo, Tutorial (8 pasos con golpes reales: Range, chip y putt), Manual (13 páginas) e Instalar. Mini green con los jugadores de ahora: número real, sin multiplicar; función `golf_online`. Tabla de The Challenge con vista semanal (lunes a domingo) e histórica.
 
@@ -56,7 +58,8 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 
 ## Código
 
-- Todo el juego está en `index.html` (≈6 MB: físicas, campos, fuentes y música). Sin compilación; three.js desde jsDelivr.
+- El juego está en `index.html` (≈1 MB: físicas y fuentes); sin compilación y three.js desde jsDelivr. Los hoyos van en teselas (`campos/cn`, `campos/pe`, `campos/va`, `campos/cc`) que se bajan al jugarlas; la música en `musica/` y los golpes en `sonidos/`. Si se regenera una tesela, subir el `?v=` de `bajaTile`.
+- Los cambios grandes se hacen con parches en `tools/patches/` (del 117 al 121: peso y rendimiento, anti-reinicio, repeticiones con cámaras y portada).
 - `<script id="phys">` define `Golf` (físicas, ejecutable en Node). El swing se interpreta en `cross` y `hit`.
 - El HUD es HTML superpuesto al canvas 3D.
 - Documentación: `docs/FISICAS.md`, `docs/CAMPOS.md`, `docs/COLABORACION.md`, `tools/README.md`.
