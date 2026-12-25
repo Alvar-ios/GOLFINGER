@@ -21,7 +21,10 @@ cambia('<head>', `<head><script>window.GAPP=${JSON.stringify({ v: VERSION, nombr
 // 3) nombres: «Ryder» es una marca; en la app se llama Team Cup. Los campos pueden ir con su nombre o con uno neutro (ajustes.json: "reales" o "neutros")
 const todo = (re, a, que) => { const n = (h.match(re) || []).length; if (!n) { console.error(`✗ ${que}: no aparece`); process.exit(1); } h = h.replace(re, a); };
 todo(/\bRyder\b/g, 'Team Cup', 'Ryder');
-if (cfg.nombres === 'neutros') { todo(/Centro Nacional( de Golf)?/g, 'Campo Madrid', 'Centro Nacional'); todo(/(Real Golf de )?Pedreña/g, 'La Bahía', 'Pedreña'); }
+if (cfg.nombres === 'neutros') {
+  todo(/Centro Nacional( de Golf)?/g, 'Centro Español', 'Centro Nacional'); todo(/Real Golf de Pedreña/g, 'Pedreña', 'Real Golf de Pedreña'); todo(/Club de Campo Villa de Madrid/g, 'Club de Campo', 'Club de Campo');
+  const queda = h.match(/Centro Nacional|Real Golf|Villa de Madrid/); if (queda) { console.error('✗ queda un nombre real:', queda[0]); process.exit(1); }
+}
 // 4) lo que no se puede usar en la app no viaja en ella: el campo escondido (Apple no admite funciones ocultas) y la voz de elBokeron
 todo(/(<script type="text\/plain" id="bokD">)[\s\S]*?(<\/script>)/g, '$1$2', 'voz de elBokeron');
 // (solo para el simulador de GitHub, que no tiene tarjeta gráfica: SIM=1) poca resolución y pocos fotogramas

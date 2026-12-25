@@ -10,7 +10,7 @@ La app es el mismo juego de la web metido en [Capacitor](https://capacitorjs.com
 | Manifiesto de privacidad | `ios/App/App/PrivacyInfo.xcprivacy` |
 | Icono (vector) | `icono/icono-app.svg` |
 | Textos de la ficha | `ios/App/fastlane/metadata/` |
-| Nombres de los campos en la app («reales» o «neutros») | `ajustes.json` |
+| Nombres de los campos en la app («reales» o «neutros»: Centro Español, Pedreña y Club de Campo) | `ajustes.json` |
 
 ## Probar en local
 

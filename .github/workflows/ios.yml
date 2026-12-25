@@ -25,11 +25,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ios-${{ github.event_name }}
+  group: ios-${{ github.event_name }}-${{ inputs.que }}
   cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   ios:
-    if: ${{ inputs.que != 'probar en el simulador' }}
+    if: ${{ github.event_name == 'push' || inputs.que == 'subir a TestFlight' }}
     runs-on: macos-26
     timeout-minutes: 60
     env:
@@ -50,7 +50,7 @@ jobs:
           set -o pipefail
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -40
-      - name: Firmar y subir, o poner la ficha
+      - name: Firmar y subir
         if: ${{ github.event_name == 'workflow_dispatch' }}
         working-directory: app/ios/App
         env:
@@ -58,7 +58,6 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-          QUE: ${{ inputs.que }}
         run: |
           set -eo pipefail
           if [ "$TIENE_FIRMA" != si ]; then echo "::error::Faltan los secretos de Apple (app/README.md)"; exit 1; fi
@@ -66,7 +65,30 @@ jobs:
           printf '%s' "$ASC_KEY_P8" > "$KEY"
           export ASC_KEY_PATH="$KEY" KC_PASS="$(openssl rand -hex 16)"
           which fastlane >/dev/null 2>&1 || brew install fastlane
-          if [ "$QUE" = "textos de la ficha" ]; then fastlane ficha; else fastlane subir; fi
+          fastlane subir
+  # los textos no necesitan un Mac: en Linux no hay cola
+  ficha:
+    if: ${{ inputs.que == 'textos de la ficha' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with: { ruby-version: '3.3' }
+      - run: gem install fastlane --no-document
+      - name: Poner la ficha
+        working-directory: app/ios/App
+        env:
+          VERSION: ${{ inputs.version }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -eo pipefail
+          KEY="$RUNNER_TEMP/AuthKey.p8"; trap 'rm -f "$KEY"' EXIT
+          printf '%s' "$ASC_KEY_P8" > "$KEY"
+          export ASC_KEY_PATH="$KEY"
+          fastlane ficha
   simulador:
     if: ${{ inputs.que == 'probar en el simulador' }}
     runs-on: macos-26
