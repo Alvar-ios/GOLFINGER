@@ -44,7 +44,7 @@ async function gamecenter() {
   for (const [k, en, es, orden, sem] of L) {
     const v = 'golfinger.' + k; if (hayL.includes(v)) { console.log('· ya estaba ' + v); continue; }
     const at = { defaultFormatter: 'INTEGER', referenceName: en, vendorIdentifier: v, submissionType: 'BEST_SCORE', scoreSortType: orden, scoreRangeStart: orden === 'ASC' ? '-60' : '0', scoreRangeEnd: orden === 'ASC' ? '300' : '3000' };
-    if (sem) Object.assign(at, { recurrenceStartDate: lunes.toISOString().replace('.000Z', 'Z'), recurrenceDuration: 'P7D', recurrenceRule: 'FREQ=WEEKLY;INTERVAL=1' });
+    if (sem) Object.assign(at, { recurrenceStartDate: lunes.toISOString().replace('.000Z', 'Z'), recurrenceDuration: 'P7DT0H0M0S', recurrenceRule: 'FREQ=WEEKLY;INTERVAL=1' });
     const d = await crea('gameCenterLeaderboards', at, G);
     for (const [locale, name] of [['en-US', en], ['es-ES', es]]) { const l = await crea('gameCenterLeaderboardLocalizations', { locale, name }, { gameCenterLeaderboard: rel('gameCenterLeaderboards', d.id) }); await sube('gameCenterLeaderboardImages', 'gameCenterLeaderboardLocalization', 'gameCenterLeaderboardLocalizations', l.id, path.join(IMG, k + '.jpg')); }
     console.log('✓ clasificación ' + v);
