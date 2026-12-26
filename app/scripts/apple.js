@@ -1,5 +1,5 @@
 // Pone en App Store Connect lo de Game Center y el evento, con la clave de la API (secretos ASC_*). Lo lanza .github/workflows/ios.yml.
-//   node scripts/apple.js gamecenter | evento
+//   node scripts/apple.js gamecenter | evento | version
 // Se puede repetir: lo que ya existe no se toca. NUNCA envía nada a revisión.
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const APP = '6852241187', BUNDLE = 'com.golfinger.app', API = 'https://api.appstoreconnect.apple.com';
@@ -78,4 +78,22 @@ async function evento() {
   }
   console.log('✓ evento en borrador: ' + E.referencia);
 }
-({ gamecenter, evento })[process.argv[2]]().catch(e => { console.error(e.message); process.exit(1); });
+// asigna a la versión la última compilación, activa Game Center en ella y enseña cómo está todo
+async function version() {
+  const v = (await pide('GET', `/v1/apps/${APP}/appStoreVersions?filter[platform]=IOS&limit=5`)).data.find(x => /PREPARE|REJECTED|DEVELOPER/.test(x.attributes.appVersionState || x.attributes.appStoreState)); if (!v) throw new Error('no hay versión en preparación');
+  const b = (await pide('GET', `/v1/builds?filter[app]=${APP}&filter[preReleaseVersion.version]=${v.attributes.versionString}&sort=-uploadedDate&limit=5`)).data; b.forEach(x => console.log('· compilación', x.attributes.version, x.attributes.processingState));
+  const u = b.find(x => x.attributes.processingState === 'VALID');
+  if (u) { await pide('PATCH', `/v1/appStoreVersions/${v.id}/relationships/build`, { type: 'builds', id: u.id }); console.log('✓ versión', v.attributes.versionString, 'con la compilación', u.attributes.version); }
+  try { const g = (await pide('GET', `/v1/appStoreVersions/${v.id}/gameCenterAppVersion`, null, 1)).data; if (!g) throw 0; if (!g.attributes.enabled) await pide('PATCH', '/v1/gameCenterAppVersions/' + g.id, { type: 'gameCenterAppVersions', id: g.id, attributes: { enabled: true } }); } catch (e) { await crea('gameCenterAppVersions', undefined, { appStoreVersion: rel('appStoreVersions', v.id) }); }
+  console.log('✓ Game Center activado en la versión');
+  for (const l of (await pide('GET', `/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`)).data) {
+    for (const [r, t] of [['appScreenshotSets', 'appScreenshots'], ['appPreviewSets', 'appPreviews']]) for (const q of (await pide('GET', `/v1/appStoreVersionLocalizations/${l.id}/${r}`)).data) {
+      const f = (await pide('GET', `/v1/${r}/${q.id}/${t}`)).data; console.log('·', l.attributes.locale, q.attributes.screenshotDisplayType || 'vídeo ' + q.attributes.previewType, f.length, [...new Set(f.map(x => (x.attributes.assetDeliveryState || x.attributes.videoDeliveryState || {}).state))].join(','));
+    }
+  }
+  const det = (await pide('GET', `/v1/apps/${APP}/gameCenterDetail`)).data;
+  for (const k of ['gameCenterLeaderboards', 'gameCenterAchievements']) console.log('·', k, (await pide('GET', `/v1/gameCenterDetails/${det.id}/${k}?limit=200`)).data.length);
+  for (const e of (await pide('GET', `/v1/apps/${APP}/appEvents`)).data) console.log('· evento', e.attributes.referenceName, e.attributes.eventState);
+  console.log('· estado de la versión:', v.attributes.appVersionState || v.attributes.appStoreState);
+}
+({ gamecenter, evento, version })[process.argv[2]]().catch(e => { console.error(e.message); process.exit(1); });
