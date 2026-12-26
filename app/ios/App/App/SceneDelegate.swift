@@ -14,6 +14,7 @@ class JuegoViewController: CAPBridgeViewController {
         super.viewDidLoad()
         webView?.scrollView.isScrollEnabled = false
         webView?.scrollView.bounces = false
+        webView?.scrollView.pinchGestureRecognizer?.isEnabled = false
         webView?.scrollView.contentInsetAdjustmentBehavior = .never
         webView?.allowsBackForwardNavigationGestures = false
         // la pantalla no se apaga mientras piensas el golpe

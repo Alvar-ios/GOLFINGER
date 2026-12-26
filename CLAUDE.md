@@ -37,6 +37,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 - Home: El reto imposible, Jugar (dentro: campos, Práctica y Competir) y una fila con Equipo, Tutorial (8 pasos con golpes reales: Range, chip y putt), Manual (13 páginas) e Instalar. Mini green con los jugadores de ahora: número real, sin multiplicar; función `golf_online`. Tabla de The Challenge con vista semanal (lunes a domingo) e histórica.
 
 - Enlace a un hoyo: `golfinger.vercel.app/?h=18` (del 1 al 18, Centro Nacional; del 101 al 118, Pedreña) abre el juego con ese hoyo listo.
+- Bienvenida (`bienve`): la primera vez sale una ventana para entrar solo con un nombre, sin correo, o jugar sin él (`cfg.bien`). Si se llega con un enlace, no sale.
 - Nombres: `feo()` rechaza los ofensivos al ponerlos y los tapa en las tablas. Al tocar un nombre en una tabla se puede ocultar o denunciar (correo a `MAIL`).
 - Páginas de texto en español e inglés: `privacidad/`, `soporte/` y `reglas/` (las pide el App Store y se enlazan desde Ajustes).
 

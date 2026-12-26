@@ -3056,7 +3056,13 @@ function impPrep(c){if(!cfg.keep)cfg.keep={tee:cfg.tee,assist:cfg.assist,wind:cf
 const startImp=c=>dvOpen(c);
 $('dvCh').onclick=e=>{const q=e.target.closest('button');if(!q||DV.busy)return;tock();DV.c=q.dataset.c;dvSel()};
 $('dvG').onclick=dvSign;const shareReto=()=>{tock();shareBox('Reta a un amigo','Manda el reto imposible: 18 hoyos, salidas negras, viento a tope y swing real. Cuenta para la clasificación mundial.','Firma el contrato del reto imposible en Golfinger, ¿te atreves?','https://golfinger.vercel.app/reto/');$('bxI').classList.add('dk')};$('dvSh').onclick=shareReto;$('bImpS').onclick=shareReto;$('bImpL').onclick=()=>{tock();CP.xm=0;cpOpen('w')};
+const CONQ=location.search.length>1;
 if(new URLSearchParams(location.search).has('reto')){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>dvOpen(),1500);document.addEventListener('pointerdown',()=>{audio();if(SONGB&&!mS_)fastM()},{once:true})}
+for(const e of['gesturestart','gesturechange'])document.addEventListener(e,x=>x.preventDefault(),{passive:false});
+/* bienvenida: la primera vez, entrar con un nombre (sin correo) o jugar sin él. No sale si se llega con un enlace de reto, grupo o amigo */
+function bienve(){if(cfg.bien||ME()||CONQ)return;if(S.ph!=='menu'||$('bx').classList.contains('on')||$('set').classList.contains('on')||$('cmp').classList.contains('on')||wiping){setTimeout(bienve,1500);return}
+ cfg.bien=1;save();box(`<h2 class="big">${LT('¡Bienvenido!','Welcome!')}</h2>${nameForm(LT('Entra solo con un nombre, sin correo ni contraseña. Sirve para las tablas, los grupos y jugar con amigos.','Sign in with just a name, no email or password. It gets you into leaderboards, groups and games with friends.'))}<button class="pill big go" style="width:100%">${LT('Entrar sin correo','Enter without email')}</button><button class="pill x" style="width:100%">${LT('Jugar sin nombre','Play without a name')}</button><button class="lnk" data-k>Ya tengo un código</button>`,q=>{q.onclick=null;q.querySelector('.x').onclick=()=>{tock();unbox()};const go=async()=>{tock();if(await join(q)){unbox();meLoad()}};q.querySelector('.go').onclick=go;q.querySelector('#nmI').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')go()};q.querySelector('[data-k]').onclick=()=>{tock();askCode(()=>meLoad())}})}
+setTimeout(bienve,1800);
 $('dvX').onclick=()=>{tock();dvClose()};
 $('bImp').onclick=()=>dvOpen();$('bImp2').onclick=()=>dvOpen({p:'r',k:'l'}[cfg.campo]||'c');
 document.querySelectorAll('[data-h]').forEach(q=>q.onclick=()=>{if(wiping)return;tock();const h=q.dataset.h;RND.imp=0;RND.xr=0;RND.all=CO[h]?1:0;if(RND.all)RND.c=h;RND.sc=[];RND.st=[];go(RND.all?sigue(h)||RH()[0]:+h,$(RND.all?'v'+h:'h'+h))});document.querySelectorAll('#hv button').forEach(q=>q.onclick=()=>{tock();cfg.half=q.value;save();bests()});document.querySelectorAll('#cv button').forEach(q=>q.onclick=()=>{tock();cfg.campo=q.value;save();bests()});
@@ -3987,4 +3993,7 @@ body.xm #m1 #bJug{margin-top:5px}
 @media(orientation:landscape) and (min-height:521px) and (max-height:760px){#menu:has(#m3:not([hidden])) #logo>#lg{display:none}#menu:has(#m5:not([hidden])) #logo>#lg{width:auto;height:25vh}}
 /* márgenes a los lados: solo cuentan en iPhone Duo y en un móvil tumbado */
 #hud,#cmp,#rp,#eqp,#bot,#aimP{padding-left:calc(12px + env(safe-area-inset-left));padding-right:calc(12px + env(safe-area-inset-right))}.ov,#bx{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}#set{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}#flyB,#dvSh{right:calc(12px + env(safe-area-inset-right))}#mrH{right:calc(12px + env(safe-area-inset-right));left:calc(66px + env(safe-area-inset-left))}#rcB{left:calc(12px + env(safe-area-inset-left))}
+.lnk.cd{width:auto;aspect-ratio:auto;animation:none}
+/* sin zoom: ni con doble toque (iPhone) ni al escribir (Safari amplía si la letra del campo baja de 16 px) */
+:where(html,body,body *){touch-action:manipulation}@media(pointer:coarse){input:not([type=checkbox]):not([type=range]),select,textarea,#bx .lnk2 input{font-size:16px!important}}
 </style><!-- valderrama-2 --></body></html>
