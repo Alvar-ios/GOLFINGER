@@ -11,7 +11,7 @@ function ficha() {
 async function pide(m, u, data, callado) {
   const r = await fetch(API + u, { method: m, headers: { Authorization: 'Bearer ' + ficha(), 'Content-Type': 'application/json' }, body: data ? JSON.stringify({ data }) : undefined });
   const t = await r.text(), j = t ? JSON.parse(t) : {};
-  if (!r.ok) { const e = new Error(`${m} ${u} ${r.status} ${(j.errors || []).map(x => x.detail + ' ' + JSON.stringify(x.source || '')).join(' | ')}`); if (!callado) console.error('✗ ' + e.message); throw e; }
+  if (!r.ok) { const e = new Error(`${m} ${u} ${r.status} ${(j.errors || []).map(x => x.detail + ' ' + JSON.stringify(x.source || '') + (x.meta ? ' ' + JSON.stringify(x.meta.associatedErrors || x.meta) : '')).join(' | ')}`); if (!callado) console.error('✗ ' + e.message); throw e; }
   return j;
 }
 const rel = (type, id) => ({ data: { type, id } });
@@ -101,7 +101,7 @@ async function borrador() {
   const v = (await pide('GET', `/v1/apps/${APP}/appStoreVersions?filter[platform]=IOS&limit=5`)).data.find(x => /PREPARE|READY_FOR_REVIEW|REJECTED/.test(x.attributes.appVersionState || x.attributes.appStoreState)); if (!v) throw new Error('no hay versión en preparación');
   const R = (await pide('GET', `/v1/reviewSubmissions?filter[app]=${APP}&filter[platform]=IOS&limit=20`)).data; R.forEach(x => console.log('· envío', x.id, x.attributes.state));
   const r = R.find(x => x.attributes.state === 'READY_FOR_REVIEW') || await crea('reviewSubmissions', { platform: 'IOS' }, { app: rel('apps', APP) });
-  const mete = async (n, k, tipo, id) => { try { await pide('POST', '/v1/reviewSubmissionItems', { type: 'reviewSubmissionItems', relationships: { reviewSubmission: rel('reviewSubmissions', r.id), [k]: rel(tipo, id) } }, 1); console.log('✓ en el borrador: ' + n); return 1; } catch (e) { console.log('✗ ' + n + ': ' + e.message.slice(0, 700)); return 0; } };
+  const mete = async (n, k, tipo, id) => { try { await pide('POST', '/v1/reviewSubmissionItems', { type: 'reviewSubmissionItems', relationships: { reviewSubmission: rel('reviewSubmissions', r.id), [k]: rel(tipo, id) } }, 1); console.log('✓ en el borrador: ' + n); return 1; } catch (e) { console.log('✗ ' + n + ': ' + e.message.slice(0, 3000)); return 0; } };
   await mete('versión ' + v.attributes.versionString, 'appStoreVersion', 'appStoreVersions', v.id);
   const det = (await pide('GET', `/v1/apps/${APP}/gameCenterDetail`)).data;
   for (const [k, uno] of [['gameCenterLeaderboards', 'gameCenterLeaderboardVersion'], ['gameCenterAchievements', 'gameCenterAchievementVersion']])
