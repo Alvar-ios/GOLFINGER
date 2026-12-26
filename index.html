@@ -1717,7 +1717,10 @@ signs.forEach(sg=>{for(const o of cup.pit)sg.g.add(o.clone())});
 
 /* ---------- Sonido ---------- */
 let AC,nz,wh,whF;
-function audio(){if(!cfg.snd&&!cfg.mus)return;try{if(!AC){AC=new(window.AudioContext||webkitAudioContext)();srAu();nz=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+/* iPhone: con el silencio puesto, Safari calla el audio web. Con la música del juego encendida se pide sesión de «reproducción»
+   y suena igual (y para la música de otra app); sin música del juego se deja como estaba, para no cortar la que esté puesta */
+function sesion(){try{const a=navigator.audioSession;if(!a)return;const t=cfg.mus?'playback':'auto';if(a.type!==t)a.type=t}catch(e){}}
+function audio(){sesion();if(!cfg.snd&&!cfg.mus)return;try{if(!AC){AC=new(window.AudioContext||webkitAudioContext)();srAu();nz=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const s=AC.createBufferSource();s.buffer=nz;s.loop=true;whF=AC.createBiquadFilter();whF.type='bandpass';whF.Q.value=1.1;wh=AC.createGain();wh.gain.value=0;s.connect(whF).connect(wh).connect(AC.destination);s.start()}if(AC.state!=='running')AC.resume().catch(()=>{});music()}catch(e){}}
 var SRG=0;const on=()=>!SRG&&AC&&cfg.snd&&AC.state==='running';
 /* Banda sonora: cuatro temas en bucle que se van turnando cada dos vueltas. Más presente en el menú y por debajo al jugar */
@@ -1728,7 +1731,7 @@ if(window.NAVIDAD&&SONG[0].u)SONG[0].pf=fetch(SONG[0].u).then(r=>r.arrayBuffer()
 if(window.GAPP){const N={'Nokie Golf Song':'Golf Waltz','Tiger on the Woods (crashed)':'Into the Woods','Mickelson touching your Daughter':'Sunday Swing','Seve is coming tonight':'Coming Tonight'};for(const q of[...SONG0,...SONG])if(N[q.t])q.t=N[q.t];const c=document.getElementById('cred');if(c)c.textContent='Hoyos 10 a 18: relieve y contornos a partir de MDT05 y PNOA, CC BY 4.0 scne.es. Música propia de Golfinger.'}
 let SONGB=null,mBad=0,mG=null,mN=0,mS_=null,mEnd=0,mBusy=0,mLv=-1;
 const songUI=()=>document.querySelectorAll('.song').forEach(q=>{q.textContent='♪ '+SONG[mN].t;q.hidden=!cfg.mus&&q.id==='mNow'});
-async function music(skip,pl,fast){songUI();if(!AC||mBusy)return;if(!cfg.mus){if(mS_){const o=mS_;mS_=null;o.g.gain.setTargetAtTime(0,AC.currentTime,.12);o.s.stop(AC.currentTime+.8)}return}if(mS_&&!skip)return;
+async function music(skip,pl,fast){songUI();sesion();if(!AC||mBusy)return;if(!cfg.mus){if(mS_){const o=mS_;mS_=null;o.g.gain.setTargetAtTime(0,AC.currentTime,.12);o.s.stop(AC.currentTime+.8)}return}if(mS_&&!skip)return;
  mBusy=1;try{const q=SONG[mN];if(!q.b){let ab;ab=(await q.pf)||await fetch(q.u).then(r=>{if(!r.ok)throw Error('canción '+r.status);return r.arrayBuffer()});q.pf=null;q.b=await new Promise((y,n)=>AC.decodeAudioData(ab,y,n));q.L=Math.min(q.e,q.b.duration)-q.s}
   if(!cfg.mus)return;if(!mG){mG=AC.createGain();mG.gain.value=.0001;mG.connect(AC.destination);mLv=-1}
   const n=AC.currentTime,o=mS_,c=AC.createBufferSource(),g=AC.createGain(),X=o?(fast?.45:XF):.9;c.buffer=q.b;g.gain.setValueAtTime(0,n);g.gain.setValueCurveAtTime(cvF(1),n,X);c.connect(g).connect(mG);c.start(n,q.s,q.L);
