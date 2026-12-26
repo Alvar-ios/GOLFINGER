@@ -17,7 +17,7 @@ on:
       que:
         description: 'Qué hacer'
         type: choice
-        options: [subir a TestFlight, textos de la ficha, Game Center, evento, preparar la versión, probar en el simulador]
+        options: [subir a TestFlight, textos de la ficha, Game Center, evento, preparar la versión, borrador de envío, probar en el simulador]
         default: subir a TestFlight
       version:
         description: 'Versión (por ejemplo 1.0.0)'
@@ -92,14 +92,14 @@ jobs:
           fastlane ficha
   # Game Center y evento dentro de la app: por la API de Apple, en borrador
   apple:
-    if: ${{ inputs.que == 'Game Center' || inputs.que == 'evento' || inputs.que == 'preparar la versión' }}
+    if: ${{ inputs.que == 'Game Center' || inputs.que == 'evento' || inputs.que == 'preparar la versión' || inputs.que == 'borrador de envío' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
-      - run: node app/scripts/apple.js ${{ inputs.que == 'evento' && 'evento' || inputs.que == 'preparar la versión' && 'version' || 'gamecenter' }}
+      - run: node app/scripts/apple.js ${{ inputs.que == 'evento' && 'evento' || inputs.que == 'preparar la versión' && 'version' || inputs.que == 'borrador de envío' && 'borrador' || 'gamecenter' }}
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}

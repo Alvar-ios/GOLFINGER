@@ -1,5 +1,5 @@
 // Pone en App Store Connect lo de Game Center y el evento, con la clave de la API (secretos ASC_*). Lo lanza .github/workflows/ios.yml.
-//   node scripts/apple.js gamecenter | evento | version
+//   node scripts/apple.js gamecenter | evento | version | borrador
 // Se puede repetir: lo que ya existe no se toca. NUNCA envía nada a revisión.
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const APP = '6852241187', BUNDLE = 'com.golfinger.app', API = 'https://api.appstoreconnect.apple.com';
@@ -96,4 +96,18 @@ async function version() {
   for (const e of (await pide('GET', `/v1/apps/${APP}/appEvents`)).data) console.log('· evento', e.attributes.referenceName, e.attributes.eventState);
   console.log('· estado de la versión:', v.attributes.appVersionState || v.attributes.appStoreState);
 }
-({ gamecenter, evento, version })[process.argv[2]]().catch(e => { console.error(e.message); process.exit(1); });
+// mete en un BORRADOR de envío la versión, Game Center y el evento. No lo envía: eso es «Enviar a revisión» en App Store Connect
+async function borrador() {
+  const v = (await pide('GET', `/v1/apps/${APP}/appStoreVersions?filter[platform]=IOS&limit=5`)).data.find(x => /PREPARE|READY_FOR_REVIEW|REJECTED/.test(x.attributes.appVersionState || x.attributes.appStoreState)); if (!v) throw new Error('no hay versión en preparación');
+  const R = (await pide('GET', `/v1/reviewSubmissions?filter[app]=${APP}&filter[platform]=IOS&limit=20`)).data; R.forEach(x => console.log('· envío', x.id, x.attributes.state));
+  const r = R.find(x => x.attributes.state === 'READY_FOR_REVIEW') || await crea('reviewSubmissions', { platform: 'IOS' }, { app: rel('apps', APP) });
+  const mete = async (n, k, tipo, id) => { try { await pide('POST', '/v1/reviewSubmissionItems', { type: 'reviewSubmissionItems', relationships: { reviewSubmission: rel('reviewSubmissions', r.id), [k]: rel(tipo, id) } }, 1); console.log('✓ en el borrador: ' + n); return 1; } catch (e) { console.log('✗ ' + n + ': ' + e.message.slice(0, 700)); return 0; } };
+  await mete('versión ' + v.attributes.versionString, 'appStoreVersion', 'appStoreVersions', v.id);
+  const det = (await pide('GET', `/v1/apps/${APP}/gameCenterDetail`)).data;
+  for (const [k, uno] of [['gameCenterLeaderboards', 'gameCenterLeaderboardVersion'], ['gameCenterAchievements', 'gameCenterAchievementVersion']])
+    for (const a of (await pide('GET', `/v1/gameCenterDetails/${det.id}/${k}?limit=200`)).data) { const q = (await pide('GET', `/v2/${k}/${a.id}/versions`)).data[0]; await mete(a.attributes.referenceName, uno, uno + 's', q.id); }
+  for (const e of (await pide('GET', `/v1/apps/${APP}/appEvents`)).data) if (e.attributes.eventState === 'DRAFT') await mete('evento ' + e.attributes.referenceName, 'appEvent', 'appEvents', e.id);
+  const f = (await pide('GET', '/v1/reviewSubmissions/' + r.id)).data, n = (await pide('GET', `/v1/reviewSubmissions/${r.id}/items?limit=200`)).data.length;
+  console.log('· borrador:', n, 'piezas, estado', f.attributes.state, '| enviado:', f.attributes.submittedDate || 'no');
+}
+({ gamecenter, evento, version, borrador })[process.argv[2]]().catch(e => { console.error(e.message); process.exit(1); });
