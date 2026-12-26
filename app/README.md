@@ -33,7 +33,8 @@ Cada push que toque `app/` comprueba que compila. Para verla en un iPhone simula
 4. **Textos de la ficha**: el mismo workflow, opción «textos de la ficha». Capturas y vídeo se suben a mano.
 5. **Privacidad de la app** (App Store Connect, a mano): además de lo que ya hay, marcar «Ubicación aproximada», vinculada al usuario, sin rastreo, para analíticas y funcionamiento de la app. Es el país de conexión, que se guarda junto al jugador.
 6. **Game Center y evento**: el mismo workflow, opciones «Game Center» y «evento». Crea lo que falte y no toca lo que ya hay. Los logros salen de la lista de trofeos (`TRO`).
-7. **Enviar a revisión**: a mano en App Store Connect. El workflow nunca lo hace.
+7. **Borrador de envío**: opción «borrador de envío». Mete la versión, Game Center y el evento, sin enviar nada. China continental está quitada de la disponibilidad: pide licencias propias y bloquea el envío.
+8. **Enviar a revisión**: a mano en App Store Connect. El workflow nunca lo hace.
 
 ## Antes de cada versión
 
