@@ -1,6 +1,5 @@
--- PENDIENTE DE APLICAR (falta el sí de Álvaro). Mulligan en las partidas con colegas:
--- el hoyo cuenta en la partida, pero no entra en las tablas (y sin ese hoyo la vuelta tampoco se completa para The Challenge ni el hándicap).
--- Después de aplicarlo: PRU_OK.mull=1 en index.html.
+-- Mulligan en las partidas con colegas: el hoyo cuenta en la partida, pero no entra en las tablas
+-- (y sin ese hoyo la vuelta tampoco se completa para The Challenge ni el hándicap). Aplicado el 27 dic 2026 en drift-rush.
 begin;
 drop function public.golf_hole(text,uuid,integer,integer,text,text,text);
 CREATE OR REPLACE FUNCTION public.golf_hole(p_code text, p_rid uuid, p_hole integer, p_n integer, p_tee text, p_assist text, p_match text DEFAULT NULL::text, p_mull boolean DEFAULT false)
