@@ -1,0 +1,19 @@
+const C=require('./campo.js'),{M,G,pega,viento,HY}=C,fs=require('fs');const JU=JSON.parse(fs.readFileSync('jug.json')),SH=JSON.parse(fs.readFileSync('sh.json'));
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h>>>0};
+// escenarios: salidas de driver y golpes a green de verdad
+const key=s=>s.h+':'+Math.round(s.st[0]/4)+':'+Math.round(s.st[1]/4);
+const TE={},AP=[],WE=[];for(const s of SH){if(!HY[s.h]||s.x)continue;const D=Math.hypot(s.st[0]-s.pin[0],s.st[1]-s.pin[1]);if(s.c===0&&s.k==='tee'&&s.f){(TE[key(s)]??=[]).push(s)}else if(s.k!=='green'&&s.k!=='tee'&&s.k!=='sand'&&D>105&&D<175&&['fairway','semi','rough'].includes(s.k))AP.push(s);else if(s.k==='tee'&&s.c>1&&s.c<8&&D<175)AP.push(s);else if(s.c>=7&&s.c<9&&['fairway','semi','rough','fringe'].includes(s.k)&&D<100&&D>6)WE.push(s)}
+const T=Object.values(TE).filter(v=>v.length>=8).map(v=>{const a=v.map(s=>Math.atan2(s.en[0]-s.st[0],s.en[1]-s.st[1])).sort((x,y)=>x-y);return{h:v[0].h,st:v[0].st,pin:v[0].pin,a:a[a.length>>1],n:v.length}});
+const jr=(as,J)=>({...J,as});
+const J={arcade:jr('mid',JU.midA),normal:jr('mid',JU.midB),realM:jr('real',JU.realA),realB:jr('real',JU.realB)};{const X=JSON.parse(fs.readFileSync('jugX.json'));J.novato=jr('mid',X.midN);J.experto=jr('mid',X.midE);J.realE=jr('real',X.realE)}
+function driver(j,NA=26,NB=90,TT=T){let sum=0,n=0,dist=0,fw=0,out=0;const m=J[j].as,c=G.CLUBS[0];TT.forEach((t,i)=>{let best=[9e9,0];for(let da=-8;da<=8;da+=4){M.seed(100+i);let s=0;for(let k=0;k<NA;k++){const w=viento();s+=pega(t.h,m,t.pin,t.st,'tee',t.a+da/57.3,M.golpe(J[j],c),w,c).e}if(s/NA<best[0])best=[s/NA,da]}
+ M.seed(900+i);for(let k=0;k<NB;k++){const w=viento(),r=pega(t.h,m,t.pin,t.st,'tee',t.a+best[1]/57.3,M.golpe(J[j],c),w,c);sum+=r.e;n++;dist+=r.b?Math.hypot(r.b.p[0],r.b.p[2]):0;fw+=r.k==='fairway'?1:0;out+=(r.k==='ob'||r.k==='water')?1:0}});return{e:sum/n,dist:dist/n,fw:fw/n,out:out/n}}
+// golpes a green: elige palo y apunta donde más le conviene, y luego falla como falla ese jugador
+let APs=AP.filter((s,i)=>HY[s.h]).sort((a,b)=>hash(a.p+a.r+a.h+a.i)-hash(b.p+b.r+b.h+b.i)).slice(0,130);
+function hierro(j,NA=14,NB=40,TT=APs,cs=[3,4,5,6]){let sum=0,n=0,gr=0,near=0,back=0;const m=J[j].as;TT.forEach((t,i)=>{const D=Math.hypot(t.st[0]-t.pin[0],t.st[1]-t.pin[1]),a=Math.atan2(t.pin[0]-t.st[0],t.pin[1]-t.st[1]);let best=[9e9];
+ for(const ci of cs){const c=G.CLUBS[ci];for(const bs of[1,.75]){const v=c.carry*.9144*(bs===1?1:.91);if(v>D*1.12+4||v<D*.74-6)continue;for(const da of[-4,0,4]){M.seed(100+i);let s=0;for(let k=0;k<NA;k++){const w=viento();s+=pega(t.h,m,t.pin,t.st,t.k,a+da/57.3,M.golpe(J[j],c,bs),w,c).e}if(s/NA<best[0])best=[s/NA,ci,bs,da]}}}
+ if(best[1]===undefined)return;const c=G.CLUBS[best[1]];M.seed(900+i);for(let k=0;k<NB;k++){const w=viento(),r=pega(t.h,m,t.pin,t.st,t.k,a+best[3]/57.3,M.golpe(J[j],c,best[2]),w,c);sum+=r.e;n++;gr+=r.k==='green'||r.k==='in'?1:0;near+=Math.min(40,r.d);if(r.b&&r.b.far)back+=Math.max(0,r.b.far-r.b.p[0])}});return{e:sum/n,gr:gr/n,near:near/n,back:back/n}}
+module.exports={J,T,hierro,APs,AP,WE,driver,C};
+if(require.main===module){const[,,qu,js]=process.argv;console.log('salidas',T.length,'a green',APs.length,'wedge',WE.length);const TT=T.sort((a,b)=>hash(a.h+''+a.st)-hash(b.h+''+b.st)).slice(0,40);
+for(const j of js.split(',')){let b0;if(qu==='dr')for(const g of['std','max','low']){G.equip('wood',g);const r=driver(j,26,90,TT);b0??=r.e;console.log(j,g,'dif/ronda',((r.e-b0)*14).toFixed(2),'dist',r.dist.toFixed(0),'calle',(r.fw*100).toFixed(0)+'%','agua/fuera',(r.out*100).toFixed(1)+'%')}
+ if(qu==='ir')for(const g of['cav','pd','blade']){G.equip('iron',g);const r=hierro(j);b0??=r.e;console.log(j,g,'dif/ronda(9)',((r.e-b0)*9).toFixed(2),'green',(r.gr*100).toFixed(0)+'%','al hoyo',r.near.toFixed(1),'retrocede',r.back.toFixed(2))}}}

@@ -52,6 +52,20 @@ Cada familia tiene variantes que cambian los parámetros del palo:
 
 Variantes: maderas `max / std / low`, hierros `pd / cav / blade`, wedges `rust / chrome`, putters `blade / mallet`. `Golf.equip(kind, variante)` recalcula carry, ángulo, spin y `vmax` de todos los palos de esa familia.
 
+#### Equipo por marcas (28 dic, en modo pruebas con `pru('eq')`)
+
+RING es la fácil, FingerMade la media y Feetleist la pro. Los números están en `equipo/nuevo.js` y se suman a `Golf.GEAR` solo si el interruptor está puesto. Para hacerlo hay cinco ajustes nuevos, neutros en los palos de siempre:
+
+- `sc`: spin de menos en los hierros cortos. Sube con el loft: nada en el 5, todo en el 9.
+- `top`: vueltas a partir de las que se frena el spin de los wedges, en `short`. Solo queda una quinta parte de lo que pase de ahí, así que toca los golpes enteros y no los cortos.
+- `cap`: lo máximo que se puede perder de velocidad por pegar fuera del centro.
+- `mh`: el `miss` que se usa solo para arriba y abajo de la cara. Con 0, el de siempre.
+- `ex`: exigencia. Con la cara casi recta la bola curva menos de lo normal y, cuanto más abierta o cerrada, más.
+
+La bola retrocede en el green cuando cae con más de unas 6.500 rpm. Antes los hierros 8 y 9 y los wedges enteros pasaban de ahí y volvían de 2 a 4 metros; con el equipo nuevo, solo los NoKey, y poco más de un metro.
+
+Se ha ajustado con `tools/balance/`, que juega los hoyos reales con fallos sacados de 27.000 golpes de verdad.
+
 ## 3. El swing: de dedo a números
 
 El gesto lo mide el script principal. Se mide la posición `x` (hacia atrás = subida) y `y` (desvío lateral) del dedo o ratón en el tiempo.
