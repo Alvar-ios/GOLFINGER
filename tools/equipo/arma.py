@@ -149,6 +149,26 @@ def grupos(n):
             if any(np.asarray(q)[...,3].max()>20 for q in N):mete(c,N,den+2,me)
         else:mete(c,im,den,me)
     return o,E[0]
+import scipy.ndimage
+def recara(g,P):
+    '''cara de las maderas: el dibujo se recorta con el contorno de la pieza y se le marca el canto. Va pegado al cuerpo, solo por delante'''
+    import cv2
+    from PIL import ImageFilter
+    c=g['c'];p,_,t=P[:3];x0,y0,x1,y1=g['caja'];k=4
+    for j,im in enumerate(g['im']):
+        W,H=im.size;U=(p-np.array(c['o']))@np.array(c['u'])/c['w']+.5;V=.5-(p-np.array(c['o']))@np.array(c['v'])/c['h']
+        q=np.stack([(U-x0)/(x1-x0)*W*k,(V-y0)/(y1-y0)*H*k],1);mm=W/((x1-x0)*c['w']);M=np.zeros((H*k,W*k),'u1');cv2.fillConvexPoly(M,cv2.convexHull(np.round(q).astype('i4')),255)
+        for _ in range(3):M=(cv2.GaussianBlur(M,(0,0),3.2*mm*k,borderType=cv2.BORDER_CONSTANT)>122).astype('u1')*255  # contorno limpio, sin picos
+        D=cv2.distanceTransform(M,cv2.DIST_L2,5)/k;a=cv2.resize(M,(W,H),interpolation=cv2.INTER_AREA)/255.;d=cv2.resize(D,(W,H),interpolation=cv2.INTER_AREA)
+        A=np.asarray(im).astype('f4').copy()
+        liso=np.stack([scipy.ndimage.median_filter(A[...,q_],(int(3.4*mm)|1,1)) for q_ in range(3)],-1);b=np.clip((d/mm-2.6)/.35,0,1)
+        lb,_n=scipy.ndimage.label(np.abs(A[...,:3]-liso).max(-1)*(b>0)>14)
+        for j_,z in enumerate(scipy.ndimage.find_objects(lb)):  # fuera los trocitos sueltos que quedan al cortar una raya
+            if z[1].stop-z[1].start<2.2*mm and (b[z][lb[z]==j_+1]<1).any():b[max(0,z[0].start-3):z[0].stop+3,max(0,z[1].start-3):z[1].stop+3]=0
+        b=b[...,None];A[...,:3]=A[...,:3]*b+liso*(1-b)  # las rayas paran antes del canto
+        canto=np.exp(-((d-.45*mm)/(.42*mm))**2)[...,None];luz=np.exp(-((d-1.35*mm)/(.40*mm))**2)[...,None]
+        A[...,:3]=A[...,:3]*(1-.62*canto)+luz*(255-A[...,:3])*.16;A[...,3]*=a;g['im'][j]=Image.fromarray(np.clip(A,0,255).astype('u1'),'RGBA')
+    c['min']=.45;c['cerca']=c['lejos']=30
 def cabeza(n):
     J,P=lee(n);put='L' not in J;mad='yc' in J;za,L=cara0(J,P,put);tz=-.0335-S*za if put else z0J(L,mad)-S*za;A,d=np.array(J['A'],'f8'),nz(np.array(J['d'],'f8'));cal,E=grupos(n);vl=E['varilla']['vl'];q=Q[n];t0,t1=q['f'];a=d
     for _ in range(6):
@@ -164,13 +184,15 @@ def cabeza(n):
     if mad:
         def sd(X,Y):  # distancia con signo a la frontera entre dos trozos
             Tx,Ty=cKDTree(P[X][0]),cKDTree(np.concatenate([P[y][0] for y in Y]));return Ty.query(p)[0]-Tx.query(p)[0]
-        at=np.concatenate([m,pul[:,None],sd('corona',['suela'])[:,None]],1);sc=sd('cara',['corona','suela']);sc[np.abs(sc)<.05]=.05*np.sign(sc[np.abs(sc)<.05]+1e-9)
-        p,at,fc,fr=parte(p,at,f,sc);sk=at[:,4].copy();sk[np.abs(sk)<.05]=.05;p,at,fa,fb=parte(p,at,fr,sk);m=nz(at[:,:3]);pul=at[:,3];G=[('cara',fc),('corona',fa),('suela',fb)]
+        at=np.concatenate([m,pul[:,None],sd('corona',['suela'])[:,None]],1);sk=at[:,4].copy();sk[np.abs(sk)<.05]=.05;p,at,fa,fb=parte(p,at,f,sk);m=nz(at[:,:3]);pul=at[:,3];G=[('corona',fa),('suela',fb)]
     else:
         if not put:  # cortes en la zona del talón donde se tuerce la cara al cambiar el loft, para que las ranuras no se quiebren
             for k in np.linspace(0,1,6):
                 xs=A[0]+7+k*(26 if J['L']>50 else 18);sx=p[:,0]-xs;sx[np.abs(sx)<.15]=.15;at=np.concatenate([m,pul[:,None]],1);p,at,fa,fb=parte(p,at,f,sx);m=nz(at[:,:3]);pul=at[:,3];f=np.concatenate([fa,fb])
         G=[('cuerpo',f)]
+    if mad:
+        for g in cal:
+            if g['c']['k']=='cara':recara(g,P['cara'])
     PZ={'*':(p,m,np.concatenate([g[1] for g in G]))}
     for g in G:PZ[g[0]]=(p,m,g[1])
     V,NN,PU=[p],[m],[pul];F=[(k,g) for k,g in G];o=len(p)
@@ -183,7 +205,7 @@ def cabeza(n):
     for k,g in F:T0[k]=z0;z0+=len(g)
     CA=[]
     for g in cal:
-        k=g['c']['k'];x,y,z=PZ['*' if k=='cuerpo' else k];r=calca(x,y,z,g['c'],g['caja'])
+        k=g['c']['k'];k='cuerpo' if k=='cara' and mad else k;x,y,z=PZ['*' if k=='cuerpo' else k];r=calca(x,y,z,g['c'],g['caja'])
         if not len(r[3]):print('  calca vacía',k,g['c']['o']);continue
         g['t0']=T0['*' if k=='cuerpo' else k];CA.append((g,r))
     print('  ',nb,len(V),'v',sum(len(g) for _,g in F),'t','calcas',[(c[0]['c']['k'],len(c[1][3]),c[0]['im'][0].size,len(c[0]['im'])) for c in CA],flush=True)

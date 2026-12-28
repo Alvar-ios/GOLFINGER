@@ -2,7 +2,7 @@
    index.html le pasa sus piezas con EQNinit(k) y desde ahí usa window.EQN. La pantalla y el fitting están en pantalla.js. Los modelos y dibujos van por marca: {ring,finger,feet}.bin y .webp
    (salen de equipo/arma.py, fuera del repo). Los números de cada palo están explicados en docs/FISICAS.md */
 window.EQNinit=k=>{
-const {T,V,Golf,MOD,CLUBS,MC,steel,paint,tex,part,hull,PIV,D0,REST,FAM,cfg,LX,ZC,listo}=k,VER='2',S=1.7/1000;
+const {T,V,Golf,MOD,CLUBS,MC,steel,paint,tex,part,hull,PIV,D0,REST,FAM,cfg,LX,ZC,listo}=k,VER='3',S=1.7/1000;
 /* ---------- Cómo juega cada palo ---------- */
 const N0={...Golf.GEAR.wood.std},P={
  wood:{
