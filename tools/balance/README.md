@@ -5,6 +5,6 @@ Simula vueltas en los hoyos reales con jugadores que fallan como los de verdad y
 - `fit.js`, `sg.py`, `clas.py`, `disp.py`: de los recorridos guardados (`golf.replays`, exportados solo de lectura y sin nombres) sacan cómo salió cada bola y cuántos golpes se tardan desde cada sitio (`E.json`).
 - `modelo.js`: tipos de jugador ajustados a esos golpes (`jug.json` y `jugX.json`: de principiantes a los mejores, en swing Normal y Real).
 - `campo.js`, `mapa.js`, `sim.js`, `fam.js`, `pt.js`: un golpe en un hoyo, y las pruebas de driver, hierros, wedges y putter.
-- `node fin.js arcade,experto salida.txt`: compara los palos de `final.json`. Tarda unos minutos.
+- `node todo.js arcade,experto salida.txt`: compara los palos de `final.json` en todas las salidas y todos los golpes a green guardados. Tarda unos minutos. Con menos de cien salidas el resultado del driver baila medio golpe: no fiarse.
 
 Hacen falta `phys.js` (el bloque `<script id="phys">` del juego, con `module.exports=Golf`), las teselas en `tl/` y los golpes exportados (`sh.json`), que no se guardan en el repo.

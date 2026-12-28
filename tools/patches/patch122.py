@@ -35,7 +35,7 @@ r("geI=EQ[g].i;","geI=EQT()[g].i;")
 r("const PRU_OK={app:0,","const PRU_OK={eq:0,app:0,")
 r("const PRUL=[['app',","const PRUL=[['eq','Equipo por marcas','RING (fácil), FingerMade (medio) y Feetleist (pro), con modelos y balance nuevos. Se eligen en Equipo.'],['app',")
 r("function pruPon(){","""/* equipo por marcas: se baja la primera vez que se enciende; al encender o apagar se vuelven a montar los palos */
-let eqEst=0;function eqPon(){const on=pru('eq');if(on&&!window.EQN){if(!eqPon.p){eqPon.p=1;const q=document.createElement('script');q.src='equipo/nuevo.js?v=1';q.onload=()=>{EQNinit({T,V,Golf,MOD,CLUBS,MC,steel,paint,tex,part,hull,between,PIV,D0,REST,FAM,cfg,LX,pru,GE:()=>GE,shaftT:()=>shaftT,listo:eqRe});eqPon()};q.onerror=()=>{eqPon.p=0;q.remove();setTimeout(eqPon,4000)};document.head.append(q)}return}if(on!==!!eqEst&&window.EQN){eqEst=on?1:0;eqRe()}}
+let eqEst=0;function eqPon(){const on=pru('eq');if(on&&!window.EQN){if(!eqPon.p){eqPon.p=1;const q=document.createElement('script');q.src='equipo/nuevo.js?v=2';q.onload=()=>{EQNinit({T,V,Golf,MOD,CLUBS,MC,steel,paint,tex,part,hull,between,PIV,D0,REST,FAM,cfg,LX,pru,GE:()=>GE,shaftT:()=>shaftT,listo:eqRe});eqPon()};q.onerror=()=>{eqPon.p=0;q.remove();setTimeout(eqPon,4000)};document.head.append(q)}return}if(on!==!!eqEst&&window.EQN){eqEst=on?1:0;eqRe()}}
 function eqRe(){for(const q in famN)if(q!=='ch')delete famN[q];setN='';if(GE)eqShow(GE,geI);else{refit();for(const k in MOD)MOD[k].g.visible=k===club().id;shaft.material=shaftT[MOD[club().id].sh]}}
 function pruPon(){eqPon();""")
 open(p,'w',encoding='utf-8').write(s);print('ok')

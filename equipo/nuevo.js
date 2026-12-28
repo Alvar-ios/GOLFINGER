@@ -6,9 +6,9 @@ const {T,V,Golf,MOD,CLUBS,MC,steel,paint,tex,part,hull,PIV,D0,REST,FAM,cfg,LX,li
 /* ---------- Cómo juega cada palo ---------- */
 const N0={...Golf.GEAR.wood.std},P={
  wood:{
-  f410:{marca:'ring',son:'max',carry:.955,la:2,spin:1.12,sweet:.24,miss:.5,hi:.5,work:.74},
+  f410:{marca:'ring',son:'max',carry:.95,la:2,spin:1.13,sweet:.24,miss:.5,hi:.5,work:.8},
   freezer:{marca:'finger'},
-  gta6:{marca:'feet',son:'low',carry:1.022,la:-1,spin:.8,sweet:.18,miss:4.2,cap:.28,hi:.7,mh:.5,work:1.05,ex:.5,core:1}},
+  gta6:{marca:'feet',son:'low',carry:1.022,la:-1,spin:.8,sweet:.21,miss:3.8,cap:.28,hi:.7,mh:.5,work:.9,ex:.8,core:1}},
  iron:{
   nail:{marca:'ring',son:'pd',carry:.98,la:2.2,spin:.77,sweet:.23,miss:.5,hi:1.1,mh:1.3,work:.74,bp:.8},
   p67:{marca:'finger',sc:.12},
@@ -18,9 +18,9 @@ const N0={...Golf.GEAR.wood.std},P={
   pulgar:{marca:'finger',son:'rust',cara:'#8a6a50',spin:.95,top:6900},
   nokey:{marca:'feet',cara:'#aab3b9',aro:8,spin:1.03,top:7300,sweet:.24,miss:4.2,cap:.32,rd:.9,rw:.72,hi:.3,mh:.2,ex:.3,core:1}},
  putt:{
-  answer:{marca:'ring',son:'blade',hoja:1,line:.8,sweet:.15,miss:.8,rw:.75,rd:1.2,jit:.022},
-  hormiga:{marca:'finger',son:'mallet',line:.6,sweet:.12,miss:1.2,rw:1.15,rd:.95,jit:.012},
-  camaron:{marca:'feet',son:'blade',hoja:1,line:1.05,miss:.8,rw:.55,rd:1.3}}};
+  answer:{marca:'ring',son:'blade',hoja:1,line:.72,sweet:.18,miss:.7,rw:.75,rd:1.2,jit:.018},
+  hormiga:{marca:'finger',son:'mallet',line:.6,sweet:.12,miss:1.2,rw:.9,rd:1.05,jit:.012},
+  camaron:{marca:'feet',son:'blade',hoja:1,line:1.05,miss:.8,rw:.5,rd:1.35}}};
 for(const f in P)for(const n in P[f])Golf.GEAR[f][n]={...N0,...P[f][n],id:n};
 /* lo que llevaba cada uno pasa a su equivalente; se guarda aparte y no toca lo de siempre */
 const DE={wood:{max:'f410',std:'freezer',low:'gta6'},iron:{pd:'nail',cav:'p67',blade:'b420'},wedge:{chrome:'pulgar',rust:'nokey'},putt:{mallet:'hormiga',blade:'camaron'}};
@@ -42,7 +42,7 @@ const EQ=()=>{const b=(m,n)=>`<span class="eqM">${MA[m][0]}</span>${n}`,q=(f,n,t
   nokey:q('wedge','nokey','NoKey',LX('Las que más muerden y las más exactas si le das bien. Con el golpe entero retrocede un poco, no metros.','The most bite and the most exact when struck well. A full shot spins back a little, not metres.'),2)}},
  putt:{n:'Putter',i:9,w:'putter',t:'',o:{
   answer:q('putt','answer','Answer',LX('Perdona un poco de todo: línea y fuerza.','Forgives a bit of everything: line and pace.'),4,4),
-  hormiga:q('putt','hormiga','Ant',LX('Los putts salen más rectos. La fuerza la pones tú.','Putts start straighter. The pace is up to you.'),5,2),
+  hormiga:q('putt','hormiga','Ant',LX('Los putts salen más rectos. La fuerza la pones tú.','Putts start straighter. The pace is up to you.'),5,3),
   camaron:q('putt','camaron','Scrotty Camarón',LX('El mejor para medir la fuerza. La línea la tienes que clavar.','The best for judging pace. You have to nail the line.'),2,5)}}}};
 const pie=()=>{const g=k.GE(),m=P[g][eq[g]].marca;return`<b>${MA[m][0]}</b> · ${LX('Nivel','Level')}: ${LX(...MA[m][1])}<br><button type="button" class="eqS" data-set="${m}">${LX('Ponerme todo','Wear full')} ${MA[m][0]}</button>`},
  todo=m=>{for(const f in P)eq[f]=Object.keys(P[f]).find(n=>P[f][n].marca===m)};
