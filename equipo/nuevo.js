@@ -44,9 +44,9 @@ const CAT=[
  ['8I','iron','i','Hierro 8','8-iron','8',,,,,.625,['',{loft:36,num:6,kx:.99,ky:1.02}]],
  ['9I','iron','i','Hierro 9','9-iron','9',,,,,.75,['',{loft:40,num:7,kx:.98,ky:1.04}]],
  ['PW','wedge','w','Pitching 46°','Pitching 46°','46°',,,,,.875,['',{loft:50,num:0,kx:.98,ky:.97}]],
- ['W50','wedge','w','Gap 50°','Gap 50°','50°',86,30.5,9750,40,.92,['',{loft:51.5,num:1,kx:.985,ky:.98}]],
- ['W52','wedge','w','Gap 52°','Gap 52°','52°',78,32,9750,41,.94,['',{loft:52.5,num:2,kx:.99,ky:.985}]],
- ['W54','wedge','w','Sand 54°','Sand 54°','54°',69,33.5,9700,43,.97,['',{loft:53.3,num:3}]],
+ ['W50','wedge','w','Gap 50°','Gap 50°','50°',91,30.5,9750,40,.92,['',{loft:51.5,num:1,kx:.985,ky:.98}]],
+ ['W52','wedge','w','Gap 52°','Gap 52°','52°',83,32,9750,41,.94,['',{loft:52.5,num:2,kx:.99,ky:.985}]],
+ ['W54','wedge','w','Sand 54°','Sand 54°','54°',72,33.5,9700,43,.97,['',{loft:53.3,num:3}]],
  ['SW','wedge','w','Sand 56°','Sand 56°','56°',,,,,1,['',{num:4}]],
  ['W58','wedge','w','Lob 58°','Lob 58°','58°',52,36.8,9500,46,1,['',{loft:56,num:5}]],
  ['W60','wedge','w','Lob 60°','Lob 60°','60°',44,38.5,9400,48,1,['',{loft:58,num:6}]],
@@ -59,7 +59,7 @@ const ci=id=>CLUBS.findIndex(c=>c.id===id),yd=i=>CLUBS[i].b.carry,bolsa=()=>CAT.
  modelo=id=>{const f=Q[id].kind;if(neu)return Object.keys(P[f])[1];const m=cfg.eqm[id];return m&&P[f][m]?m:eq[f]},
  hole=()=>bolsa(),cortos=()=>bolsa().filter(i=>i!==9).reverse(),
  cerca=(i,l)=>{const y=yd(i);return l.reduce((a,j)=>Math.abs(yd(j)-y)<Math.abs(yd(a)-y)?j:a,l[0])},
- zonas=()=>{const b=bolsa(),n=b.filter(i=>i!==9),c=n.filter(i=>CLUBS[i].x>=.75);ZC.range=n;ZC.chip=c.length>1?c:n.slice(-2);ZC.putt=[9];ZC.hole=b};
+ zonas=()=>{const b=bolsa(),n=b.filter(i=>i!==9),c=n.filter(i=>CLUBS[i].x>=.75);ZC.range=n;ZC.chip=k.pru('tg')&&n.length>1?n.filter(i=>i):c.length>1?c:n.slice(-2);ZC.putt=[9];ZC.hole=b};
 /* al encender: entran los palos nuevos y los de siempre cogen su nombre y sus datos; al apagar, todo vuelve a su sitio */
 function pon(){if(act)return;act=1;for(const q of EXT){const c={id:q.id,kind:q.kind,carry:q.carry,la:q.la,spin:q.spin,sl:q.sl};c.b={carry:q.carry,la:q.la,spin:q.spin};c.vm={};CLUBS.push(c)}
  for(const c of CLUBS){const q=Q[c.id];if(BASE.includes(c.id))viejo[c.id]={name:c.name,b:c.b,sl:c.sl};if(q.carry&&viejo[c.id]){c.b={carry:q.carry,la:q.la,spin:q.spin};c.sl=q.sl;c.vm={}}c.x=q.x;if(q.x>=.97&&c.kind==='wedge')c.sw=1;Object.defineProperty(c,'name',{get:()=>LX(q.es,q.en),configurable:true,enumerable:true})}

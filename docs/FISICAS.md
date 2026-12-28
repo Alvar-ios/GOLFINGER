@@ -70,11 +70,21 @@ Se ha ajustado con `tools/balance/`, que juega los hoyos reales con fallos sacad
 
 | Maderas e híbridos | Hierros | Wedges |
 |---|---|---|
-| Driver, madera 3, madera 5 (196), madera 7 (185), híbrido 3 (186), híbrido 4 (176) | 2 (194), 3 (185), 4 (176), 5, 6 (156), 7, 8, 9 | 46°, 50° (86), 52° (78), 54° (69), 56°, 58° (52), 60° (44) |
+| Driver, madera 3, madera 5 (196), madera 7 (185), híbrido 3 (186), híbrido 4 (176) | 2 (194), 3 (185), 4 (176), 5, 6 (156), 7, 8, 9 | 46°, 50° (91), 52° (83), 54° (72), 56°, 58° (52), 60° (44) |
 
 A igual distancia, el híbrido sube más y sale mejor del rough y el hierro largo vuela bajo y corre más. De serie: driver, madera 3, híbrido 3, hierros 4 a 9, 46°, 52°, 56°, 60° y putter. El palo recomendado en el campo es el más corto de la bolsa que llega.
 
 **Fitting** (`analiza` en `equipo/pantalla.js`). Guarda el gesto de cada bola (camino, contacto, ritmo, altura), no el resultado. Con once bolas largas mide cuánto varía el jugador, lo mezcla con un jugador medio, y repite 130 golpes por modelo en las físicas del juego. `AJ` y `NI` corrigen el resultado para que diga lo mismo que las vueltas simuladas (`tools/balance/calfit.js`): RING a quien más falla, Feetleist a quien repite el gesto. Si se cambia el balance de un palo hay que volver a pasar `calfit.js`.
+
+#### Tipos de golpe (28 dic, en modo pruebas con `pru('tg')`)
+
+La barra entera deja de ser siempre el golpe entero: la subida se multiplica por `tgK()` antes de llegar a `Golf.short`.
+
+- **Chip** (todos menos el driver): con la barra entera la bola se va a 30 m contando lo que rueda en un green llano, o al 45 % del golpe completo en los wedges más abiertos (56°, 25 m; 60°, 19 m). La velocidad que hace falta se busca con `tgT(palo)`. Camino, contacto y ritmo se notan un 40, un 30 y un 40 % menos.
+- **Putter**: 5, 10 o 25 m en llano. Como la distancia va con el cuadrado de la subida, en un putt de 3 m el mismo fallo de subida pesa casi tres veces menos en la barra de 5 que en la de siempre (la de siempre llega a unos 39 m, y sale como «40 m» solo si hace falta).
+- `tgAuto()` elige con la cuesta y el sitio de verdad: la barra de putt más corta que llega con un 6 % de margen, y el chip si llega a la bandera. En búnker y en el tee, completo. Lo que se toca a mano se queda hasta el golpe siguiente.
+- Cerca del green el palo recomendado con chip es el más parecido a un sand que llegue.
+- Con «Approach en swing Real», la chuleta del chip dice dónde PARA, y la del putter lleva números redondos.
 
 ## 3. El swing: de dedo a números
 
