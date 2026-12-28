@@ -55,8 +55,16 @@ Deno.serve(async (req) => {
       // la cuenta: foto de hoy, con lo de los últimos 7 días
       const fin = Math.floor(Date.now() / 1000), ini = fin - 7 * 86400, a: Record<string, number> = {};
       for (const k of ['views', 'reach', 'total_interactions', 'profile_views', 'website_clicks', 'profile_links_taps']) try { Object.assign(a, val(await ig(id + '/insights', { metric: k, period: 'day', metric_type: 'total_value', since: String(ini), until: String(fin) }))); } catch { /* si una no existe, siguen las demás */ }
+      // quién nos ve: edad, sexo, país y ciudad, siempre en grupo. Meta lo da a partir de 100 interacciones en el periodo («e», quien interactúa) y de 100 seguidores («f»)
+      // deno-lint-ignore no-explicit-any
+      const aud: any = {}, corto = (r: any) => (r?.data?.[0]?.total_value?.breakdowns?.[0]?.results || []).map((x: any) => [String(x.dimension_values?.[0] ?? '').slice(0, 40), x.value]).filter((x: any) => x[0] && typeof x[1] === 'number').sort((p: any, q: any) => q[1] - p[1]).slice(0, 12);
+      for (const [c, m] of [['e', 'engaged_audience_demographics'], ['f', 'follower_demographics']]) for (const b of ['country', 'city', 'age', 'gender']) for (const t of ['last_30_days', 'this_month']) try {
+        const x = corto(await ig(id + '/insights', { metric: m, period: 'lifetime', timeframe: t, breakdown: b, metric_type: 'total_value' }));
+        if (x.length) { (aud[c] ??= {})[b] = x; break; }
+      } catch (e) { aud['no_' + c] = (e as Error).message.slice(0, 160); }
+      for (const [c, k] of [['vt', 'views'], ['at', 'reach']]) try { const x = corto(await ig(id + '/insights', { metric: k, period: 'day', metric_type: 'total_value', breakdown: 'follow_type', since: String(ini), until: String(fin) })); if (x.length) aud[c] = x; } catch { /* no todas las cuentas lo tienen */ }
       const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
-      sal.posts.push({ id: 'cuenta-' + dia, tipo: 'cuenta', texto: '@' + yo.username, at: new Date().toISOString(), v: { fo: yo.followers_count ?? null, n: yo.media_count ?? null, dias: 7, views: a.views ?? null, reach: a.reach ?? null, int: a.total_interactions ?? null, vis: a.profile_views ?? null, toques: a.website_clicks ?? a.profile_links_taps ?? null } });
+      sal.posts.push({ id: 'cuenta-' + dia, tipo: 'cuenta', texto: '@' + yo.username, at: new Date().toISOString(), v: { fo: yo.followers_count ?? null, n: yo.media_count ?? null, dias: 7, views: a.views ?? null, reach: a.reach ?? null, int: a.total_interactions ?? null, vis: a.profile_views ?? null, toques: a.website_clicks ?? a.profile_links_taps ?? null, aud: Object.keys(aud).length ? aud : null } });
     } catch (e) { sal.error = (e as Error).message; }
     const n = await rpc('golf_redes_guarda', { p: sal });
     return out({ ok: !sal.error, n, msg: sal.error || undefined });
