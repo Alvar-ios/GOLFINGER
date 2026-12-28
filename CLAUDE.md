@@ -67,7 +67,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 - Qué es cada cosa: «Jugadores», nombres que han terminado un hoyo. «Sesiones», veces que se juega un rato. «Visitas», veces que se abre la web, con o sin nombre (tabla `golf.visitas`, sin IP ni nombre, 90 días; las manda `VIS` en `index.html`, no en la app de iPhone).
 - País por la conexión y dispositivo por `EQU` en el juego (`x-client-info: gf;dispositivo;zona horaria`). La zona horaria sirve para comprobar el país. Antes del 28 de diciembre los iPad salían como Mac.
 - Jugadores, siempre por última conexión salvo que se elija otro orden. Señales de bot en `senales()`.
-- Redes: Instagram se lee solo cada 6 horas con una clave que se pega en el panel (función `golf-redes`, SQL en `supabase/redes_auto.sql`; la clave vive en `golf.conf` y no se puede volver a leer). TikTok, a mano o con CSV. Las filas con `tipo='cuenta'` son la foto diaria de la cuenta, no publicaciones. Metricool gratis solo admite una marca y la usa PalomApp.
+- Redes: Instagram se lee solo cada 6 horas con una clave que se pega en el panel (app de Meta «Golfinger panel», sin publicar; función `golf-redes`, SQL en `supabase/redes_auto.sql`; la clave vive en `golf.conf` y no se puede volver a leer). TikTok se lee igual (función `golf-tiktok`, SQL en `supabase/tiktok_auto.sql`) con la app «Golfinger panel» en modo de pruebas (Sandbox) y solo lectura: TikTok no aprueba apps de uso privado, así que nunca se manda a revisión; si la cortan, queda el CSV. Las apps de Meta y TikTok se llaman igual, «Golfinger panel». Las filas con `tipo='cuenta'` son la foto diaria de la cuenta, no publicaciones. Metricool gratis solo admite una marca y la usa PalomApp.
 
 ## Código
 
