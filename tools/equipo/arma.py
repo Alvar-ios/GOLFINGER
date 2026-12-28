@@ -118,14 +118,21 @@ def calca(p,n,f,c,caja):
         for i in range(1,len(e)-1):I.append([e[0],e[i],e[i+1]])
     return np.array(PP),np.array(NN),np.array(UV),np.array(I),np.array(BB)
 MARCA={'ring':['f410','f410m','nail','f69','answer'],'finger':['freezer','freezerm','p67','pulgar','hormiga'],'feet':['gta6','gta6m','420','nokey','camaron']}
-VAR={'nail':'5789','p67':'5789','420':'5789','f69':'PS','pulgar':'PS','nokey':'PS','f410m':'3H','freezerm':'3H','gta6m':'3H'}
+H_=list('23456789');W_=['46','50','52','54','56','58','60'];M_=['3','5','7','3H','4H']
+VAR={'nail':H_,'p67':H_,'420':H_,'f69':W_,'pulgar':W_,'nokey':W_,'f410m':M_,'freezerm':M_,'gta6m':M_}
 def grupos(n):
-    vs=VAR.get(n,' ');E=[json.load(open(f'bj/{n}_{v}.json' if v!=' ' else f'bj/{n}.json')) for v in vs];K=len(E[0]['cal']);G=[]
-    for i in range(K):
+    vs=VAR.get(n,['']);mad=n in('f410m','freezerm','gta6m');E=[json.load(open(f'bj/{n}_{v}.json' if v else f'bj/{n}.json')) for v in vs];G=[]
+    if mad:E.append(json.load(open(f'bj/{n}_-.json')))  # la suela sin número: el número va aparte, para no repetir la suela entera cinco veces
+    for i in range(len(E[0]['cal'])):
         c=E[0]['cal'][i];k=(c['k'],*np.round(c['o']+c['u']+c['v'],2),c['w'],c['h'])
         if G and G[-1][0]==k and c['w']==124:G[-1][1].append(i)
         else:G.append((k,[i]))
     o=[]
+    def mete(c,im,den,me):
+        A=np.max([np.asarray(b)[...,3] for b in im],0);ys,xs=np.where(A>6);W,H=im[0].size;p=3;x0,x1,y0,y1=max(0,xs.min()-p),min(W,xs.max()+1+p),max(0,ys.min()-p),min(H,ys.max()+1+p)
+        w=max(8,round((x1-x0)/W*c['w']*den));h=max(8,round((y1-y0)/H*c['h']*den));R=[b.crop((x0,y0,x1,y1)).convert('RGBa').resize((w,h),Image.LANCZOS).convert('RGBA') for b in im]
+        if len(R)>1 and all(np.abs(np.asarray(R[0]).astype(int)-np.asarray(r)).max()<12 for r in R[1:]):R=R[:1]
+        o.append(dict(c=c,caja=(x0/W,y0/H,x1/W,y1/H),im=R,me=me))
     for k,I in G:
         c=E[0]['cal'][I[0]];den=6 if c['w']==124 else 5.5 if c['k']=='cara' else 6 if c['w']==96 else 8;im=[]
         for e in E:
@@ -133,10 +140,14 @@ def grupos(n):
             for i in I:
                 q=Image.open(e['cal'][i]['png']).convert('RGBA');b=q if b is None else Image.alpha_composite(b,q)
             im.append(b)
-        A=np.max([np.asarray(b)[...,3] for b in im],0);ys,xs=np.where(A>6);W,H=im[0].size;p=3;x0,x1,y0,y1=max(0,xs.min()-p),min(W,xs.max()+1+p),max(0,ys.min()-p),min(H,ys.max()+1+p)
-        w=max(8,round((x1-x0)/W*c['w']*den));h=max(8,round((y1-y0)/H*c['h']*den));R=[b.crop((x0,y0,x1,y1)).convert('RGBa').resize((w,h),Image.LANCZOS).convert('RGBA') for b in im]
-        if len(R)>1 and all(np.abs(np.asarray(R[0]).astype(int)-np.asarray(r)).max()<12 for r in R[1:]):R=R[:1]
-        o.append(dict(c=c,caja=(x0/W,y0/H,x1/W,y1/H),im=R,me=len(I)==1 and c['me']>=.5 and c['k']!='cara'))
+        me=len(I)==1 and c['me']>=.5 and c['k']!='cara'
+        if mad:
+            z=im.pop();Z=np.asarray(z).astype(int);N=[]
+            for b in im:
+                B=np.asarray(b);d=np.abs(B.astype(int)-Z).max(-1)>5;q=B.copy();q[~d]=0;N.append(Image.fromarray(q));
+            mete(c,[z],den,me)
+            if any(np.asarray(q)[...,3].max()>20 for q in N):mete(c,N,den+2,me)
+        else:mete(c,im,den,me)
     return o,E[0]
 def cabeza(n):
     J,P=lee(n);put='L' not in J;mad='yc' in J;za,L=cara0(J,P,put);tz=-.0335-S*za if put else z0J(L,mad)-S*za;A,d=np.array(J['A'],'f8'),nz(np.array(J['d'],'f8'));cal,E=grupos(n);vl=E['varilla']['vl'];q=Q[n];t0,t1=q['f'];a=d

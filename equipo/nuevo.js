@@ -1,8 +1,8 @@
-/* Equipo nuevo: RING (fácil), FingerMade (medio) y Feetleist (pro). Solo se baja y se usa con el interruptor «eq» del modo pruebas.
-   index.html le pasa sus piezas con EQNinit(k) y desde ahí usa window.EQN. Los modelos y dibujos van por marca: {ring,finger,feet}.bin y .webp
+/* Equipo nuevo: RING (fácil), FingerMade (medio) y Feetleist (pro), y bolsa de hasta 14 palos. Solo se baja y se usa con el interruptor «eq» del modo pruebas.
+   index.html le pasa sus piezas con EQNinit(k) y desde ahí usa window.EQN. La pantalla y el fitting están en pantalla.js. Los modelos y dibujos van por marca: {ring,finger,feet}.bin y .webp
    (salen de equipo/arma.py, fuera del repo). Los números de cada palo están explicados en docs/FISICAS.md */
 window.EQNinit=k=>{
-const {T,V,Golf,MOD,CLUBS,MC,steel,paint,tex,part,hull,PIV,D0,REST,FAM,cfg,LX,listo}=k,VER='1',S=1.7/1000;
+const {T,V,Golf,MOD,CLUBS,MC,steel,paint,tex,part,hull,PIV,D0,REST,FAM,cfg,LX,ZC,listo}=k,VER='2',S=1.7/1000;
 /* ---------- Cómo juega cada palo ---------- */
 const N0={...Golf.GEAR.wood.std},P={
  wood:{
@@ -25,28 +25,49 @@ for(const f in P)for(const n in P[f])Golf.GEAR[f][n]={...N0,...P[f][n],id:n};
 /* lo que llevaba cada uno pasa a su equivalente; se guarda aparte y no toca lo de siempre */
 const DE={wood:{max:'f410',std:'freezer',low:'gta6'},iron:{pd:'nail',cav:'p67',blade:'b420'},wedge:{chrome:'pulgar',rust:'nokey'},putt:{mallet:'hormiga',blade:'camaron'}};
 cfg.eqn={...Object.fromEntries(Object.keys(DE).map(f=>[f,DE[f][cfg.eq[f]]||Object.keys(P[f])[1]])),...cfg.eqn};for(const f in P)if(!P[f][cfg.eqn[f]])cfg.eqn[f]=Object.keys(P[f])[1];
-const eq=cfg.eqn,MA={ring:['RING',['Fácil','Easy']],finger:['FingerMade',['Medio','Medium']],feet:['Feetleist',['Pro','Pro']]};
-/* ---------- Pantalla de Equipo ---------- */
-const EQ=()=>{const b=(m,n)=>`<span class="eqM">${MA[m][0]}</span>${n}`,q=(f,n,t,...r)=>[b(P[f][n].marca,t),...r];return{
- wood:{n:'Maderas',i:0,w:'driver',t:'Driver, madera 3 e híbrido.',o:{
-  f410:q('wood','f410','F410',LX('La que más perdona: centro enorme, sale alta y casi recta. A cambio, unos metros menos.','The most forgiving: huge sweet spot, launches high and almost straight. A few metres shorter in return.'),5),
-  freezer:q('wood','freezer','Freezer',LX('Equilibrada. Ni castiga ni regala.','Balanced. No punishment, no freebies.'),3),
-  gta6:q('wood','gta6','GTa6',LX('La más larga si la coges en el centro. Fuera de él pierde muchos metros.','The longest if you find the middle. Miss it and you lose a lot of distance.'),1)}},
- iron:{n:'Hierros',i:4,w:'hierro 7',t:'Hierros 5, 7, 8 y 9.',o:{
-  nail:q('iron','nail','Nail',LX('Gordos y fáciles: rectos y altos aunque no le des bien. Vuelan algo menos y la bola rueda más en el green.','Chunky and easy: straight and high even on a poor strike. A bit shorter, and the ball rolls out more on the green.'),5),
-  p67:q('iron','p67','P·67',LX('Equilibrio entre control y perdón. Los hierros cortos paran sin retroceder.','A balance of control and forgiveness. The short irons stop without spinning back.'),3),
-  b420:q('iron','b420','420',LX('Finos y precisos: en el centro clavan la distancia y muerden antes. Responden más al efecto y castigan el fallo.','Thin and precise: from the middle they nail the distance and bite sooner. They curve more and punish misses.'),1)}},
- wedge:{n:'Wedges',i:8,w:'sand',t:'Pitching y sand.',o:{
-  f69:q('wedge','f69','F69',LX('Perdonan el golpe y el ritmo. Poco spin: bota y rueda, sin sorpresas.','They forgive strike and tempo. Low spin: it lands and rolls out, no surprises.'),5),
-  pulgar:q('wedge','pulgar','High-Thumb',LX('Spin justo: la bola para cerca de donde cae.','Just enough spin: the ball stops near where it lands.'),3),
-  nokey:q('wedge','nokey','NoKey',LX('Las que más muerden y las más exactas si le das bien. Con el golpe entero retrocede un poco, no metros.','The most bite and the most exact when struck well. A full shot spins back a little, not metres.'),2)}},
- putt:{n:'Putter',i:9,w:'putter',t:'',o:{
-  answer:q('putt','answer','Answer',LX('Perdona un poco de todo: línea y fuerza.','Forgives a bit of everything: line and pace.'),4,4),
-  hormiga:q('putt','hormiga','Ant',LX('Los putts salen más rectos. La fuerza la pones tú.','Putts start straighter. The pace is up to you.'),5,3),
-  camaron:q('putt','camaron','Scrotty Camarón',LX('El mejor para medir la fuerza. La línea la tienes que clavar.','The best for judging pace. You have to nail the line.'),2,5)}}}};
-const pie=()=>{const g=k.GE(),m=P[g][eq[g]].marca;return`<b>${MA[m][0]}</b> · ${LX('Nivel','Level')}: ${LX(...MA[m][1])}<br><button type="button" class="eqS" data-set="${m}">${LX('Ponerme todo','Wear full')} ${MA[m][0]}</button>`},
- todo=m=>{for(const f in P)eq[f]=Object.keys(P[f]).find(n=>P[f][n].marca===m)};
-document.head.insertAdjacentHTML('beforeend','<style>.eqM{display:block;font:800 11px/1.1 Nunito,sans-serif;opacity:.75;margin-bottom:2px}#eqC .eqS{border:0;background:none;padding:6px 0;font:800 13px/1.2 Nunito,sans-serif;text-decoration:underline;color:inherit;min-height:32px}#eqO button{font-size:17px}</style>');
+/* ---------- La bolsa ----------
+   Los diez palos de siempre conservan su número y los nuevos van detrás, así las repeticiones guardadas siguen valiendo.
+   id, familia, grupo, nombre es/en, etiqueta, yardas, ángulo, spin, curva (sl), sitio en la bolsa (x: 0 driver, 1 sand), modelo que lleva */
+const CAT=[
+ ['DR','wood','m','Driver','Driver','D',,,,,0,['',{}]],
+ ['3W','wood','m','Madera 3','3-wood','3W',,,,,.125,['m',{num:0}]],
+ ['5W','wood','m','Madera 5','5-wood','5W',196,14,4300,16,.19,['m',{num:1,loft:18,kx:.95,ky:.96,kz:.88}]],
+ ['7W','wood','m','Madera 7','7-wood','7W',185,16,4900,17.5,.24,['m',{num:2,loft:21,kx:.92,ky:.95,kz:.80}]],
+ ['HY','wood','h','Híbrido 3','3-hybrid','3H',186,14.8,4700,18.5,.30,['m',{num:3,loft:19,kx:.86,ky:.92,kz:.70}]],
+ ['4H','wood','h','Híbrido 4','4-hybrid','4H',176,15.8,5200,20,.36,['m',{num:4,loft:22,kx:.85,ky:.93,kz:.68}]],
+ ['2I','iron','i','Hierro 2','2-iron','2',194,11.8,3700,19.5,.26,['',{loft:19,num:0,kx:1.04,ky:.92}]],
+ ['3I','iron','i','Hierro 3','3-iron','3',185,12.6,4250,20,.29,['',{loft:20.5,num:1,kx:1.03,ky:.93}]],
+ ['4I','iron','i','Hierro 4','4-iron','4',176,13.6,4950,20.5,.33,['',{loft:22,num:2,kx:1.025,ky:.94}]],
+ ['5I','iron','i','Hierro 5','5-iron','5',,,,,.375,['',{loft:24,num:3,kx:1.02,ky:.95}]],
+ ['6I','iron','i','Hierro 6','6-iron','6',156,16.4,6800,23.5,.44,['',{loft:28,num:4,kx:1.01,ky:.975}]],
+ ['7I','iron','i','Hierro 7','7-iron','7',,,,,.5,['',{loft:32,num:5}]],
+ ['8I','iron','i','Hierro 8','8-iron','8',,,,,.625,['',{loft:36,num:6,kx:.99,ky:1.02}]],
+ ['9I','iron','i','Hierro 9','9-iron','9',,,,,.75,['',{loft:40,num:7,kx:.98,ky:1.04}]],
+ ['PW','wedge','w','Pitching 46°','Pitching 46°','46°',,,,,.875,['',{loft:50,num:0,kx:.98,ky:.97}]],
+ ['W50','wedge','w','Gap 50°','Gap 50°','50°',86,30.5,9750,40,.92,['',{loft:51.5,num:1,kx:.985,ky:.98}]],
+ ['W52','wedge','w','Gap 52°','Gap 52°','52°',78,32,9750,41,.94,['',{loft:52.5,num:2,kx:.99,ky:.985}]],
+ ['W54','wedge','w','Sand 54°','Sand 54°','54°',69,33.5,9700,43,.97,['',{loft:53.3,num:3}]],
+ ['SW','wedge','w','Sand 56°','Sand 56°','56°',,,,,1,['',{num:4}]],
+ ['W58','wedge','w','Lob 58°','Lob 58°','58°',52,36.8,9500,46,1,['',{loft:56,num:5}]],
+ ['W60','wedge','w','Lob 60°','Lob 60°','60°',44,38.5,9400,48,1,['',{loft:58,num:6}]],
+ ['PT','putt','p','Putter','Putter','P',,,,,1,['',{}]]].map(([id,kind,gr,es,en,et,carry,la,spin,sl,x,mod])=>({id,kind,gr,es,en,et,carry,la,spin,sl,x,mod})),
+ Q=Object.fromEntries(CAT.map(q=>[q.id,q])),SERIE=['DR','3W','HY','4I','5I','6I','7I','8I','9I','PW','W52','SW','W60','PT'],MAX=14,BASE=CLUBS.map(c=>c.id),FAM0={...FAM},viejo={},eq=cfg.eqn,EXT=CAT.filter(q=>!BASE.includes(q.id));
+if(!Array.isArray(cfg.eqb)||!cfg.eqb.includes('PT')||cfg.eqb.length>MAX||cfg.eqb.length<2||cfg.eqb.some(i=>!Q[i]))cfg.eqb=[...SERIE];cfg.eqm=cfg.eqm||{};
+let act=0,neu=0,CL={};
+const ci=id=>CLUBS.findIndex(c=>c.id===id),yd=i=>CLUBS[i].b.carry,bolsa=()=>CAT.filter(q=>cfg.eqb.includes(q.id)).map(q=>ci(q.id)).sort((a,b)=>a===9?1:b===9?-1:yd(b)-yd(a)),
+ /* qué modelo lleva cada palo: el suyo, o el de su familia. En el fitting, todos el del medio */
+ modelo=id=>{const f=Q[id].kind;if(neu)return Object.keys(P[f])[1];const m=cfg.eqm[id];return m&&P[f][m]?m:eq[f]},
+ hole=()=>bolsa(),cortos=()=>bolsa().filter(i=>i!==9).reverse(),
+ cerca=(i,l)=>{const y=yd(i);return l.reduce((a,j)=>Math.abs(yd(j)-y)<Math.abs(yd(a)-y)?j:a,l[0])},
+ zonas=()=>{const b=bolsa(),n=b.filter(i=>i!==9),c=n.filter(i=>CLUBS[i].x>=.75);ZC.range=n;ZC.chip=c.length>1?c:n.slice(-2);ZC.putt=[9];ZC.hole=b};
+/* al encender: entran los palos nuevos y los de siempre cogen su nombre y sus datos; al apagar, todo vuelve a su sitio */
+function pon(){if(act)return;act=1;for(const q of EXT){const c={id:q.id,kind:q.kind,carry:q.carry,la:q.la,spin:q.spin,sl:q.sl};c.b={carry:q.carry,la:q.la,spin:q.spin};c.vm={};CLUBS.push(c)}
+ for(const c of CLUBS){const q=Q[c.id];if(BASE.includes(c.id))viejo[c.id]={name:c.name,b:c.b,sl:c.sl};if(q.carry&&viejo[c.id]){c.b={carry:q.carry,la:q.la,spin:q.spin};c.sl=q.sl;c.vm={}}c.x=q.x;if(q.x>=.97&&c.kind==='wedge')c.sw=1;Object.defineProperty(c,'name',{get:()=>LX(q.es,q.en),configurable:true,enumerable:true})}
+ for(const f in FAM)FAM[f]=CAT.filter(q=>q.kind===f).map(q=>q.id);zonas()}
+function quita(){if(!act)return;act=0;neu=0;for(const f in FAM)for(const i of FAM[f])if(!BASE.includes(i)&&MOD[i]){k.head.remove(MOD[i].g);delete MOD[i]}CLUBS.length=BASE.length;
+ for(const c of CLUBS){const v=viejo[c.id];Object.defineProperty(c,'name',{value:v.name,writable:true,configurable:true,enumerable:true});if(c.b!==v.b){c.b=v.b;c.sl=v.sl;c.vm={}}delete c.x;delete c.sw}
+ document.body.classList.remove('eqN');if(cfg.club>9)cfg.club=9;if(cfg.cl.range>8)cfg.cl.range=4;if(cfg.cl.chip>8)cfg.cl.chip=8;Object.assign(FAM,FAM0);const n=[0,1,2,3,4,5,6,7,8];ZC.range=n;ZC.chip=[6,7,8];ZC.putt=[9];ZC.hole=k.ZH}
+const viste=()=>{for(const c of CLUBS)Golf.viste(c,modelo(c.id))},firma=()=>{const o={};for(const f in P)o[f]=FAM[f].filter(i=>BASE.includes(i)||cfg.eqb.includes(i)).map(i=>i+':'+modelo(i)).join();return o};
 /* ---------- Modelos ---------- */
 const L={},baja=m=>{if(L[m])return L[m];const o=L[m]={ok:0},im=new Image();
  Promise.all([fetch(`equipo/${m}.bin?v=${VER}`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),new Promise((a,b)=>{im.onload=a;im.onerror=b;im.src=`equipo/${m}.webp?v=${VER}`})]).then(([b])=>{
@@ -78,8 +99,10 @@ function cabeza(id,marca,n,{loft,kx=1,ky=1,kz=1,num=0}={}){const o=L[marca],e=o.
  m.neck=t.clone().addScaledVector(ax,vl);m.sh=v.tipo==='acero'?'steel':'v'+v.col;const Z=k.shaftT();if(!Z[m.sh]){const c=v.col;Z[m.sh]=paint(tex(8,256,(x,w,h)=>{x.fillStyle=c;x.fillRect(0,0,w,h);x.fillStyle='#e9eef1';x.fillRect(0,h*.17,w,h*.012);x.fillRect(0,h*.28,w,h*.006)}),{shininess:80,specular:'#c9d4dc'})}
  if(e.mad){m.W=(e.cm[1][0]-Math.max(e.cm[0][0],-62))/2*kx*S;m.B=e.cm[1][2]*kz*S;m.H=(n.endsWith('m')?44:62)*S*ky}
  return m}
-/* medidas de cada palo. num: orden de los números en la hoja de dibujos */
-const PZ={wood:[['DR','',{}],['3W','m',{num:0}],['HY','m',{num:1,loft:19,kx:.86,ky:.92,kz:.70}]],iron:[['5I','',{loft:24,num:0,kx:1.02,ky:.95}],['7I','',{loft:32,num:1}],['8I','',{loft:36,num:2,kx:.99,ky:1.02}],['9I','',{loft:40,num:3,kx:.98,ky:1.04}]],wedge:[['PW','',{loft:50,num:0,kx:.98,ky:.97}],['SW','',{num:1}]],putt:[['PT','',{}]]};
-/* monta las familias que ya se han bajado y devuelve las que faltan (salen con el modelo de siempre mientras tanto) */
-const monta=F=>F.filter(f=>{const n=eq[f],m=P[f][n].marca;if(!baja(m).ok)return true;for(const[id,x,q]of PZ[f])cabeza(id,m,(n==='b420'?'420':n)+x,q);return false});
-window.EQN={on:()=>k.pru('eq'),eq,EQ,monta,pie,todo,P,L,baja,falta:()=>Object.keys(P).some(f=>!baja(P[f][eq[f]].marca).ok)}};
+/* monta los palos de la bolsa y los de siempre; el resto, solo cuando hace falta enseñarlo */
+const asegura=id=>{if(MOD[id])return;const q=Q[id],n=modelo(id);cabeza(id,P[q.kind][n].marca,(n==='b420'?'420':n)+q.mod[0],q.mod[1]);MOD[id].g.visible=false;k.head.add(MOD[id].g)},
+ monta=F=>{for(const f of F)for(const id of FAM[f])if(BASE.includes(id)||cfg.eqb.includes(id)||id===E.vista)asegura(id);return[]},
+ TRES=['ring','finger','feet'],listo_=()=>TRES.map(baja).every(o=>o.ok);listo_();
+const E=window.EQN={on:()=>!!act,listo:listo_,pon,quita,get eq(){return firma()},monta,asegura,viste,hole,cortos,cerca,zonas,bolsa,modelo,tecla:n=>{const l=ZC[k.zone()],b=hole();return n?b[Math.min(n-1,b.length-1)]:l.includes(9)?9:l[l.length-1]},
+ P,Q,CAT,SERIE,MAX,eqn:eq,ci,neutro:v=>{neu=v?1:0},L,EXT};
+EQNpant(k,E)};

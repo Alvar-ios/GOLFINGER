@@ -1,0 +1,15 @@
+// ¿Recomienda el fitting lo mismo que la simulación en hoyos de verdad? Mismo cálculo que pantalla.js, con jugadores tipo
+process.chdir(__dirname);const F=require('./fam.js'),{M,G:Golf}=F.C,{J}=F,fs=require('fs');
+const src=fs.readFileSync('../../equipo/nuevo.js','utf8'),i=src.indexOf('P={'),j=src.indexOf('};\nfor(const f in P)'),P=eval('('+src.slice(i+2,j+1)+')'),N={...F.N0};
+for(const f in P)for(const n in P[f])Golf.GEAR[f][n]={...N,...P[f][n],id:n};
+const CL=Object.fromEntries(Golf.CLUBS.map(c=>[c.id,c])),coste=d=>1+.62*Math.log(1+.55*d)+(d>11?.35:0),verde=()=>({h:0,hf:0,hr:0,k:'green'});
+const LR={novato:.26,arcade:.24,normal:.18,experto:.13,realM:.24,realB:.17,realE:.13};
+const FULL={wood:{novato:[-.67,.24],arcade:[-.49,.55],experto:[.57,-.5],realE:[-.08,-.25],normal:[0,.1],realB:[-.73,.14],realM:[-1.92,2.2]},iron:{novato:[-.3,.24],arcade:[-.41,.17],experto:[.17,-.11],realE:[-.04,-.31],realB:[-.65,.9],realM:[-1.4,1.4],normal:[-.07,0]},wedge:{novato:[-.22,.12],arcade:[-.01,.18],normal:[.21,.13],experto:[.01,-.26],realE:[.09,-.1],realB:[-.33,-.5]},putt:{novato:[-.19,0],arcade:[-.12,-.2],normal:[0,.2],experto:[.2,-.1],realE:[-.43,-.8],realM:[-.99,-.6]}},MUL={wood:14,iron:9,wedge:8,putt:32};
+const id={wood:'DR',iron:'7I',wedge:'SW',putt:'PT'};
+const out={};for(const f in FULL){for(const jg in FULL[f]){const as=J[jg].as,R=[];for(const mo in P[f]){Golf.equip(f,mo);const c=CL[id[f]];M.seed(11);const w=f==='wedge',t=f==='putt',hit=(g,l,h,bs)=>{const o=w||t?Golf.short(c,bs,l,g.path,g.strike,1,as):Golf.shot(c,1,1,g.path,g.strike,1);return o.whiff||o.shank?null:Golf.high(o,c,h)};let C=0,z=0,a=0,n=0;const NN=1500,cl={path:0,strike:0};
+  if(t){for(const D of[2.5,8]){let lo=.02,hi=1.3,bs;for(let i=0;i<16;i++){bs=(lo+hi)/2;const b=Golf.launch(hit(cl,0,0,bs),true);b.gnd=verde;Golf.run(b);b.p[0]<D+.45?lo=bs:hi=bs}for(let i=0;i<NN;i++){const g=M.gesto(J[jg]),o=hit(g,LR[jg]*M.ga(),.14*M.ga(),bs);if(!o)continue;if(c.g.jit)o.v*=1+c.g.jit*M.ga();o.dir+=1.2*M.ga();const b=Golf.launch(o,true);b.gnd=verde;b.cup=[D,0];Golf.run(b);const d=b.mode==='hole'?0:Math.hypot(b.p[0]-D,b.p[2]);C+=.5*(d?coste(d)+.9:1);n+=.5}}}
+  else{const hm=M.high(J[jg],1,0,1)*0+(jg==='normal'||jg==='experto'?0:jg==='realB'?-.21:-.55),vu=o=>{const b=Golf.launch(o,false);if(!(f==='wood'))b.gnd=verde;return Golf.run(b)},T0=vu(hit(cl,0,hm,w?.8:1)).p[0];
+   for(let i=0;i<NN;i++){const g=M.gesto(J[jg]),o=hit(g,LR[jg]*M.ga(),Math.max(-1,hm+.16*M.ga()),w?.8:1);if(!o)continue;const b=vu(o),x=Math.abs(b.p[2]);n++;if(f==='wood'){C+=-.0045*b.p[0]+Math.min(1.4,x<12?0:x<22?(x-12)*.03:.3+(x-22)*.026);a+=b.p[0];z+=x}else{const d=Math.hypot(b.p[0]-T0,b.p[2]),kk=f==='iron'?1:.5;for(let q=0;q<4;q++)C+=coste(Math.hypot(b.p[0]-T0+kk*9*M.ga(),b.p[2]+kk*7*M.ga()))/4;z+=d}}}
+  R.push([C/n,a/n,z/n])}
+ const d=[(R[0][0]-R[1][0])*MUL[f],(R[2][0]-R[1][0])*MUL[f]];(out[f]=out[f]||[]).push([jg,d,FULL[f][jg]]);console.log(f,jg.padEnd(8),'fit',d.map(x=>x.toFixed(2)).join(' / '),' hoyos',FULL[f][jg].join(' / '),' z',R.map(r=>r[2].toFixed(1)).join(' '))}}
+fs.writeFileSync('calfit.json',JSON.stringify(out));

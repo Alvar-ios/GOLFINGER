@@ -66,6 +66,16 @@ La bola retrocede en el green cuando cae con más de unas 6.500 rpm. Antes los h
 
 Se ha ajustado con `tools/balance/`, que juega los hoyos reales con fallos sacados de 27.000 golpes de verdad.
 
+**Los 22 palos** (`CAT` en `equipo/nuevo.js`). La cara se mide con `c.x` (posición del palo de 0 a 1, la que antes salía del índice en `CLUBS`), y `c.sw` marca los que salen bien del búnker. `Golf.viste(palo, modelo)` cambia un palo suelto; `Golf.equip` sigue cambiando la familia entera. Carry base, en metros:
+
+| Maderas e híbridos | Hierros | Wedges |
+|---|---|---|
+| Driver, madera 3, madera 5 (196), madera 7 (185), híbrido 3 (186), híbrido 4 (176) | 2 (194), 3 (185), 4 (176), 5, 6 (156), 7, 8, 9 | 46°, 50° (86), 52° (78), 54° (69), 56°, 58° (52), 60° (44) |
+
+A igual distancia, el híbrido sube más y sale mejor del rough y el hierro largo vuela bajo y corre más. De serie: driver, madera 3, híbrido 3, hierros 4 a 9, 46°, 52°, 56°, 60° y putter. El palo recomendado en el campo es el más corto de la bolsa que llega.
+
+**Fitting** (`analiza` en `equipo/pantalla.js`). Guarda el gesto de cada bola (camino, contacto, ritmo, altura), no el resultado. Con once bolas largas mide cuánto varía el jugador, lo mezcla con un jugador medio, y repite 130 golpes por modelo en las físicas del juego. `AJ` y `NI` corrigen el resultado para que diga lo mismo que las vueltas simuladas (`tools/balance/calfit.js`): RING a quien más falla, Feetleist a quien repite el gesto. Si se cambia el balance de un palo hay que volver a pasar `calfit.js`.
+
 ## 3. El swing: de dedo a números
 
 El gesto lo mide el script principal. Se mide la posición `x` (hacia atrás = subida) y `y` (desvío lateral) del dedo o ratón en el tiempo.

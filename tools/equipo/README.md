@@ -6,4 +6,4 @@ De aquí salen `equipo/{ring,finger,feet}.bin` y `.webp`, que usa `equipo/nuevo.
 2. `python3 -m http.server 8765` una carpeta por encima, con three.js en `../node_modules/three`, y `python3 exporta2.py`: dibuja los logos, ranuras y números (están en `marcas.js`) y los deja en `bj/`.
 3. `python3 arma.py [ring|finger|feet]`: dobla el cuello hacia las manos del jugador, aligera las mallas a unos 6.000 triángulos, recorta los dibujos y lo escribe todo en `sal/`. Copiar a `equipo/` y subir `VER` en `nuevo.js`.
 
-El loft de cada hierro y wedge se saca del mismo modelo al cargarlo (`PZ` en `nuevo.js`). Logos y diseños son propios; las fotos de referencia no están en el repo. Las letras son de Google Fonts, con licencia OFL.
+El loft de cada hierro y wedge se saca del mismo modelo al cargarlo (`mod` de cada palo en `CAT`, en `nuevo.js`). Los números que se pueden pintar están en `VAR`, en `arma.py`: hierros 2 a 9, wedges de 46 a 60 y maderas 3, 5, 7, 3H y 4H. Logos y diseños son propios; las fotos de referencia no están en el repo. Las letras son de Google Fonts, con licencia OFL.
