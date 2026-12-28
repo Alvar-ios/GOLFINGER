@@ -49,19 +49,19 @@ const R=document.createElement('div');R.id='eqn';R.innerHTML=`<div id="enH"><but
 const rot=()=>{X('#enT').innerHTML=sel==='PT'?nom(sel):`${Q[sel].et} <small>${far(vuela(sel))}</small>`};
 function ui(){document.body.classList.toggle('eqN',!!E.on());if(!k.GE())return;const w=tab==='ropa';R.dataset.t=tab;X('h2').textContent=LX('Equipo','Gear');X('#enC').innerHTML=`<svg viewBox="0 0 26 30" aria-hidden="true"><path class="f" d="M9 15 3.500 28M17 15l5.500 13M10.500 10 9 4M13 10V3M15.500 10 17.500 4.500"/><path d="M5.500 2.500h4v3h-4zM11 1.500h4.500v3H11zM16.500 3l4 1.300-1 2.900-4-1.300z"/><path d="M8 9.500h10L16.700 28H9.300z"/><path class="f" d="M8.500 14.500h9M11 20h4v4h-4z"/></svg><b>${cfg.eqb.length}<small>/${MAX}</small></b>`;X('#enC').setAttribute('aria-label',LX(`Bolsa: ${cfg.eqb.length} de ${MAX} palos`,`Bag: ${cfg.eqb.length} of ${MAX} clubs`));
  X('#enG').innerHTML=[['bolsa','Bolsa','Bag'],['palos','Palos','Clubs'],['fit','Fitting','Fitting'],['ropa','Ropa','Outfit']].map(([t,a,b])=>`<button type="button" role="tab" data-tab="${t}" aria-selected="${tab===t}"><span>${LX(a,b)}</span></button>`).join('');
- const q=Q[sel],mo=E.modelo(sel),ma=MA[P[q.kind][mo].marca];X('#enM').hidden=tab==='ropa'||tab==='bolsa';X('#enB').hidden=tab!=='bolsa';if(tab!=='bolsa')X('#enT').hidden=true;X('#enM').classList.toggle('uno',tab!=='palos');X('#enM [data-d="-1"]').setAttribute('aria-label',LX('Palo anterior','Previous club'));X('#enM [data-d="1"]').setAttribute('aria-label',LX('Palo siguiente','Next club'));
+ const q=Q[sel],mo=E.modelo(sel),ma=MA[P[q.kind][mo].marca];X('#enM').hidden=tab==='ropa'||tab==='bolsa';X('#enB').hidden=tab!=='bolsa';if(tab!=='bolsa'){X('#enT').hidden=true;if(B3)B3.ve(false);k.head.visible=k.shaft.visible=true}X('#enM').classList.toggle('uno',tab!=='palos');X('#enM [data-d="-1"]').setAttribute('aria-label',LX('Palo anterior','Previous club'));X('#enM [data-d="1"]').setAttribute('aria-label',LX('Palo siguiente','Next club'));
  X('#enN').innerHTML=tab==='fit'?'':`<b class="big">${nom(sel)}</b><em style="--m:${ma.c}">${ma.n} ${NM[mo]}</em>`;const p=X('#enP');
  if(tab==='palos'){const b=enB();p.innerHTML=stats(sel)+`<div class="eqK">${Object.keys(MA).map(x=>{const n=m2(q.kind,x),M=MA[x];return`<button type="button" data-m="${n}" aria-pressed="${n===mo}" style="--m:${M.c}"><small>${M.n}</small><b class="big">${NM[n]}</b><span>${L2(M.l)}</span></button>`}).join('')}</div><p class="eqX">${L2(TX[mo])}</p>
 <div class="eqA">${q.kind==='putt'?'':`<div class="sg"><button type="button" data-s="0" aria-pressed="${!solo}">${L2(FN[q.kind])}</button><button type="button" data-s="1" aria-pressed="${!!solo}">${LX('Solo este','Just this one')}</button></div>`}<button type="button" class="pill big eqGo" data-x="p">${LX('Probar','Try it')}</button></div><div class="eqR">${b.map(i=>ficha(i,'data-p',i===sel?'bO':'')).join('')}</div>`}
  else if(tab==='bolsa'){const g=a=>CAT.filter(q=>a.includes(q.gr)).map(q=>ficha(q.id,'data-q',(cfg.eqb.includes(q.id)?'bS':'bN')+(q.id===sel?' bV':''))).join('');const av=consejo(),bien=cfg.eqb.length===MAX&&!(hueco(vuelos())?.g>23);if(B3)B3.pon(enB()),B3.elige(sel);p.innerHTML=ed?escala()+`<p class="eqX">${av}</p><div class="eqQ q1"><div><small>${L2(GR.m)}</small><div>${g('m')}</div></div><div><small>${L2(GR.h)}</small><div>${g('h')}</div></div><div><small>${L2(GR.p)}</small><div>${g('p')}</div></div></div><div class="eqQ"><div><small>${L2(GR.i)}</small><div>${g('i')}</div></div></div><div class="eqQ"><div><small>${L2(GR.w)}</small><div>${g('w')}</div></div></div><div class="eqA"><button type="button" class="lnk" data-x="s">${LX('Bolsa de serie','Default bag')}</button><button type="button" class="pill big eqGo" data-x="e">${LX('Listo','Done')}</button></div>`
   :rotu()+escala()+(bien?'':`<p class="eqX">${av}</p>`)+`<div class="eqA eqB3"><button type="button" class="pill big" data-x="e">${LX('Cambiar palos','Swap clubs')}</button><button type="button" class="pill big" data-x="v">${LX('Ver palo','View club')}</button><button type="button" class="pill big eqGo" data-x="p">${LX('Probar','Try it')}</button></div>`}
- else if(tab==='fit')p.innerHTML=fitHtml();else p.innerHTML=`<div class="eqW">${k.eqRopa()}</div>`;
+ else if(tab==='fit')p.innerHTML=fitHtml();else p.innerHTML=`<div class="eqW">${E.roHtml()}</div>`;
  const z=X('.eqR .bO');if(z&&z.scrollIntoView&&vis!==sel+tab){vis=sel+tab;const r=X('.eqR');r.scrollLeft=z.offsetLeft-r.clientWidth/2+z.clientWidth/2}k.eqLay()}
 /* sitio libre para el palo: entre las pestañas y el panel */
 function lay(f){const W=innerWidth,H=innerHeight,q=X('#enP').getBoundingClientRect(),t=X('#enG').getBoundingClientRect(),land=q.left>W*.35,x1=land?q.left-6:W,y0=t.bottom+6,y1=land?H-10:q.top-8,w=x1,h=Math.max(90,y1-y0);const m=X('#enM').style;m.top=y0+'px';m.width=x1+'px';m.height=h+'px';
 
  if(tab==='bolsa'){yT=y0+38;const b=X('#enB').style;b.top=y0+'px';b.width=x1+'px';b.height=h+'px';gA=Math.min(w,h)/H*.536;D3=Math.max(.72/(h/H*.536),.62/(w/H*.536));f(gA,2.7,[W/2-x1/2,H/2-(y0+h/2)]);rot();return}
- if(tab==='ropa'){f(1,land?2.7:1.36/(Math.max(160,h+72)/H)/.849,[W/2-x1/2,land?0:H/2-(y0+h/2)+26]);return}gA=Math.min(w,h)/H*.536;f(gA,2.7,[W/2-x1/2,H/2-(y0+h/2)])}
+ if(tab==='ropa'){f(1,(innerWidth<innerHeight?1.98/.849:1.98/.611)/(h/H),[W/2-x1/2,H/2-(y0+h/2)]);return}gA=Math.min(w,h)/H*.536;f(gA,2.7,[W/2-x1/2,H/2-(y0+h/2)])}
 /* el disco del fondo: rayos que giran, con el color de la marca. Va bien atrás para que la varilla no lo atraviese */
 let gA=.3;
 const rayo={},disco=(()=>{const g=new T.Group(),a=new T.Mesh(new T.CircleGeometry(1.045,64),new T.MeshBasicMaterial({color:'#16324a',fog:false})),b=new T.Mesh(new T.CircleGeometry(1,64),new T.MeshBasicMaterial({color:'#fff',fog:false})),c=new T.Mesh(new T.CircleGeometry(.66,64),new T.MeshBasicMaterial({color:'#fffaf0',fog:false,transparent:true,opacity:.6}));[a,b,c].forEach((m,i)=>{m.position.z=i*.004});g.add(a,b,c);g.b=b;return g})();
@@ -75,7 +75,7 @@ const ve=(g,i)=>{const id=CLUBS[i]&&Q[CLUBS[i].id].kind===g?CLUBS[i].id:sel;sel=
  ense=id=>{sel=id;if(id!=='PT')dis=vuela(id);k.eqShow(Q[id].kind,ci(id))};
 /* los datos de la bolsa se van calculando en los ratos libres, para que la pestaña abra al momento */
 const prep=()=>{const id=enB().find(i=>!DT[i+E.modelo(i)]);if(id&&k.GE()){datos(id,E.modelo(id));setTimeout(prep,40)}};
-function abre(t='bolsa'){setTimeout(prep,900);if(t!==tab)ed=0;tab=t;if(!Q[sel]||t==='palos'&&!cfg.eqb.includes(sel))sel='DR';if(!cfg.eqb.includes(sel)&&t==='palos')sel=enB()[0];if(t==='bolsa'&&!ed&&!cfg.eqb.includes(sel))sel=enB()[0];if(sel!=='PT')dis=vuela(sel);t==='ropa'?k.eqShow('ropa'):ense(sel)}
+function abre(t='bolsa'){setTimeout(prep,900);if(t!==tab){ed=0;E.roAbre()}tab=t;if(!Q[sel]||t==='palos'&&!cfg.eqb.includes(sel))sel='DR';if(!cfg.eqb.includes(sel)&&t==='palos')sel=enB()[0];if(t==='bolsa'&&!ed&&!cfg.eqb.includes(sel))sel=enB()[0];if(sel!=='PT')dis=vuela(sel);t==='ropa'?k.eqShow('ropa'):ense(sel)}
 function cierra(){E.zonas();if(B3)B3.ve(false);k.head.visible=k.shaft.visible=true}
 const clin=()=>tone(520,780,.07,.14,'triangle'),no=()=>tone(220,150,.12,.16,'square');
 /* cambiar de modelo cambia las físicas, así que se vuelve a montar lo que toque */
@@ -89,6 +89,7 @@ R.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  else if(d.d){const l=enB();tock();ense(l[(l.indexOf(sel)+ +d.d+l.length)%l.length])}
  else if(d.p){tock();ense(d.p)}else if(d.q)mete(d.q)
  else if(d.m){pone(sel,d.m);clin();ense(sel);save()}else if(d.s){tock();solo=+d.s;ui()}
+ else if(d.rm||d.rc||d.rp){if(E.roToca(d)){clin();k.eqShow('ropa');save()}}
  else if(d.w){cfg.ch[d.w]=/^[zptg]$/.test(d.w)?+d.v:d.v;clin();k.eqShow('ropa');save()}
  else if(d.x==='b'){tock();wipe(k.eqClose)}
  else if(d.x==='s'){cfg.eqb=[...SERIE];E.zonas();clin();if(!cfg.eqb.includes(sel))sel='DR';ense(sel);save()}

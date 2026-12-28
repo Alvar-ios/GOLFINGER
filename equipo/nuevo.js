@@ -105,4 +105,4 @@ const asegura=id=>{if(MOD[id])return;const q=Q[id],n=modelo(id);cabeza(id,P[q.ki
  TRES=['ring','finger','feet'],listo_=()=>TRES.map(baja).every(o=>o.ok);listo_();
 const E=window.EQN={on:()=>!!act,listo:listo_,pon,quita,get eq(){return firma()},monta,asegura,viste,hole,cortos,cerca,zonas,bolsa,modelo,tecla:n=>{const l=ZC[k.zone()],b=hole();return n?b[Math.min(n-1,b.length-1)]:l.includes(9)?9:l[l.length-1]},
  P,Q,CAT,SERIE,MAX,eqn:eq,ci,neutro:v=>{neu=v?1:0},L,EXT};
-EQNpant(k,E)};
+EQNropa(k,E);EQNpant(k,E)};
