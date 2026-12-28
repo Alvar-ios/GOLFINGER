@@ -60,14 +60,19 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 
 ## Panel de administración
 
-- `/admin/`: contraseña comprobada en el servidor. Pestañas de estadísticas, Rendimiento (FPS y errores del juego) y Capacidad.
-- Pestaña Redes: métricas de cada publicación de Instagram y TikTok, comparadas con la mediana de su red, y jugadores nuevos en las 24 horas siguientes. Se alimenta subiendo los CSV que descargan las redes; se leen de `golf.social` (`supabase/social.sql`). Al subirlos se guardan con `golf_admin_social_put`. Metricool gratis solo admite una marca y la usa PalomApp.
-- Pestaña Jugadores: horas, ritmo por golpe, país, dispositivo y señales de bot (`senales()` en `admin/index.html`). SQL en `supabase/panel_jugadores.sql`: tabla `golf.geo` (desde el 25 de diciembre, sin IP, 180 días), que rellena un disparador en `golf.players`.
+- `/admin/` (`admin/index.html`, un solo archivo, sin librerías): contraseña comprobada en el servidor. Rehecho el 28 de diciembre. Secciones: Resumen, Jugadores, Journey, Campos, Partidas y grupos, Rendimiento, Redes y Sistema. Oscuro por defecto, con botón para pasar a claro.
+- Todo lo que se ve se puede pulsar: `ind` (indicador), `hoja` (ficha de detalle), `cols`, `lineas`, `rosca`, `hbs` y `embudo` (gráficos). Un indicador nuevo sin ficha propia lleva al menos `q`, que explica qué mide.
+- Comprobaciones: `revisa()` busca los fallos gordos de cada sección con umbrales escritos en cada una; pintan el punto del menú y «Qué mirar hoy».
+- Datos: `golf_panel`, `golf_panel_ux`, `golf_panel_sis` y `golf_panel_jug` (SQL en `supabase/panel_v2.sql`), y `golf_admin_social` para Redes. Una vuelta de 18 cuenta una vez (`golf.vueltas_v`), los hoyos de partidas cuentan (`golf.hoyos_v`) y todo va en hora de Madrid.
+- Qué es cada cosa: «Jugadores», nombres que han terminado un hoyo. «Sesiones», veces que se juega un rato. «Visitas», veces que se abre la web, con o sin nombre (tabla `golf.visitas`, sin IP ni nombre, 90 días; las manda `VIS` en `index.html`, no en la app de iPhone).
+- País por la conexión y dispositivo por `EQU` en el juego (`x-client-info: gf;dispositivo;zona horaria`). La zona horaria sirve para comprobar el país. Antes del 28 de diciembre los iPad salían como Mac.
+- Jugadores, siempre por última conexión salvo que se elija otro orden. Señales de bot en `senales()`.
+- Redes: Instagram se lee solo cada 6 horas con una clave que se pega en el panel (función `golf-redes`, SQL en `supabase/redes_auto.sql`; la clave vive en `golf.conf` y no se puede volver a leer). TikTok, a mano o con CSV. Las filas con `tipo='cuenta'` son la foto diaria de la cuenta, no publicaciones. Metricool gratis solo admite una marca y la usa PalomApp.
 
 ## Código
 
 - El juego está en `index.html` (≈1 MB: físicas y fuentes); sin compilación y three.js desde jsDelivr. Los hoyos van en teselas (`campos/cn`, `campos/pe`, `campos/va`, `campos/cc`) que se bajan al jugarlas; la música en `musica/` y los golpes en `sonidos/`. Si se regenera una tesela, subir el `?v=` de `bajaTile`.
-- Los cambios grandes se hacen con parches en `tools/patches/` (del 117 al 129: peso y rendimiento, anti-reinicio, repeticiones con cámaras, portada, equipo nuevo, reiniciar la vuelta, tipos de golpe y novedades).
+- Los cambios grandes se hacen con parches en `tools/patches/` (del 117 al 130: peso y rendimiento, anti-reinicio, repeticiones con cámaras, portada, equipo nuevo, reiniciar la vuelta, tipos de golpe, novedades y visitas para el panel).
 - `<script id="phys">` define `Golf` (físicas, ejecutable en Node). El swing se interpreta en `cross` y `hit`.
 - El HUD es HTML superpuesto al canvas 3D.
 - Documentación: `docs/FISICAS.md`, `docs/CAMPOS.md`, `docs/COLABORACION.md`, `tools/README.md`.
