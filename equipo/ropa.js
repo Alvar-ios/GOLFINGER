@@ -1,4 +1,4 @@
-/* Ropa de las marcas: tres conjuntos de RING, FingerMade y Feetleist. Solo con el interruptor «eq». La llama nuevo.js con EQNropa(k,E).
+/* Ropa de las marcas: tres conjuntos de RING, FingerMade y Feetleist. La llama nuevo.js con EQNropa(k,E).
    Cada prenda se lleva por separado: cfg.eqr={c,t,p,g,z} con «marca y número de conjunto» (ring0…feet2); lo que falta, la ropa lisa de siempre (cfg.ch) */
 window.EQNropa=(k,E)=>{
 const {T,V,cfg,tex,toon,part,hull,LX,shade,lum}=k,PR=['c','t','p','g','z'],INK='#16324a';

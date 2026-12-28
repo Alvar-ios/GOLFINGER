@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf8><body style="margin:0"><canvas id=c width=1140 height=600></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d'),NV='#16324a',W=1140,H=600;
+const im=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u});
+(async()=>{const[r,f,t,lr,lf,lt]=await Promise.all(['../f4_b/0002.webp','../fz_c/0018.webp','../gt_b/0074.webp','../ring.png','../finger.png','../feet.png'].map(im));
+const tin=(q,col)=>{const a=document.createElement('canvas');a.width=q.width;a.height=q.height;const y=a.getContext('2d');y.drawImage(q,0,0);y.globalCompositeOperation='source-in';y.fillStyle=col;y.fillRect(0,0,a.width,a.height);return a};
+const K=46,P=[[-60,W/3+K/2],[W/3+K/2,2*W/3+K/2],[2*W/3+K/2,W+80]];
+const pan=(i,f)=>{x.save();x.beginPath();x.moveTo(P[i][0],0);x.lineTo(P[i][1],0);x.lineTo(P[i][1]-K,H);x.lineTo(P[i][0]-K,H);x.closePath();x.clip();f();x.restore()};
+const rayos=(X,Y,a,b,n=14)=>{x.fillStyle=a;x.fillRect(0,0,W,H);x.save();x.translate(X,Y);x.fillStyle=b;for(let i=0;i<n;i++){x.rotate(Math.PI*2/n);x.beginPath();x.moveTo(0,0);x.lineTo(-Math.tan(Math.PI/n/2)*900,-900);x.lineTo(Math.tan(Math.PI/n/2)*900,-900);x.fill()}x.restore()};
+const glow=(X,Y,r,cc)=>{const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,cc);g.addColorStop(1,cc.replace(/[\d.]+\)$/,'0)'));x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r)};
+const palo=(q,X,Y,z,rot)=>{x.save();x.translate(X,Y);x.rotate(rot);x.shadowColor='rgba(8,18,34,.42)';x.shadowBlur=26;x.shadowOffsetY=16;x.drawImage(q,-z/2,-z/2,z,z);x.restore()};
+const lg=(q,col,X,Y,w,mh=74)=>{let h=w*q.height/q.width;if(h>mh){w*=mh/h;h=mh}x.drawImage(tin(q,col),X-w/2,Y-h/2,w,h)};
+const Y=226,L=498,xs=[186,570,954];
+pan(0,()=>{rayos(xs[0],Y,'#ff8a3c','#ffa054');palo(r,xs[0]-6,Y,410,-.04);lg(lr,NV,xs[0]-14,L,262)});
+pan(1,()=>{x.fillStyle='#0a1a36';x.fillRect(0,0,W,H);glow(xs[1],Y,330,'rgba(43,145,255,.75)');palo(f,xs[1]-4,Y,410,.02);lg(lf,'#fff',xs[1]-10,L,276,86)});
+pan(2,()=>{rayos(xs[2],Y,'#f4eddc','#fbf6ea');palo(t,xs[2]-2,Y,410,-.02);lg(lt,'#17181b',xs[2]-8,L,286,78)});
+x.strokeStyle='#fffdf6';x.lineWidth=11;for(const i of[0,1]){x.beginPath();x.moveTo(P[i][1],-10);x.lineTo(P[i][1]-K,H+10);x.stroke()}
+window.ok=1})();
+</script>

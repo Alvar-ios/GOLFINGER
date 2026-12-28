@@ -52,9 +52,9 @@ Cada familia tiene variantes que cambian los parámetros del palo:
 
 Variantes: maderas `max / std / low`, hierros `pd / cav / blade`, wedges `rust / chrome`, putters `blade / mallet`. `Golf.equip(kind, variante)` recalcula carry, ángulo, spin y `vmax` de todos los palos de esa familia.
 
-#### Equipo por marcas (28 dic, en modo pruebas con `pru('eq')`)
+#### Equipo por marcas (publicado el 28 dic, `PRU_OK.eq`)
 
-RING es la fácil, FingerMade la media y Feetleist la pro. Los números están en `equipo/nuevo.js` y se suman a `Golf.GEAR` solo si el interruptor está puesto. Para hacerlo hay cinco ajustes nuevos, neutros en los palos de siempre:
+RING es la fácil, FingerMade la media y Feetleist la pro. Los números están en `equipo/nuevo.js` y se suman a `Golf.GEAR` cuando termina de bajar el equipo. Para hacerlo hay cinco ajustes nuevos, neutros en los palos de siempre:
 
 - `sc`: spin de menos en los hierros cortos. Sube con el loft: nada en el 5, todo en el 9.
 - `top`: vueltas a partir de las que se frena el spin de los wedges, en `short`. Solo queda una quinta parte de lo que pase de ahí, así que toca los golpes enteros y no los cortos.
@@ -76,7 +76,7 @@ A igual distancia, el híbrido sube más y sale mejor del rough y el hierro larg
 
 **Fitting** (`analiza` en `equipo/pantalla.js`). Guarda el gesto de cada bola (camino, contacto, ritmo, altura), no el resultado. Con once bolas largas mide cuánto varía el jugador, lo mezcla con un jugador medio, y repite 130 golpes por modelo en las físicas del juego. `AJ` y `NI` corrigen el resultado para que diga lo mismo que las vueltas simuladas (`tools/balance/calfit.js`): RING a quien más falla, Feetleist a quien repite el gesto. Si se cambia el balance de un palo hay que volver a pasar `calfit.js`.
 
-#### Tipos de golpe (28 dic, en modo pruebas con `pru('tg')`)
+#### Tipos de golpe (publicado el 28 dic, `PRU_OK.tg`)
 
 La barra entera deja de ser siempre el golpe entero: la subida se multiplica por `tgK()` antes de llegar a `Golf.short`.
 

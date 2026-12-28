@@ -1,4 +1,4 @@
-/* Pantalla de Equipo nueva (Palos, Bolsa, Fitting y Ropa) y el fitting. Solo con el interruptor «eq» del modo pruebas; nuevo.js la llama con EQNpant(k,E) */
+/* Pantalla de Equipo nueva (Palos, Bolsa, Fitting y Ropa) y el fitting. nuevo.js la llama con EQNpant(k,E) */
 window.EQNpant=(k,E)=>{
 const {T,V,Golf,CLUBS,MOD,cfg,LX,$,num,D,U,save,tock,tone,wipe,box,unbox,toast,S,stage,tex}=k,{P,Q,CAT,SERIE,MAX,eqn,ci}=E,
  MA={ring:{n:'RING',l:['Fácil','Easy'],c:'#ff8a3c',r:['#ffd9a8','#fff0d8'],e:1},finger:{n:'FingerMade',l:['Medio','Medium'],c:'#2b8fe0',r:['#bfe4fb','#eaf7ff'],e:2},feet:{n:'Feetleist',l:['Pro','Pro'],c:'#d3262f',r:['#f3c3bd','#fdeae6'],e:3}},

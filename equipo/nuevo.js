@@ -1,4 +1,4 @@
-/* Equipo nuevo: RING (fácil), FingerMade (medio) y Feetleist (pro), y bolsa de hasta 14 palos. Solo se baja y se usa con el interruptor «eq» del modo pruebas.
+/* Equipo nuevo: RING (fácil), FingerMade (medio) y Feetleist (pro), y bolsa de hasta 14 palos. Publicado para todos en la web; en la app de iPhone, apagado (PRU_OK.eq).
    index.html le pasa sus piezas con EQNinit(k) y desde ahí usa window.EQN. La pantalla y el fitting están en pantalla.js. Los modelos y dibujos van por marca: {ring,finger,feet}.bin y .webp
    (salen de equipo/arma.py, fuera del repo). Los números de cada palo están explicados en docs/FISICAS.md */
 window.EQNinit=k=>{
@@ -102,7 +102,8 @@ function cabeza(id,marca,n,{loft,kx=1,ky=1,kz=1,num=0}={}){const o=L[marca],e=o.
 /* monta los palos de la bolsa y los de siempre; el resto, solo cuando hace falta enseñarlo */
 const asegura=id=>{if(MOD[id])return;const q=Q[id],n=modelo(id);cabeza(id,P[q.kind][n].marca,(n==='b420'?'420':n)+q.mod[0],q.mod[1]);MOD[id].g.visible=false;k.head.add(MOD[id].g)},
  monta=F=>{for(const f of F)for(const id of FAM[f])if(BASE.includes(id)||cfg.eqb.includes(id)||id===E.vista)asegura(id);return[]},
- TRES=['ring','finger','feet'],listo_=()=>TRES.map(baja).every(o=>o.ok);listo_();
+ /* para jugar basta con las marcas que lleva cada uno; listo(1): las tres, para entrar en Equipo */
+ TRES=['ring','finger','feet'],mias=()=>[...new Set([...Object.keys(P).map(f=>P[f][eq[f]].marca),...Object.entries(cfg.eqm).map(([i,m])=>Q[i]&&P[Q[i].kind][m]&&P[Q[i].kind][m].marca)])].filter(Boolean),listo_=t=>(t?TRES:mias()).map(baja).every(o=>o.ok);listo_();
 const E=window.EQN={on:()=>!!act,listo:listo_,pon,quita,get eq(){return firma()},monta,asegura,viste,hole,cortos,cerca,zonas,bolsa,modelo,tecla:n=>{const l=ZC[k.zone()],b=hole();return n?b[Math.min(n-1,b.length-1)]:l.includes(9)?9:l[l.length-1]},
  P,Q,CAT,SERIE,MAX,eqn:eq,ci,neutro:v=>{neu=v?1:0},L,EXT};
 EQNropa(k,E);EQNpant(k,E)};
