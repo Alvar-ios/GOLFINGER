@@ -96,7 +96,7 @@ R.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  else if(d.ff){tock();ftA=ftA===d.ff?'':d.ff;ui()}
  else if(d.rg){tock();E.roGrupo(d.rg);ui()}
  else if(d.rm||d.rc||d.rp){if(E.roToca(d)){clin();k.eqShow('ropa');save()}}
- else if(d.w){cfg.ch[d.w]=/^[zptg]$/.test(d.w)?+d.v:d.v;clin();k.eqShow('ropa');save()}
+ else if(d.w){k.chPon(d.w,d.v);clin();k.eqShow('ropa');save()}
  else if(d.x==='b'){tock();wipe(k.eqClose)}
  else if(d.x==='s'){cfg.eqb=[...SERIE];E.zonas();clin();if(!cfg.eqb.includes(sel))sel='DR';ense(sel);save()}
  else if(d.x==='e'){tock();ed=ed?0:1;abre('bolsa')}else if(d.x==='v'){tock();abre('palos')}
