@@ -12,9 +12,8 @@ def rueda(cx,cy,R1,R2,n):
 I={}
 # ajustes: un engranaje con una bola de golf en el centro
 I['ajustes']=svg(f'<path d="{rueda(16,16,10.6,14.2,8)}" fill="{Y}"/><circle cx="16" cy="16" r="5.9" fill="{W}"/>'+hoy((14.2,14.4,1),(17.6,14,1),(16,17.2,1),(18.8,17,1),(13.6,18,1)))
-# pausa: dos tees clavados
-tee=lambda x:f'<path d="M{x-5.3} 4.500h10.600c0 3.300-2.300 4-2.300 6.500v11.500l-3 5.500-3-5.500V11c0-2.500-2.300-3.200-2.300-6.500z" fill="{R}"/><path d="M{x-.6} 11.500v8" stroke="{W}" stroke-width="1.900"/>'
-I['pausa']=svg(tee(9.2)+tee(22.8))
+# pausa: dos barras (los tees no gustaron: se reconocían peor)
+I['pausa']=svg(''.join(f'<rect x="{x}" y="4.5" width="7" height="23" rx="3.2" fill="{Y}"/>' for x in(6.5,18.5)))
 # clasificación: la copa lleva la bola dentro
 I['copa']=svg(f'<circle cx="16" cy="7.600" r="5" fill="{W}"/>'+hoy((14.4,6.2,.9),(17.6,5.8,.9))+f'<path d="M9 10.500H4.600c0 5 2 7.800 5.600 8.200M23 10.500h4.400c0 5-2 7.800-5.600 8.200"/><path d="M8.600 10h14.800v4.500c0 5-3 8-7.400 8s-7.400-3-7.400-8z" fill="{Y}"/><path d="M12.200 13.500v2.200" stroke="{W}" stroke-width="2"/><path d="M16 22.500v3M10.500 28.500c0-2 1.500-3 3-3h5c1.500 0 3 1 3 3z" fill="{Y}"/>')
 # compartir: avión hecho con una tarjeta, con la estela de puntos de la bola
@@ -51,7 +50,7 @@ O='#0c0b10'
 I['copaN']=svg(f'<circle cx="16" cy="7.400" r="4.600" fill="{W}"/>'+hoy((14.4,6.2,.9),(17.6,5.8,.9))+f'<path d="M9.500 11.200H4.600c0 4.600 2 7 5.600 7.400M22.500 11.200h4.900c0 4.600-2 7-5.600 7.400" stroke="{Y}" stroke-width="2.500"/><path d="M8 10.200h16v4.300c0 5-3.200 8-8 8s-8-3-8-8z" fill="{Y}"/><path d="M12 13.500v2.600" stroke="{W}" stroke-width="2.200"/><path d="M16 22v4M11.500 28h9" stroke="{Y}" stroke-width="3.200"/>').replace(N,O)
 I['comparteN']=svg(f'<path d="M30 2.500 2 13.200l9.800 4.300z" fill="{W}"/><path d="M30 2.500 12.600 18l10.400 7z" fill="{C}"/><path d="M12 18.300v8l4.600-5.300" fill="{L}"/><path d="M3.500 28h.01M7.700 23.800h.01" stroke="{R}" stroke-width="3.200"/>').replace(N,O)
 if __name__=='__main__':
-    import json;json.dump(I,open('/home/claude/golf/iconos/iconos.json','w'));
+    import json;
     from playwright.sync_api import sync_playwright
     h='<body style="margin:0;background:#8fd8f5;font:700 13px sans-serif;color:#16324a"><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:16px">'+''.join(f'<div style="text-align:center"><div style="display:flex;align-items:center;justify-content:center;gap:12px;background:#fffdf6;border:3px solid #16324a;border-radius:16px;padding:10px"><span style="width:92px">{v}</span><span style="width:28px">{v}</span></div>{k}</div>' for k,v in I.items())+'</div>'
     with sync_playwright() as p:
