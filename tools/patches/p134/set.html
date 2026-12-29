@@ -1,0 +1,35 @@
+<div id="set">
+<div id="pzI" class="pill" role="dialog" aria-label="Pausa"><h2 class="big">Pausa</h2>
+  <button type="button" id="ok" class="pill big">Seguir</button>
+  <button type="button" id="reiB" class="pill" hidden></button>
+  <button type="button" id="stB" class="pill"><svg width="24" height="24"></svg><span>Ajustes</span></button>
+  <button type="button" id="home" class="pill"><svg width="24" height="24"></svg><span>Salir al menú</span></button>
+  <div class="grp"><div class="rw"><span><svg id="pzM" width="24" height="24"></svg>Música</span><button type="button" class="tgl" data-k="mus" role="switch" aria-label="Música"></button></div><div class="rw"><span><svg id="pzE" width="24" height="24"></svg>Efectos</span><button type="button" class="tgl" data-k="snd" role="switch" aria-label="Efectos"></button></div></div>
+</div>
+<form id="sF"><header class="hdr"><button type="button" id="stX" class="pill ic" aria-label="Volver">@@BACK@@</button><h2 class="out">Ajustes</h2></header>
+<div class="pill sP">
+  <div class="grp">
+    <div class="rw"><span>Swing</span><div class="seg" data-k="assist"><button type="button" value="mid">Normal</button><button type="button" value="real">Real</button></div></div>
+    <div class="rw"><span>Jugador</span><div class="seg" data-k="hand"><button type="button" value="1">Diestro</button><button type="button" value="-1">Zurdo</button></div></div>
+    <div class="rw"><span>Distancias</span><div class="seg" data-k="unit"><button type="button" value="m">Metros</button><button type="button" value="yd">Yardas</button></div></div>
+    <div class="rw"><span>Idioma</span><div class="seg" data-k="lang"><button type="button" value="en">English</button><button type="button" value="es">Español</button></div></div>
+  </div>
+  <div class="grp">
+    <div class="rw"><span>Efectos</span><button type="button" class="tgl" data-k="snd" role="switch" aria-label="Efectos"></button></div>
+    <div class="rw"><span>Música</span><button type="button" class="tgl" data-k="mus" role="switch" aria-label="Música"></button></div>
+    <div class="rw" id="sgR"><span>Canción</span><button type="button" class="song" id="mSet"></button></div>
+  </div>
+  <div class="grp"><details id="sMas"><summary>Más ajustes</summary>
+    <div class="rw"><span>Medidor</span><div class="seg" data-k="mtr"><button type="button" value="0">Clásico</button><button type="button" value="1">Con puntos</button></div></div>
+    <div class="rw"><span>Datos en pantalla</span><div class="seg" data-k="hud"><button type="button" value="0">Pocos</button><button type="button" value="1">Todos</button></div></div>
+    <div class="rw"><span>Cámara</span><div class="seg t3" data-k="fix"><button type="button" value="0">Sigue la bola</button><button type="button" value="1">Fija en ti</button></div></div>
+    <div class="rw"><span>Impacto</span><div class="seg t3" data-k="juice"><button type="button" value="0">Ninguno</button><button type="button" value="1">Normal</button><button type="button" value="1.8">A tope</button></div></div>
+    <div class="rw"><span>Guía del suelo</span><button type="button" class="tgl" data-k="guide" role="switch" aria-label="Guía del suelo"></button></div>
+    <label class="sl">Movimiento del palo<input id="sGain" type="range" min="0.6" max="1.8" step="0.05"><small>Cuánto se mueve el palo para lo que mueves tú.</small></label>
+    <label class="sl">Velocidad para golpe completo<input id="sFull" type="range" min="0.5" max="1.6" step="0.05"><small>Más alto pide un barrido más rápido. En el juego corto se adapta solo a tu ritmo.</small></label>
+    <p id="keys">Teclado: 1 a 9 o rueda para cambiar de palo, A apuntar, flechas arriba y abajo para la posición de la bola, R bola nueva, M mapa o mover la bola, T guía del suelo, Esc suelta el ratón.</p>
+  </details></div>
+  <div class="sB"><button type="button" id="bIns" class="pill an" hidden><svg width="24" height="24"></svg><span>Instalar en tu móvil</span></button><button type="button" class="pill an" id="rInv"><svg width="24" height="24"></svg><span>Invitar a un amigo</span></button>@@IG@@@@TT@@</div>
+  <p id="cred">Hoyos 10 a 18: relieve y contornos a partir de MDT05 y PNOA, CC BY 4.0 scne.es. Música: Tiger on the Woods (crashed) y Nokie Golf Song.</p>
+  <p id="leg"><button type="button" class="lnk" data-w="privacidad">Privacidad</button><button type="button" class="lnk" data-w="soporte">Ayuda y contacto</button><button type="button" class="lnk" data-w="reglas">Reglas de los retos</button></p>
+</div></form></div>
