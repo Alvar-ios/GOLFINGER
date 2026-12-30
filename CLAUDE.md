@@ -51,6 +51,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
   - En el campo: la posición de la bola se enseña con el botón de los dos pies (`#posB`) y queda como la dejes (`cfg.bpos`). En las vueltas, la ficha del hoyo ya no enseña las barras (se eligen al preparar la salida) y pone los metros junto al par. La última tarjeta está en el perfil.
 - Tabla de The Challenge con vista semanal (lunes a domingo) e histórica.
 
+- Putts de los vídeos (30 dic, parche 138): `golfinger.vercel.app/putt` abre el juego con la bola donde la dejó un jugador de verdad, para que la acabe quien ve el vídeo. Tantos intentos como quiera y no cuenta para nada (va como el evento, `RND.ev.pt`). Los putts están en `PTS` (`tools/patches/p138/putt.js`); uno nuevo es otra línea y otra carpeta como `putt/`.
 - Enlace a un hoyo: `golfinger.vercel.app/?h=18` (del 1 al 18, Centro Nacional; del 101 al 118, Pedreña) abre el juego con ese hoyo listo.
 - Bienvenida (`bienve`): la primera vez sale una ventana para entrar solo con un nombre, sin correo, o jugar sin él (`cfg.bien`). Si se llega con un enlace, no sale.
 - La cuenta no se pierde (29 dic, parche 131): además del navegador (`cfg.me`), el código va en una cookie que pone el servidor (`api/yo.js`, función de Vercel; `YO` en el juego). Safari borra lo guardado a los 7 días sin jugar y el icono de inicio arranca vacío, pero copia las cookies. `#yo=CÓDIGO` trae la cuenta de otro navegador: lo lleva la dirección solo mientras se ven los pasos de Instalar, y es el enlace de «Pasar a otro móvil» del perfil. En ventanas privadas avisa (`PRV`). Al cambiar de dominio, las cuentas no pasan solas: habrá que llevarlas con `#yo=`.
@@ -86,7 +87,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 ## Código
 
 - El juego está en `index.html` (≈1 MB: físicas y fuentes); sin compilación y three.js desde jsDelivr. Los hoyos van en teselas (`campos/cn`, `campos/pe`, `campos/va`, `campos/cc`) que se bajan al jugarlas; la música en `musica/` y los golpes en `sonidos/`. Si se regenera una tesela, subir el `?v=` de `bajaTile`.
-- Los cambios grandes se hacen con parches en `tools/patches/` (del 117 al 137: peso y rendimiento, anti-reinicio, repeticiones con cámaras, portada, equipo nuevo, reiniciar la vuelta, tipos de golpe, novedades, visitas para el panel y cuenta que no se pierde).
+- Los cambios grandes se hacen con parches en `tools/patches/` (del 117 al 138: peso y rendimiento, anti-reinicio, repeticiones con cámaras, portada, equipo nuevo, reiniciar la vuelta, tipos de golpe, novedades, visitas para el panel y cuenta que no se pierde).
 - `<script id="phys">` define `Golf` (físicas, ejecutable en Node). El swing se interpreta en `cross` y `hit`.
 - El HUD es HTML superpuesto al canvas 3D.
 - Documentación: `docs/FISICAS.md`, `docs/CAMPOS.md`, `docs/COLABORACION.md`, `tools/README.md`.

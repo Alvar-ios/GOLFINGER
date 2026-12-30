@@ -2475,7 +2475,7 @@ function setSpot(x,f,plug){bpos_=0;blow();const D=Math.hypot(P.c[0]-x,P.c[1]-f);
  setClub(c)}
 function holeNext(){const was=b,o=res.out,q=res.at;kCam0=kCam;calmClub();S.dx=0;back=0;doneT=0;sunk=0;b=null;body.remove('fly','sw');
  const after=(all,fn)=>{if(!MT){fn();return}S.ph='rp';body.add('rp0');Promise.race([wP_||watch(),new Promise(y=>setTimeout(y,900))]).then(()=>{body.remove('rp0');if(S.ph==='rp')replay(all,fn)})};
- if(was.mode==='hole'){RD.in=1;sendLive(1);after(1,endHole);return}
+ if(was.mode==='hole'){RD.in=1;sendLive(1);after(1,endHole);return}if(RND.ev&&RND.ev.pt){ptOtra();return}
  if(RND.ev&&RND.ev.k!=null&&!o){const d=Math.hypot(q[0]-P.c[0],q[1]-P.c[1]);if(d<.7){RD.n++;RD.h.push({c:club().name,k:'green',to:'Dentro',d});RD.in=1;endHole();toast(LX('Dada','Gimme'),LX('Con el sand y a un palmo: un golpe más y a otra cosa.','Sand wedge from a foot away: one more stroke and move on.'),3200);return}}
  let t=[q[0],q[1]];if(o==='water'){b=was;const d=dropAt();b=null;t=[d.x,d.f]}else if(o==='ob')t=[P.x,P.f];
  S.ph='addr';setSpot(t[0],t[1],o?0:res.plug);if(MT){sendLive();after(0,()=>{kCam=kCam0=0;back=1;toAim();kAim=1;show2();mulUI()})}else{toAim();show2()}}
@@ -2737,7 +2737,7 @@ function ponCur(q){cfg.cur=q;if(q.imp||q.xr){if(!cfg.keep)cfg.keep={tee:cfg.tee,
  return RH()[RND.sc.length]}
 /* empezar una vuelta que ya está a medias es seguirla */
 const sigue=(c,imp,xr)=>{if(pruOn())return 0;const q=pendDe(c,imp,xr);if(!q)return 0;const h=ponCur(q);setTimeout(()=>toast(LX('Sigues tu vuelta','Back to your round'),LX('Donde la dejaste','Right where you left it'),2600),900);return h};
-const again=()=>{if(RND.ev){if(lastH())evGo();else go(RH()[RND.sc.length]);return}if(RND.xr&&lastH()){retoGo();return}if(MT&&(!RND.all||lastH())){const g=MT.group;cpOpen(g?'g':'d',g&&g.code);return}if(!RND.all){go(HN);return}if(!lastH())go(HN+1);else{RND.sc=[];RND.st=[];go(RH()[0])}};
+const again=()=>{if(RND.ev&&RND.ev.pt){ptHoyo();return}if(RND.ev){if(lastH())evGo();else go(RH()[RND.sc.length]);return}if(RND.xr&&lastH()){retoGo();return}if(MT&&(!RND.all||lastH())){const g=MT.group;cpOpen(g?'g':'d',g&&g.code);return}if(!RND.all){go(HN);return}if(!lastH())go(HN+1);else{RND.sc=[];RND.st=[];go(RH()[0])}};
 const bests=()=>{if(S.ph==='menu')pgN===3?c5():pgN===4&&c4()};
 $('iT').onclick=e=>{const q=e.target.closest('button');if(!q||MT||RND.imp||RND.xr||RND.ev||midGet())return;tock();cfg.tee=q.dataset.t;save();teeUI();atTee();S.ph='intro';body.remove('aim')};
 $('iG').onclick=()=>{tock();wipe(teeOff)};$('iB').onclick=()=>{tock();const g=MT&&MT.group,d=!!MT;wipe(()=>{if(d)cpOpen(g?'g':'d',g&&g.code);else{menu();page(3)}})};$('eTj').onclick=()=>{tock();openCard(1)};$('eM').onclick=()=>{tock();wipe(()=>{menu();page(1)})};$('eA').onclick=()=>{tock();again()};
@@ -3104,9 +3104,9 @@ $('cmp').onclick=async e=>{const q=e.target.closest('button');if(!q)return;const
 $('bCo').onclick=()=>{tock();cpOpen(CP.tab==='d'?'d':'g')};$('meB').onclick=()=>{tock();if(!ME()){cpOpen('y');return}cpOpen('y')};
 function meHat(){const el=$('meI'),h=myTag&&HATS.get(myTag);el.classList.remove('h-g','h-s','h-b','h-r','h-e');el.classList.toggle('gz',!!h);if(h)el.classList.add('h-'+h)}
 function meUI(o){if(o&&o.tag)myTag=o.tag;meHat();const n=(cfg.me&&cfg.me.name)||o&&o.name;$('meI').textContent=n?n.trim()[0].toUpperCase():'?';$('meH').innerHTML=!ME()?'Entrar':o&&o.hcp!=null?'<i>Hcp</i><b>'+String(o.hcp).replace('.',',').replace('-','−')+'</b>':'Perfil';const q=o&&(o.req!=null?o.req:o.requests&&o.requests.length);$('meR').hidden=!q;$('meR').textContent=q||''}
-async function meLoad(){meUI(null);if(!ME())return;try{const o=await api('me',{p_code:ME()});cfg.me={...cfg.me,name:o.name};meUI(o)}catch(e){}}$('eRt').onclick=$('tjR').onclick=()=>{tock();challenge()};
+async function meLoad(){meUI(null);if(!ME())return;try{const o=await api('me',{p_code:ME()});cfg.me={...cfg.me,name:o.name};meUI(o)}catch(e){}}$('eRt').onclick=$('tjR').onclick=()=>{tock();if(RND.ev&&RND.ev.pt){ptReta();return}challenge()};
 /* ---------- Enlaces: ?d= partida, ?g= grupo ---------- */
-async function openLink(){const q=new URLSearchParams(location.search);if(!ME()&&(q.has('d')||q.has('g')||q.has('f')))await yoL();const d=q.get('d'),g=q.get('g'),f=q.get('f'),h=+q.get('h');
+async function openLink(){const q=new URLSearchParams(location.search);if(q.has('putt')){const n=+q.get('putt')||1;try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>ptGo(n),0);return}if(!ME()&&(q.has('d')||q.has('g')||q.has('f')))await yoL();const d=q.get('d'),g=q.get('g'),f=q.get('f'),h=+q.get('h');
  if((h>0&&h<119||h>300&&h<319)&&HOLES[h]){try{history.replaceState(null,'',location.pathname)}catch(e){}box(`<h2 class="big">Hoyo ${hn(h)}</h2><p>${PN_[CAMP(h)]}, par ${HOLES[h].par}. ${cfg.lang==='es'?'¿En cuántos golpes lo haces?':'How many shots do you need?'}</p><div class="cta"><button class="pill x">Ahora no</button><button class="pill big go">Jugar</button></div>`,z=>{z.querySelector('.x').onclick=()=>{tock();unbox()};z.querySelector('.go').onclick=()=>{tock();unbox();cfg.campo=CAMP(h);if(h>100&&cfg.tee==='negras')cfg.tee='blancas';RND.imp=0;RND.xr=0;RND.all=0;RND.c='x';RND.sc=[];RND.st=[];RND.pre=0;go(h)}});return}
  if(!d&&!g&&!f)return;
  if(f){try{history.replaceState(null,'',location.pathname)}catch(e){}const ask=async()=>{busy(1);try{const o=await api('friend_ask',{p_code:ME(),p_tag:f});busy(0);
@@ -3785,7 +3785,7 @@ async function tvVid(z,v){if(SR.busy||TV)return;const FPS=30;let i=-1,kB=0;z={..
   fin:()=>{TV=null;kMap=0;tvFuera();hBlob.visible=true;Golf.freeze(o.xf);hB_iz.value=o.iz;S.ph=ph;if(v){menu();openCard(1)}else tvCasa(o)}})}
 $('tjV').onclick=()=>tvVuelta();$('eRv').onclick=()=>{tock();tvEste()};
 /* telemetria ligera de rendimiento (anonima) */
-const PFM={h:new Uint16Array(202),n:0,sec:0,long:0,frz:0,mx:0,last:0,sid:Math.random().toString(36).slice(2,10)+Date.now().toString(36),ne:0,seen:{},ver:'1229-1526'};
+const PFM={h:new Uint16Array(202),n:0,sec:0,long:0,frz:0,mx:0,last:0,sid:Math.random().toString(36).slice(2,10)+Date.now().toString(36),ne:0,seen:{},ver:'1230-2344'};
 const pfCampo=()=>{try{return S.ph==='menu'?'m':zone!=='hole'?'r':RND.ev?'e':RND.xr?'x':HN>300?'k':HN>200?'v':HN>100?'p':'n'}catch(e){return'm'}};
 function pfInfo(){let m=0;try{m=Math.round(performance.memory.usedJSHeapSize/1048576)}catch(e){}
  return {dev:matchMedia('(pointer:coarse)').matches?'movil':'pc',os:{iphone:'iOS',ipad:'iOS',android:'Android',windows:'Windows',mac:'macOS',linux:'Linux'}[EQU.d]||'?',br:EQU.b,scr:innerWidth+'x'+innerHeight+'@'+(window.devicePixelRatio||1).toFixed(1).replace('.0',''),ver:PFM.ver,course:pfCampo(),mem:m,sid:PFM.sid}}
@@ -4131,8 +4131,24 @@ const ZH=[0,1,2,3,4,5,6,7,8,9];
 function evNoche(){iceSky(1);hemi.intensity=.26;sun.intensity=.16;HAZE.set('#1b2a58');scene.fog.color.copy(HAZE);cloudM.color.set('#3a4d86');cloudM.emissive.set('#1d2a55');for(const g of[hills,hills2,hills3,hills4])g.children.forEach(m=>m.material.color.set('#1d2c58'));bolaM.emissiveIntensity=1.5;NG.value=1}
 /* de noche, el foco sigue a la bola */
 function evTick(){if(!NG.value)return;const q=b&&b.gnd&&b.gnd.at?b.gnd.at(b.p[0],b.p[2]):[P.x,P.f];NLZ.value.set(q[0],q[1])}
-function endEv(){const e=RND.ev;RND.ev=null;RND.all=0;RND.c='c';RND.sc=[];RND.st=[];Golf.mod({});ZC.hole=eqOn()?EQN.hole():ZH;tbKey='';crU.value=Golf.CRV();cup.pit[0].scale.set(1,1,1);cup.pit[1].scale.set(1,1,1);if(e&&e.o){NG.value=0;bolaM.emissiveIntensity=.35;iceSky(0)}if(cfg.kh){cfg.hand=cfg.kh;cfg.kh=0}body.remove('lockI','ev');restore();save()}
-function evFin(last,e){if(!last)return;const w=RND.evk,t=RND.sc.reduce((a,b)=>a+b,0);cfg.ev=cfg.ev||{};const o=cfg.ev[w],mj=!o||t<o.b;if(mj)cfg.ev[w]={b:t,id:RND.ev.id};suma('ev');tope('evd',new Set(Object.values(cfg.ev).map(q=>q.id)).size);trMira();save();e.textContent=mj?o?LX(`Tu mejor esta semana. Antes, ${o.b}.`,`Your best this week. Before, ${o.b}.`):LX('Tu primera marca de la semana. A ver si la bajas.','Your first score of the week. See if you can beat it.'):LX(`Tu mejor esta semana: ${o.b}.`,`Your best this week: ${o.b}.`);e.hidden=false}
+function endEv(){const e=RND.ev;RND.ev=null;RND.all=0;RND.c='c';RND.sc=[];RND.st=[];Golf.mod({});ZC.hole=eqOn()?EQN.hole():ZH;tbKey='';crU.value=Golf.CRV();cup.pit[0].scale.set(1,1,1);cup.pit[1].scale.set(1,1,1);if(e&&e.o){NG.value=0;bolaM.emissiveIntensity=.35;iceSky(0)}if(cfg.kh){cfg.hand=cfg.kh;cfg.kh=0}body.remove('lockI','ev','pt');restore();save()}
+function evFin(last,e){if(RND.ev.pt){ptFin(e);return}if(!last)return;const w=RND.evk,t=RND.sc.reduce((a,b)=>a+b,0);cfg.ev=cfg.ev||{};const o=cfg.ev[w],mj=!o||t<o.b;if(mj)cfg.ev[w]={b:t,id:RND.ev.id};suma('ev');tope('evd',new Set(Object.values(cfg.ev).map(q=>q.id)).size);trMira();save();e.textContent=mj?o?LX(`Tu mejor esta semana. Antes, ${o.b}.`,`Your best this week. Before, ${o.b}.`):LX('Tu primera marca de la semana. A ver si la bajas.','Your first score of the week. See if you can beat it.'):LX(`Tu mejor esta semana: ${o.b}.`,`Your best this week: ${o.b}.`);e.hidden=false}
+/* ---------- putts de los vídeos ----------
+   golfinger.vercel.app/putt abre el juego con la bola en el mismo sitio donde la dejó un jugador de verdad, para que lo acabe quien ve el vídeo.
+   Tantos intentos como quiera. No cuenta para nada: va como el evento (RND.ev), que ya está fuera de tablas, hándicap y estadísticas.
+   h: hoyo · b: bola · c: bandera · n: el resultado de quien lo tuvo, en metros */
+const PTS={1:{h:17,b:[-28.26,129.77],c:[-27.08,132.21],n:.10}};
+const ptD=d=>cfg.unit==='m'?d<1?Math.max(1,Math.round(d*100))+'\u00a0cm':num(d,1)+'\u00a0m':d<.6?Math.max(1,Math.round(d*39.37))+LX('\u00a0pulgadas','\u00a0inches'):num(d*3.2808,1)+LX('\u00a0pies','\u00a0feet');
+function ptGo(id){if(wiping||GE)return;const q=PTS[id]||PTS[1],k=HOLES[q.h].tile,run=()=>{if(MT)endMatch();if(!cfg.keep)cfg.keep={tee:cfg.tee,assist:cfg.assist,wind:cfg.wind};cfg.tee='amarillas';cfg.assist='mid';cfg.wind=1;OPT.wr=0;apply();
+  CO.e={hs:[q.h],k:'rPT',n:'Putt',l:'Putt'};Object.assign(RND,{imp:0,xr:0,all:1,c:'e',sc:[],st:[],recs:{},rid:uid(),seed:1,pre:1,real:0,ev:{id:'pt',pt:q,i:1,n:['Acaba tú este putt','Finish this putt'],d:['','']},evk:'pt',duel:null});RND.w={v:0,d:0,dv:0,dd:0};
+  body.add('lockI','ev','pt');startHole(q.h);P.c=[...q.c];teeOff();ptBola();toast(LX('Este putt es tuyo','This putt is yours'),LX(`Quien lo tuvo se quedó a ${ptD(q.n)}.`,`Whoever had it left it ${ptD(q.n)} away.`),3600)};
+ if(TL[k])wipe(run);else{busy(1);loadTile(k).then(()=>{busy(0);wipe(run)}).catch(()=>{busy(0);note(LX('No se ha podido cargar el campo','The course could not be loaded'))})}}
+function ptBola(){const q=RND.ev.pt;S.ph='addr';setSpot(q.b[0],q.b[1]);toAim()}
+/* no ha entrado: la bola vuelve a su sitio */
+function ptOtra(){const q=RND.ev.pt,p=res.at||q.b,d=Math.hypot(p[0]-q.c[0],p[1]-q.c[1]);RND.ev.i++;RD={n:0,h:[],rec:[]};ptBola();toast(LX(`Te quedas a ${ptD(d)}`,`${ptD(d)} away`),LX('Otra vez, desde el mismo sitio.','Go again, same spot.'),2600)}
+function ptFin(e){const n=RND.ev.i;$('eN').textContent=LX('¡Dentro!','It’s in!');$('eS').textContent=n===1?LX('A la primera. Eso es tener manos.','First try. That is a golden touch.'):LX(`Al intento ${n}.`,`On attempt ${n}.`);$('eA').textContent=LX('Jugar el hoyo','Play the hole');$('eRt').hidden=false;$('eRt').textContent='Retar a un amigo';e.textContent=LX(`Este putt es del hoyo ${hn(HN)}. ¿Y si pegas tú también el primer golpe?`,`This putt is on hole ${hn(HN)}. How about hitting the first shot too?`);e.hidden=false}
+const ptReta=()=>shareBox(LX('Reta a un amigo','Challenge a friend'),LX('Le sale este mismo putt.','They get this exact putt.'),RND.ev.i===1?LX('Este putt lo he metido a la primera. ¿Y tú?','I holed this putt first try. Can you?'):LX(`Este putt lo he metido en ${RND.ev.i} intentos. ¿Y tú?`,`I holed this putt in ${RND.ev.i} tries. Can you?`),'https://golfinger.vercel.app/putt');
+const ptHoyo=()=>{const h=HN;wipe(()=>{endEv();cfg.campo=CAMP(h);Object.assign(RND,{imp:0,xr:0,all:0,c:'x',sc:[],st:[],pre:0});startHole(h)})};
 /* en el panel de pruebas se puede elegir cualquiera de los siete */
 PRUL.push(['ev','Evento de la semana','Tres hoyos con una norma rara, distinta cada semana. Sale en Jugar. Aquí eliges cuál quieres probar:',()=>`<div class="evS">${EVS.map((e,i)=>btn(`data-evi="${i}"`,evE()===e,LZ(e.n))).join('')}</div>`,(q,dr)=>q.querySelectorAll('[data-evi]').forEach(o=>o.onclick=()=>{tock();PRU.evi=+o.dataset.evi;pruPon();dr()})]);
 if(cfg.kh){cfg.hand=cfg.kh;cfg.kh=0;save();apply()}
@@ -4351,4 +4367,5 @@ body.mbx:is(.aim,:not(.sw)) #mb .mbr{pointer-events:auto;cursor:pointer}.mbs{bor
 #eR p{grid-column:1/-1;margin:2px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}#eR p span{display:flex;align-items:baseline;justify-content:center;gap:6px;padding:7px 4px;border-radius:11px;background:#f1efe4;font:800 13.5px/1 Nunito,sans-serif}#eR p b{display:inline;font-size:20px}#eR p span:last-child{background:var(--sun)}
 /* ropa en el panel de la app (29 dic, parche 137) */
 .eqRg{display:grid;grid-auto-flow:column;grid-auto-columns:auto;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden}.eqRg button{border:0;background:#fff;height:40px;padding:0 4px;font:800 13.5px/1 Nunito,sans-serif;color:var(--ink);cursor:pointer}.eqRg button+button{border-left:2.5px solid var(--ink)}.eqRg [aria-pressed=true]{background:var(--sun)}.wr[hidden]{display:none}.wr:has(.sg>:nth-child(3)){grid-template-columns:1fr;gap:9px}.wr:has(.sg>:nth-child(3)) .dots{justify-content:space-around}
+body.pt #end #eR,body.pt #end #eL,body.pt #end #eRw{display:none!important}
 </style><!-- valderrama-2 --></body></html>
