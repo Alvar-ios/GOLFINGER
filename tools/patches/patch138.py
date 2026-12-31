@@ -14,4 +14,5 @@ R("body.remove('lockI','ev');restore();save()}","body.remove('lockI','ev','pt');
 R("$('eRt').onclick=$('tjR').onclick=()=>{tock();challenge()}","$('eRt').onclick=$('tjR').onclick=()=>{tock();if(RND.ev&&RND.ev.pt){ptReta();return}challenge()}")
 R("async function openLink(){const q=new URLSearchParams(location.search);","async function openLink(){const q=new URLSearchParams(location.search);if(q.has('putt')){const n=+q.get('putt')||1;try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>ptGo(n),0);return}")
 R("</style><!-- valderrama-2 -->","body.pt #end #eR,body.pt #end #eL,body.pt #end #eRw{display:none!important}\n</style><!-- valderrama-2 -->")
+R("if(q.has('h'))return'enlace de hoyo';","if(q.has('h'))return'enlace de hoyo';if(q.has('putt'))return'enlace del putt';")
 open(f,'w',encoding='utf-8').write(s);print('ok 138',len(s))
