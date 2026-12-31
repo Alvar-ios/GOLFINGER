@@ -1,0 +1,5 @@
+/* dónde está el hoyo: bandera, campo y sitio (parche 143) */
+#iC{display:inline-flex;align-items:center;gap:10px;margin-top:9px;padding:6px 14px 6px 8px;border:3px solid var(--ink);border-radius:15px;background:var(--paper);color:var(--ink);text-align:left}
+#iC canvas{width:48px;height:32px;border:2.5px solid var(--ink);border-radius:6px;box-sizing:content-box;flex:none;display:block}#iC span{display:grid;gap:1px}
+#intro .hd #iC b{margin:0;font:400 19px/1.1 "Lilita One",Signos,Nunito,sans-serif;-webkit-text-stroke-width:0;letter-spacing:0;white-space:nowrap}#iC small{font:800 13.5px/1.15 Nunito,sans-serif;opacity:.78;white-space:nowrap}
+@media(max-height:460px){#iC{margin-top:6px;padding:4px 12px 4px 7px}#iC canvas{width:39px;height:26px}}

@@ -53,6 +53,13 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
   - Pausa (`#pzI`): Seguir, Reiniciar vuelta, Ajustes, Salir, música y efectos. Ajustes (`#sF`): lo de siempre arriba y lo demás en «Más ajustes»; dentro están también Instalar e Invitar.
   - En el campo: la posición de la bola se enseña con el botón de los dos pies (`#posB`) y queda como la dejes (`cfg.bpos`). En las vueltas, la ficha del hoyo ya no enseña las barras (se eligen al preparar la salida) y pone los metros junto al par. La última tarjeta está en el perfil.
 - Tabla de The Challenge con vista semanal (lunes a domingo) e histórica.
+- HUD nuevo (31 dic, parche 142, código en `tools/patches/p142/`, **en modo pruebas**: `pru('hu')`). Pedido por Álvaro: menos engorroso, una sola versión con pocos datos y que diga si la has abierto o cerrado. Cada dato va siempre en el mismo sitio y quiere decir siempre lo mismo:
+  - En rojo, lo que falta al hoyo (`alHoyo`), con el desnivel: junto a la bandera al apuntar y arriba al colocarte. En la caja del palo, lo que vuela o hasta dónde llega. Arriba en grande, lo que lleva la bola; al botar, los lados pasan a ser lo que ha volado y lo que rueda (`huVuela`).
+  - El tipo de golpe y los pies son una pestaña del palo. El mapa, la lupa y el viento solo salen cuando sirven (`sMp`, `sLp`, `wi`).
+  - Abajo a la izquierda, cómo ha salido el swing (`huDi`, `huSw`): una frase, la marca en la cara y una regla de cerrada a abierta, del lado al que se va la bola.
+  - Al parar, la razón en una línea (`huPor`): `huEf` repite el golpe en calma quitando un fallo cada vez y dice cuántos metros ha costado; gana lo que más ha movido la bola. En los putts, `huPutt`.
+  - Con el HUD nuevo no hay «Datos en pantalla: Todos» (`TD()`); los datos completos siguen en la pantalla del range. Al publicarlo se pueden borrar `cfg.hud`, la ficha `#card` y las reglas `body.all`.
+- Presentación de cada hoyo (31 dic, parche 143): bandera, campo y sitio (`sitio(h)`, `SIT`). En los 18 pares 3, el campo de verdad y el número que tiene allí. Las banderas se dibujan en `BAN`, sin imágenes; Irlanda del Norte lleva la del Reino Unido. El banderín del 18 de cada campo es la bandera de su país (`banPon`). Un campo nuevo necesita su línea en `sitio`.
 
 - Putts de los vídeos (30 dic, parche 138): `golfinger.vercel.app/putt` abre el juego con la bola donde la dejó un jugador de verdad, para que la acabe quien ve el vídeo. Tantos intentos como quiera y no cuenta para nada (va como el evento, `RND.ev.pt`). Los putts están en `PTS` (`tools/patches/p138/putt.js`); uno nuevo es otra línea y otra carpeta como `putt/`.
 - Enlace a un hoyo: `golfinger.vercel.app/?h=18` (del 1 al 18, Centro Nacional; del 101 al 118, Pedreña) abre el juego con ese hoyo listo.
@@ -90,7 +97,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 ## Código
 
 - El juego está en `index.html` (≈1 MB: físicas y fuentes); sin compilación y three.js desde jsDelivr. Los hoyos van en teselas (`campos/cn`, `campos/pe`, `campos/va`, `campos/cc`, `campos/pb`, `campos/mu`) que se bajan al jugarlas; la música en `musica/` y los golpes en `sonidos/`. Si se regenera una tesela, subir el `?v=` de `bajaTile`.
-- Los cambios grandes se hacen con parches en `tools/patches/` (del 117 al 140: peso y rendimiento, anti-reinicio, repeticiones con cámaras, portada, equipo nuevo, reiniciar la vuelta, tipos de golpe, novedades, visitas para el panel y cuenta que no se pierde).
+- Los cambios grandes se hacen con parches en `tools/patches/` (del 117 al 143; el 141, el editor «Tu jugador», aún sin subir: peso y rendimiento, anti-reinicio, repeticiones con cámaras, portada, equipo nuevo, reiniciar la vuelta, tipos de golpe, novedades, visitas para el panel y cuenta que no se pierde).
 - `<script id="phys">` define `Golf` (físicas, ejecutable en Node). El swing se interpreta en `cross` y `hit`.
 - El HUD es HTML superpuesto al canvas 3D.
 - Documentación: `docs/FISICAS.md`, `docs/CAMPOS.md`, `docs/COLABORACION.md`, `tools/README.md`.
@@ -99,7 +106,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 ## Forma de trabajar
 
 - `git pull` antes de empezar. Los cambios van directos a `main`, todos de golpe (decisión de los developers, 21 dic). Sin ramas ni pull requests salvo que se pida. Cada push a `main` despliega en Vercel: probar antes en local. Commits en español.
-- **Lo que cambia el balance del juego no se publica** (pedido por Álvaro, 24 dic): va al modo pruebas para que lo pruebe él antes. Se abre con 3 toques seguidos en Aprender, en la home, o con `golfinger.vercel.app/?pruebas=1`; cada cambio tiene su interruptor, solo en ese móvil, y con algo encendido no se guarda ningún resultado. En el código: `PRU_OK` (lo publicado), `PRU` y `pru('nombre')`; la lista del panel es `PRUL`. Para publicar uno, ponerlo a 1 en `PRU_OK`. Ahora mismo: `p3`, los 18 pares 3; `pb`, Pebble Beach; `va`, Valderrama; `app`, el approach nuevo de swing Real, y `ev`, el evento de la semana (en el panel se elige cuál).
+- **Lo que cambia el balance del juego no se publica** (pedido por Álvaro, 24 dic): va al modo pruebas para que lo pruebe él antes. Se abre con 3 toques seguidos en Aprender, en la home, o con `golfinger.vercel.app/?pruebas=1`; cada cambio tiene su interruptor, solo en ese móvil, y con algo encendido no se guarda ningún resultado. En el código: `PRU_OK` (lo publicado), `PRU` y `pru('nombre')`; la lista del panel es `PRUL`. Para publicar uno, ponerlo a 1 en `PRU_OK`. Ahora mismo: `hu`, el HUD nuevo; `p3`, los 18 pares 3; `pb`, Pebble Beach; `va`, Valderrama; `app`, el approach nuevo de swing Real, y `ev`, el evento de la semana (en el panel se elige cuál).
 - Publicar con `tools/publish.py`, no con `tools/web.py`.
 - Probar en local con `python -m http.server 8765`. **En local el juego usa por defecto la base de datos real**: en pruebas automáticas, bloquear `*.supabase.co` o usar `?db=` con un proyecto de pruebas.
 - Base de datos: Supabase, proyecto `drift-rush`, esquema `golf`, en la cuenta de Álvaro. Comparte organización con otros proyectos: no tocar sus tablas. Pendiente: cómo compartir el acceso entre los dos (opciones en `docs/COLABORACION.md`).

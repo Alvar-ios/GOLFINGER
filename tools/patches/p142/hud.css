@@ -1,0 +1,36 @@
+/* ===================== HUD (31 dic, parche 142) =====================
+   Cada dato, siempre en su sitio: en rojo lo que falta al hoyo, en la caja del palo lo que da el palo, arriba lo que lleva la bola y abajo cómo ha salido el swing */
+body.hu .rw:has(>.seg[data-k=hud]){display:none}
+body.hu #info :is(b,small){display:block}body.hu #info b{font-weight:400;font-size:21px;line-height:1.05}body.hu #info small{font:800 14px/1.2 Nunito,sans-serif;letter-spacing:.2px;-webkit-text-stroke-width:4px}
+body.hu #info.ral{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 10px;border:3px solid var(--ink);border-radius:14px;background:var(--hot);color:#fff;font:900 17px/1 Nunito,sans-serif;letter-spacing:0;-webkit-text-stroke-width:0}
+body.hu.sMp:not(.map) #mapB,body.hu.sLp:not(.gv) #grB{display:none!important}
+/* abajo: el tipo de golpe y los pies son una pestaña del palo, y el botón de pegar va al lado */
+body.hu #fG{gap:0!important}body.hu #fG #posB{position:static;width:46px;height:100%;padding:0;border-radius:0;box-shadow:none;background:none;border:0;pointer-events:auto}body.hu.bpos #fG #posB{background:var(--sun)}body.hu #fG #posB svg{width:27px;height:27px}
+body.hu #fG #tpS:not([hidden]){flex:1;height:auto!important;border:0;border-radius:0;box-shadow:none!important;background:none}body.hu #fG #tpS:not([hidden])+#posB{border-left:3px solid var(--ink);width:49px}
+@media(min-height:461px){
+body.hu.aim #aimP,body.hu[data-z=range]:not(.sw):not(.fly):not(.menu) #aimP{grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:0 10px;width:min(424px,100%);margin:0 auto;justify-items:stretch;align-items:stretch}
+body.hu #aimP #aimT{grid-row:1;grid-column:1/-1;justify-self:center;margin-bottom:10px}body.hu #aimP #dock{display:contents}
+body.hu #aimP #pos{grid-row:2;grid-column:1/-1;width:auto;margin-bottom:10px}
+body.hu #aimP #fG{grid-row:3;grid-column:1;display:flex;width:auto;height:46px;min-height:0;margin:0 12px -4px;padding-bottom:4px;justify-self:start;border:3px solid var(--ink);border-bottom:0;border-radius:15px 15px 0 0;background:var(--paper);overflow:hidden;pointer-events:auto}
+body.hu #aimP #fG:has(#tpS:not([hidden])){justify-self:stretch}body.hu #aimP #fG:not(:has(>:not([hidden]))),body.hu[data-z=putt] #aimP #fG:not(:has(#tpS:not([hidden]))){display:none}
+body.hu #aimP #tpS button{font-size:15.5px}
+body.hu #aimP #club{grid-row:4;grid-column:1;height:62px;z-index:1}body.hu #aimP #go{grid-row:4;grid-column:2;height:62px}
+body.hu[data-z=range]:not(.aim) #aimP{grid-template-columns:minmax(0,224px)!important;justify-content:center}
+body.hu[data-z=range]:not(.aim) #aimP #club{grid-row:1;height:52px}body.hu[data-z=range]:not(.aim) #aimP #fG{grid-row:2;margin:-4px 12px 0;padding:4px 0 0;border:3px solid var(--ink);border-top:0;border-radius:0 0 15px 15px;box-shadow:0 3px 0 var(--ink);justify-self:center;order:0}
+body.hu[data-z=range]:not(.aim) #aimP #fG:has(#tpS:not([hidden])){justify-self:stretch}body.hu[data-z=range]:not(.aim) #aimP #pos{grid-row:3;margin:10px 0 0;order:0}}
+@media(max-width:380px) and (min-height:461px){body.hu #aimP #fG{margin:0 6px -4px}body.hu #aimP #tpS button{font-size:14.5px;padding:0 2px}body.hu #fG #tpS:not([hidden])+#posB{width:43px}body.hu #fG #posB svg{width:24px;height:24px}}
+/* móvil tumbado: todo en una fila */
+@media(max-height:460px){body.hu.aim #aimP{grid-template-columns:minmax(0,232px) minmax(0,210px) minmax(0,150px);justify-content:center;justify-items:stretch;gap:8px 10px}body.hu #aimP #dock{display:contents}body.hu #aimP #aimT{grid-row:1}
+body.hu #aimP #pos{grid-row:2;grid-column:1/-1;justify-self:center;width:330px;height:44px}body.hu #aimP #fG{grid-row:3;grid-column:1;display:flex;width:auto;height:52px;min-height:0;border:3px solid var(--ink);border-radius:18px;background:var(--paper);box-shadow:0 4px 0 var(--ink);overflow:hidden;pointer-events:auto;justify-self:end}
+body.hu #aimP #fG:has(#tpS:not([hidden])){justify-self:stretch}body.hu #aimP #fG:not(:has(#tpS:not([hidden]))):has(#pos.off){display:none}body.hu #aimP #club{grid-row:3;grid-column:2}body.hu #aimP #go{grid-row:3;grid-column:3}body.hu #word{top:42%}}
+/* cómo ha salido el swing: la cara con la marca, la frase y la regla */
+#imV{display:none}body.hu #imp{grid-template-columns:auto 148px;column-gap:11px;align-items:center;padding:7px 13px 7px 9px;border-radius:18px;box-shadow:none}
+body.hu #imp svg{width:64px;height:42px}body.hu #imT{margin:1px 0 0;font-size:12px}
+body.hu #imV{display:grid;grid-area:1/2/3/3;gap:6px;justify-self:stretch}#imV b{font:400 19px/1 "Lilita One",Signos,Nunito,sans-serif;white-space:nowrap}
+#imV i{position:relative;height:13px;border:2.5px solid var(--ink);border-radius:8px;background:linear-gradient(90deg,#ff8468,#ffd25a 24%,#8fe06a 40%,#8fe06a 60%,#ffd25a 76%,#ff8468)}
+#imV s{position:absolute;top:50%;left:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);box-sizing:border-box}
+#imV small{display:flex;justify-content:space-between;font:800 11.5px/1 Nunito,sans-serif;margin:0;opacity:.72}body.hu #imp.pu{background:var(--sun)}
+body.hu #toast{box-shadow:none;padding:7px 14px 8px;max-width:min(360px,calc(100% - 118px))}body.hu #toast small{font-size:14.5px}
+#big.bot small{margin-left:4px}#big.bot div:not(:nth-child(2)){animation:huB .3s cubic-bezier(.3,1.7,.5,1)}@keyframes huB{0%{transform:scale(.6)}100%{transform:none}}
+/* la bandera fuera de la pantalla: la distancia se queda en el borde */
+#tgP.sd::after{display:none}
