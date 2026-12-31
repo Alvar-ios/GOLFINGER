@@ -154,3 +154,24 @@ Vercel despliega solo cada push a `main` (proyecto `golfinger`). **Comprueba el 
 ## 12. Club de Campo Villa de Madrid, Recorrido Negro (dic. 2026)
 
 En `tools/clubdecampo/`. Mismo método que Valderrama: `get_ccv.py` (ortofoto y LiDAR), `masks.py` y `sand.py` (copas y búnkeres de la foto), `ccdata.py` (calles, greens, salidas y pianos calcados a mano), `build_cc.py <K|L|M|N>` (terreno, arroyo Pozuelo, superficies) con `veg_cc.py` (árboles por especie: encina, pino, olivo, chopo, cedro, árbol del amor), `holes_cc.py` (hoyos 301-318 y vuelo de presentación sin atravesar copas). En el juego: `deco_cc.js` (casa club de pizarra, hockey, piscina, puentes, sierra y horizonte de Madrid en sus rumbos reales) y `ui115.py` (menús), aplicados por `patch115.py`; `patch116.py` saca las teselas a `campos/cc/`. Los greens se limitan a un 6 % de pendiente (el juego rueda con 0,066). `bk.py` juega las 18 con un robot.
+
+## 13. Pebble Beach (dic. 2026, en modo pruebas)
+
+Hoyos 401-418, recorridos `s`, `t` y `u`, teselas `MA` a `MF`. Scripts en `tools/pebble/` (carpeta de trabajo: `pb/`), en este orden:
+
+1. `cfg.py` (origen UTM 10N, recuadros de las teselas, nivel del mar) y `osm.xml` (API de OpenStreetMap, `map?bbox=-121.956,36.5555,-121.925,36.5760`) con `osm2.py`.
+2. `ept.py CA_FEMA_Z4_B1_2018 l18.npz`: LiDAR del USGS (2018, dominio público) desde el S3 `usgs-lidar-public`, sin claves. `dtm.py` saca terreno y copas a 0,5 m.
+3. `pc.py` y `foto.py`: ortofoto NAIP 2024 (USDA, dominio público) desde Planetary Computer. `lejos.py`: relieve lejano (USGS 1/3") y horizonte.
+4. `mar.py` (mar, franja de costa), `pinta.py` (la foto pasada a manchas lisas: `suelo.webp`; distancia a la orilla: `costa.webp`), `alrededor.py` y `vida.py` (`alrededor.json`).
+5. `tees.py` (cada barra en la salida real que cuadra con la tarjeta), `build_pb.py <A..F>` con `veg_pb.py`, `holes_pb.py` y `sonido.py` (`mar.m4a`, sintetizado).
+6. `tools/patches/patch139.py`. Pruebas: `pbv.py` (vistas), `pbk.py` (robot), `pbu.py` (vuelta entera por la interfaz).
+
+Lo que es distinto de los otros campos:
+
+- La tesela lleva `pb:1` y una novena capa, `mar`: roca y acantilado. La bola que se para ahí es penalidad (`b.roca`); donde además hay arena es la playa, que se puede jugar o dropar (`playaBox`).
+- El suelo toma el color de `suelo.webp`; alrededor de la tesela se dibuja el terreno de verdad (12 m cerca, 60 m lejos), 635 edificios y el bosque.
+- `hz` es la cota del mar dentro de la tesela: en `MD` y `MF` no es 0 porque la ladera no cabía en los 16 bits.
+- Los greens guardan sus caídas reales, con la inclinación contenida (máximo, un 5 a 6 %) para que la bola se pare.
+- En diciembre de 2026 el servidor de imágenes del USGS daba errores 502/504: por eso la foto sale de Planetary Computer.
+
+Pendiente antes de publicarlo: citar a OpenStreetMap (su licencia lo pide; hoy no sale en ninguna página, tampoco por los otros campos), migración de la base de datos y nombre.

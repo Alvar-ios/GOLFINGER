@@ -35,7 +35,7 @@ fs.writeFileSync(path.join(WWW, 'index.html'), h);
 for (const f of ['lib/mp4-muxer.min.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'campos', 'musica', 'sonidos', 'navidad', 'brand/boot.webp', 'brand/svg/golfinger-logo.svg', 'brand/traced-logo.png']) if (fs.existsSync(path.join(RAIZ, f))) copia(f);
 for (const f of fs.readdirSync(path.join(RAIZ, 'reto'))) if (/\.m4a$/.test(f)) copia('reto/' + f);
 
-fs.rmSync(path.join(WWW, 'campos', 'va'), { recursive: true, force: true });   // las teselas del campo escondido tampoco viajan
+for (const f of ['va', 'pb', 'pebble.jpg', 'valderrama.jpg', 'valderrama-nieve.jpg']) fs.rmSync(path.join(WWW, 'campos', f), { recursive: true, force: true });   // los campos en pruebas no viajan en la app
 
 // 6) la parte nativa (vibración, compartir, copia de seguridad del jugador, enlaces)
 execFileSync(path.join(APP, 'node_modules', '.bin', 'esbuild'), [path.join(APP, 'nativo-src.js'), '--bundle', '--minify', '--format=iife', '--target=safari16', '--outfile=' + path.join(WWW, 'nativo.js')], { stdio: 'inherit' });

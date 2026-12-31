@@ -4,6 +4,7 @@ Scripts con los que se construye y prueba el juego. Documentación: `../docs/CAM
 
 - `patches/`: parches en Python (`patchNN.py`) que parten de una copia versionada del HTML (`vNN.html`) y escriben `index.html`. Cada uno falla si el texto que busca no aparece exactamente una vez. El último es el del número más alto; en `patches/pendiente/` está lo que espera un visto bueno.
 - `pedrena/`: pipeline de Pedreña (descarga IGN, OpenStreetMap, construcción de teselas y hoyos).
+- `pebble/`: Pebble Beach (LiDAR del USGS, NAIP y OpenStreetMap; ver `../docs/CAMPOS.md`, punto 13).
 - `nacional/`, `g19/`: scripts del Centro Nacional y utilidades de descarga (`get.py`).
 - `tests/`: pruebas con Playwright (render de hoyos, rondas automáticas, formatos de grupo, base de datos).
 - `ingles.js`: `node tools/ingles.js index.html` enseña los textos que siguen en español con el juego en inglés.
