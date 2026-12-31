@@ -1,0 +1,51 @@
+# un par 3 por hoyo. Todo en metros, con la salida atrás en (0,0) y el green en +F. y = yardas de la tarjeta (rojas, amarillas, blancas, negras)
+import numpy as np
+sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
+gs=lambda X,F,x,f,a,b,t=0:np.exp(-(((X-x)*np.cos(t)+(F-f)*np.sin(t))/a)**2-((-(X-x)*np.sin(t)+(F-f)*np.cos(t))/b)**2)
+# paletas del suelo: tres manchas de base, suelo del bosque, arena, lo lejano (tres) y roca (clara y oscura)
+P=dict(
+ links=dict(b=['#7f9c4c','#b9ad62','#6b8c45'],w='#4f7a42',a='#f3e2b4',l=['#7ea552','#93b45c','#c2b56a'],r=['#a59a86','#6f675c']),
+ parque=dict(b=['#5ea146','#74b350','#4f9140'],w='#b98a58',a='#fdfaf0',l=['#3f7a3e','#57934a','#7aa957'],r=['#b9a88c','#8c7c66']),
+ desierto=dict(b=['#dcb98a','#cda578','#e8caa0'],w='#c59d6c',a='#f7e6c4',l=['#d9b688','#c9a06f','#a9a968'],r=['#c98a5e','#9a5f42']),
+ monte=dict(b=['#5f9448','#7aa856','#4d8240'],w='#3a5f38',a='#fdf8ea',l=['#2f5a3a','#3d6b43','#6f9a55'],r=['#a9adb0','#767c84']),
+ otono=dict(b=['#6d9a45','#8dab50','#a59a4c'],w='#a8703a',a='#f2dcae',l=['#b0672f','#c98a36','#7c8f42'],r=['#a39c92','#76706a']),
+ pinar=dict(b=['#e2c797','#cfb380','#8c9a55'],w='#b79263',a='#f1dcb2',l=['#4a6f42','#5c8049','#86955a'],r=['#c9a878','#9c7d55']),
+ costa=dict(b=['#7a9a50','#a8a462','#648a46'],w='#4b6f3f',a='#fff0cf',l=['#4d7545','#66894f','#c7b873'],r=['#dbba87','#a1825f']),
+ florida=dict(b=['#5fa348','#79b552','#4f9340'],w='#8d8a4f',a='#fdf6e2',l=['#4a8344','#5f964c','#8aae5a'],r=['#b9a88c','#8c7c66']),
+ sabana=dict(b=['#c9b56a','#aba355','#c08e58'],w='#8d8f4a',a='#e7b987',l=['#8f9450','#b5a75d','#a9805a'],r=['#d08a58','#8f4f36']))
+C={
+1:dict(p='desierto',y=(122,135,152,163),w=(-78,78),e=66,semi=1,arb=[],hz=0,
+ n=('TPC Scottsdale 16','El estadio'),t=('Tribunas por todos lados y miles de personas mirando. Si dejas la bola cerca, te vas a enterar.','Grandstands all around and thousands watching. Stick it close and you will hear about it.')),
+2:dict(p='links',y=(155,195,217,236),w=(-80,95),e=70,mar=0,hz=1,
+ n=('Royal Portrush 16','Calamity Corner'),t=('A la derecha hay un barranco enorme. Corto o a la derecha, bajas a buscarla. Mejor irse a la izquierda.','There is a huge drop on the right. Short or right and you go down after it. Left is the safe miss.')),
+3:dict(p='links',y=(135,160,187,248),w=(-105,80),e=72,mar=(-60,90),hz=1,
+ n=('Turnberry 9','El faro'),t=('Todo por encima de las rocas, con el faro al fondo. Hay más sitio a la derecha de lo que parece.','All carry over the rocks, with the lighthouse beyond. There is more room on the right than it looks.')),
+4:dict(p='monte',y=(85,138,171,175),w=(-75,85),e=62,agua=1,hz=0,bosque=dict(k={17:1},d=6.2,q=(1.7,3.1)),
+ n=('Banff Springs 4',"Devil's Cauldron"),t=('Todo por encima de un lago glaciar, con las montañas encima. El green recoge la bola hacia el centro.','All carry over a glacial lake, with the mountains towering above. The green gathers the ball towards the middle.')),
+5:dict(p='links',y=(120,140,147,154),w=(-85,85),e=75,mar=0,hz=1,
+ n=('Lahinch 5','The Dell'),t=('No se ve el green: está escondido entre dos dunas. La piedra blanca te marca la línea.','You cannot see the green: it hides between two dunes. The white stone gives you the line.')),
+6:dict(p='parque',y=(140,160,175,199),w=(-72,62),e=60,semi=1,bosque=dict(k={10:.7,3:.15,12:.15},d=13,q=(2.2,3.8)),hz=0,
+ n=('Riviera 6','El búnker en el green'),t=('Hay un búnker en mitad del green. Busca el lado de la bandera o te tocará rodearlo.','There is a bunker in the middle of the green. Find the right side or you will be putting around it.')),
+8:dict(p='links',y=(95,110,118,123),w=(-75,80),e=70,hz=1,mar=0,
+ n=('Royal Troon 8','Postage Stamp'),t=('El green es como un sello de correos, con búnkeres muy hondos a los lados. Corto, pero sin margen.','The green is the size of a postage stamp, with very deep bunkers at the sides. Short, but no margin.')),
+9:dict(p='otono',y=(150,175,201,213),w=(-85,95),e=66,agua=1,hz=0,bosque=dict(k={11:.45,8:.3,2:.25},d=8.5,q=(2.4,4.0)),
+ n=('Yale 9','Biarritz'),t=('Por encima del lago, a un green larguísimo con una zanja que lo cruza de lado a lado.','Over the pond to a huge green with a deep trench running right across it.')),
+10:dict(p='pinar',y=(125,142,150,161),w=(-85,85),e=62,hz=0,bosque=dict(k={9:.75,3:.25},d=7.5,q=(1.8,3.0)),
+ n=('Pine Valley 10','El búnker del diablo'),t=('Un green rodeado de arena y, justo delante, un búnker pequeño y hondísimo. Pasa de largo antes que quedarte ahí.','A green ringed by sand with a tiny, terribly deep bunker right in front. Better long than in there.')),
+11:dict(p='links',y=(135,150,165,174),w=(-90,95),e=70,mar=1,hz=1,
+ n=('St Andrews 11','High'),t=('Al borde del estuario. Green muy inclinado hacia ti, entre el búnker Hill y el Strath.','On the edge of the estuary. The green tilts hard towards you, between Hill bunker and Strath bunker.')),
+12:dict(p='parque',y=(120,135,145,155),w=(-85,85),e=60,agua=1,semi=1,hz=0,bosque=dict(k={9:.92,16:.08},d=8.2,q=(2.6,4.0)),
+ n=('Augusta National 12','Golden Bell'),t=('El arroyo delante, azaleas detrás y un viento que cambia. El green tiene muy poco fondo.','The creek in front, azaleas behind and a wind that swirls. There is very little depth to the green.')),
+13:dict(p='parque',y=(131,145,155,170),w=(-80,80),e=62,agua=1,semi=1,hz=0,bosque=dict(k={9:.92,16:.08},d=8.2,q=(2.6,4.0)),
+ n=('Augusta National 16','Redbud'),t=('Lago a la izquierda y un green que cae hacia él. Con la bandera abajo, tira a la derecha y deja que ruede.','Pond on the left and a green that falls towards it. Play right of the flag and let the slope do the work.')),
+14:dict(p='monte',y=(100,140,160,175),w=(-75,75),e=60,agua=1,isla=1,hz=0,bosque=dict(k={17:.55,9:.45},d=8,q=(2.0,3.4)),
+ n=("Coeur d'Alene 14",'El green que flota'),t=('El green es una isla que flota y se mueve con cables. Al otro lado se llega en barca.','The green is a floating island moved by cables. You get there by boat.')),
+15:dict(p='links',y=(150,165,178,190),w=(-85,85),e=70,hz=1,mar=0,
+ n=('North Berwick 15','Redan'),t=('El par 3 más copiado del mundo. El green se va hacia atrás y a la izquierda: entra por la derecha y deja que corra.','The most copied par 3 in the world. The green runs away to the back left: land it right and let it feed.')),
+16:dict(p='costa',y=(125,180,208,231),w=(-120,95),e=62,mar=1,hz=1,
+ n=('Cypress Point 16','Por encima del Pacífico'),t=('Doscientos metros de mar entre tú y el green. La otra opción es salir corto a la izquierda y pegar otro.','Over two hundred yards of ocean between you and the green. Or lay up left and pitch on.')),
+17:dict(p='florida',y=(90,112,122,137),w=(-85,85),e=62,agua=1,semi=1,hz=0,bosque=dict(k={9:.6,12:.25,6:.15},d=9.5,q=(2.0,3.4)),
+ n=('TPC Sawgrass 17','El green isla'),t=('Green isla. Es un golpe corto y fácil hasta que ves el agua. O dentro, o al agua.','Island green. A short, easy shot until you look at the water. On the green or in the drink.')),
+18:dict(p='sabana',y=(368,380,389,395),w=(-95,95),e=85,hz=0,
+ n=('Legend, Sudáfrica','El hoyo 19'),t=('Sales desde lo alto de una montaña, 400 metros por encima del green, que tiene forma de África. Se sube en helicóptero.','You tee off from the top of a mountain, 400 metres above a green shaped like Africa. You get up there by helicopter.')),
+}

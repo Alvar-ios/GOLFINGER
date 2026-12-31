@@ -175,3 +175,25 @@ Lo que es distinto de los otros campos:
 - En diciembre de 2026 el servidor de imágenes del USGS daba errores 502/504: por eso la foto sale de Planetary Computer.
 
 Pendiente antes de publicarlo: citar a OpenStreetMap (su licencia lo pide; hoy no sale en ninguna página, tampoco por los otros campos), migración de la base de datos y nombre.
+
+## 14. Los 18 pares 3 (dic. 2026, en modo pruebas)
+
+Hoyos 501-518, recorridos `f`, `g` y `h`, campo `y`, una tesela por hoyo (`W01` a `W18`; el 507 usa la `MC` de Pebble Beach). Interruptor `p3`. Trece de los 18 guardan su número real.
+
+Orden (carpeta de trabajo `p3/`, copia en `tools/pares3/`):
+
+1. `osmget.py` (contornos, API de OpenStreetMap) y `geo.py`: `marco(h)` pone la salida en (0,0) y el green hacia arriba.
+2. `terr.py` y `lejos.py`: terreno cercano, lejano y horizonte. Estados Unidos, USGS a 1 y 2 m; Escocia, LiDAR nacional a 0,5 y 1 m (`ele2.py` a `ele4.py`); Banff, MRDEM a 30 m; Portrush, Turnberry, Lahinch y Legend, teselas Terrarium a 30 m.
+3. `cfg.py` (colores, tarjeta y textos de cada hoyo), `hoyos.py` (lo que se retoca a mano) y `legend.py` (el hoyo 18).
+4. `build_mu.py [hoyos]` con `entorno.py` y `plantas.py`; `holes_mu.py`; `pon.sh` copia las teselas y aplica `tools/patches/patch140.py`.
+5. Pruebas: `p3k.py` (robot), `p3u.py` (vuelta entera por la interfaz), `p3c.py` (foto desde cualquier sitio), `p3m.py` (menús) y `p3reg.py` (los demás campos, igual que en la versión publicada).
+
+Lo que hay que saber:
+
+- La tesela lleva `pb:1` y `mu:<hoyo>`: aprovecha el suelo pintado y la capa `mar` de Pebble Beach. `agu` dice qué agua es (1 estanque, 2 mar, 3 lago, 0 nada) y `z0` la cota de partida (en el 18, 400 m de caída no caben en 16 bits).
+- Lo propio de cada hoyo (gradas, faro, castillo, puente, barco, jirafas) está en `V[hoyo]`, en `tools/patches/p140/mundo2.js`.
+- Retocado a mano porque el dato público se queda corto: Portrush, Turnberry, Lahinch, Banff, Troon y Legend. El faro de Turnberry está más cerca de lo real para que se vea con el móvil de pie.
+- En el 18 la caída tiene su propio freno del aire (`b.gnd.caida`): sin él, cualquier palo volaba 500 metros. Solo se aplica en esa tesela.
+- El búnker del centro del green de Riviera se juega bien con la barra que propone el juego: hay que pasar por encima o rodearlo, el putt recto acaba dentro.
+
+Pendiente antes de publicarlo: citar a OpenStreetMap y a quien da el terreno, migración de la base de datos, Competir y nombres.
