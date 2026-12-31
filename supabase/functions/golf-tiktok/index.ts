@@ -1,4 +1,4 @@
-// Golfinger · lee los vídeos de TikTok y los guarda para el panel. La llama un cron cada 6 horas, o el panel con su contraseña (y con «code» al volver de autorizar).
+// Golfinger · lee los vídeos de TikTok y los guarda para el panel. La llama un cron cada hora, o el panel con su contraseña (y con «code» al volver de autorizar).
 const URL_ = Deno.env.get('SUPABASE_URL')!, SRV = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, T = 'https://open.tiktokapis.com/v2/', VUELTA = 'https://golfinger.vercel.app/admin/';
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'apikey, content-type, authorization, x-client-info', 'Content-Type': 'application/json' };
 const rpc = async (f: string, b: unknown) => {
@@ -18,7 +18,7 @@ Deno.serve(async (req) => {
     const c = await rpc('golf_tiktok_lee', {});
     if (!c?.key || !(code || c.refresh)) return out({ ok: false, msg: 'TikTok no está conectado' });
     const hace = c.leido ? Date.now() - +new Date(c.leido) : 1e12;
-    if (!code && hace < (pw ? 60e3 : 5 * 3600e3)) return out({ ok: true, msg: 'Ya estaba leído hace un momento' });
+    if (!code && hace < (pw ? 60e3 : 50 * 60e3)) return out({ ok: true, msg: 'Ya estaba leído hace un momento' });
     const limpio = (s: string) => [c.secret, c.token, c.refresh].filter(Boolean).reduce((a: string, x: string) => a.replaceAll(x, '…'), s);
     // deno-lint-ignore no-explicit-any
     const sal: any = {};

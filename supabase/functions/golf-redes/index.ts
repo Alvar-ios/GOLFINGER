@@ -1,4 +1,4 @@
-// Golfinger · lee las métricas de Instagram y las guarda para el panel. La llama un cron cada 6 horas, o el botón «Leer ahora» del panel con su contraseña.
+// Golfinger · lee las métricas de Instagram y las guarda para el panel. La llama un cron cada hora, o el botón «Leer ahora» del panel con su contraseña.
 // La clave vive en golf.conf. Las que empiezan por IG duran 60 días y se renuevan solas; las EAA (apps de Meta creadas desde octubre de 2026) no caducan.
 const URL_ = Deno.env.get('SUPABASE_URL')!, SRV = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'apikey, content-type, authorization, x-client-info', 'Content-Type': 'application/json' };
@@ -18,7 +18,7 @@ Deno.serve(async (req) => {
     const c = await rpc('golf_redes_lee', {});
     if (!c?.token) return out({ ok: false, msg: 'Instagram no está conectado' });
     const hace = c.leido ? Date.now() - +new Date(c.leido) : 1e12;
-    if (hace < (pw ? 60e3 : 5 * 3600e3)) return out({ ok: true, msg: 'Ya estaba leído hace un momento' });
+    if (hace < (pw ? 60e3 : 50 * 60e3)) return out({ ok: true, msg: 'Ya estaba leído hace un momento' });
     let tok = c.token as string;
     const nueva = !tok.startsWith('IG'), G = nueva ? 'https://graph.facebook.com/v26.0/' : 'https://graph.instagram.com/v26.0/';
     // deno-lint-ignore no-explicit-any
@@ -50,7 +50,9 @@ Deno.serve(async (req) => {
         let v: any = {}, w: any = {};
         try { v = val(await ig(m.id + '/insights', { metric: 'views,reach,saved,shares,total_interactions' })); } catch { /* las muy nuevas aún no tienen datos */ }
         if (reel) try { w = val(await ig(m.id + '/insights', { metric: 'ig_reels_avg_watch_time' })); } catch { /* igual */ }
-        sal.posts.push({ id: cod, url: m.permalink, tipo: reel ? 'Reel' : 'Publicación', texto: m.caption || '', at: m.timestamp, v: { views: v.views ?? null, reach: v.reach ?? null, likes: m.like_count ?? null, com: m.comments_count ?? null, sh: v.shares ?? null, sv: v.saved ?? null, seg: w.ig_reels_avg_watch_time != null ? Math.round(w.ig_reels_avg_watch_time / 100) / 10 : null } });
+        // de una en una: si Meta retira alguna, las demás siguen
+        for (const k of reel ? ['reels_skip_rate', 'reposts'] : ['reposts']) try { Object.assign(w, val(await ig(m.id + '/insights', { metric: k }))); } catch { /* no todas las publicaciones la tienen */ }
+        sal.posts.push({ id: cod, url: m.permalink, tipo: reel ? 'Reel' : 'Publicación', texto: m.caption || '', at: m.timestamp, v: { views: v.views ?? null, reach: v.reach ?? null, likes: m.like_count ?? null, com: m.comments_count ?? null, sh: v.shares ?? null, sv: v.saved ?? null, seg: w.ig_reels_avg_watch_time != null ? Math.round(w.ig_reels_avg_watch_time / 100) / 10 : null, skip: w.reels_skip_rate != null ? Math.round((w.reels_skip_rate <= 1 ? w.reels_skip_rate * 100 : w.reels_skip_rate) * 10) / 10 : null, rp: w.reposts ?? null } });
       }
       // la cuenta: foto de hoy, con lo de los últimos 7 días
       const fin = Math.floor(Date.now() / 1000), ini = fin - 7 * 86400, a: Record<string, number> = {};
