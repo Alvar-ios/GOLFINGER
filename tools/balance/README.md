@@ -8,5 +8,6 @@ Simula vueltas en los hoyos reales con jugadores que fallan como los de verdad y
 - `node todo.js arcade,experto salida.txt`: compara los palos de `final.json` en todas las salidas y todos los golpes a green guardados. Tarda unos minutos. Con menos de cien salidas el resultado del driver baila medio golpe: no fiarse.
 - `node largo.js`: distancia, altura y rodada de los palos largos, para que no haya dos iguales.
 - `node calfit.js`: compara lo que diría el fitting con las vueltas simuladas, por tipo de jugador.
+- `node bolas.js normal,realM 10 24`: golpes por vuelta de cada bola frente a la de siempre (los números, en un `bolas.json` con los de `equipo/bolas.js`). En `campo.js`, el viento va multiplicado por `G.BL.wd`.
 
 Hacen falta `phys.js` (el bloque `<script id="phys">` del juego, con `module.exports=Golf`), las teselas en `tl/` y los golpes exportados (`sh.json`), que no se guardan en el repo.

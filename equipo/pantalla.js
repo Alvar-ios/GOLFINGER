@@ -9,7 +9,7 @@ const {T,V,Golf,CLUBS,MOD,cfg,LX,$,num,D,U,save,tock,tone,wipe,box,unbox,toast,S
   f69:['Perdona golpe y ritmo. Bota y rueda.','Forgives strike and tempo. Lands and rolls out.'],pulgar:['Para cerca de donde cae.','Stops close to where it lands.'],nokey:['La que más muerde, si le das bien.','The most bite, if you strike it well.'],
   answer:['Perdona un poco de todo.','Forgives a bit of everything.'],hormiga:['Sale recta. La fuerza la pones tú.','Starts straight. The pace is up to you.'],camaron:['Mide la fuerza. La línea es cosa tuya.','Great pace. The line is on you.']},
  FN={wood:['En todas las maderas','On all woods'],iron:['En todos los hierros','On all irons'],wedge:['En todos los wedges','On all wedges'],putt:['','']},GR={m:['Maderas','Woods'],h:['Híbridos','Hybrids'],i:['Hierros','Irons'],w:['Wedges','Wedges'],p:['Putter','Putter']};
-let tab='bolsa',sel='DR',solo=0,rosa=0,vis='',ed=0,dis=0,B3=null,D3=3,mx=210,ftA='';
+let BO=null,tab='bolsa',sel='DR',solo=0,rosa=0,vis='',ed=0,dis=0,B3=null,D3=3,mx=210,ftA='';
 const m2=(f,x)=>Object.keys(P[f]).find(n=>P[f][n].marca===x),marca=id=>P[Q[id].kind][E.modelo(id)].marca,far=v=>num(D(v))+' '+U(),nom=id=>LX(Q[id].es,Q[id].en),enB=()=>E.bolsa().map(i=>CLUBS[i].id),L2=a=>LX(...a);
 /* ---------- Lo que hace cada palo: sale de las físicas del juego ---------- */
 const DT={},datos=(id,mo)=>{const c=CLUBS[ci(id)],key=id+mo;if(DT[key])return DT[key];const v=c.g.id;Golf.viste(c,mo);let o;
@@ -21,6 +21,7 @@ function stats(id){const c=Q[id],mo=E.modelo(id),a=datos(id,mo);let L;
  if(c.kind==='putt')L=[[LX('Línea','Line'),a.li,''],[LX('Fuerza','Pace'),a.fu,''],[LX('Perdón','Forgiveness'),a.pe,'']];
  else{const r=datos(id,m2(c.kind,'finger'));L=[[LX('Distancia','Distance'),.5+(a.to/r.to-1)*7,far(a.ca)+(a.to-a.ca>=1.5?`<small> +${num(D(a.to-a.ca))}</small>`:'')],[LX('Perdón','Forgiveness'),1-a.mi/a.to/.24,a.mi<.5?'0 '+U():'−'+far(a.mi)],[LX('Recta','Straight'),1-a.cu/a.to/.105,LX('±','±')+far(a.cu)],c.kind==='wood'?[LX('Altura','Height'),(a.al-12)/26,far(a.al)]:[LX('Parada','Stopping'),1-Math.max(0,a.ro)/13,a.ro<-.6?LX('vuelve ','back ')+far(-a.ro):'+'+far(Math.max(0,a.ro))]]}
  return`<div class="eqSt${L.length===3?' t3':''}">${L.map(([n,v,t])=>`<div><span>${n}</span><b>${t}</b>${bar(v)}</div>`).join('')}</div>`}
+BO=EQNbolas(k,E,{MA,bar,L2});E.borra=()=>{for(const q in DT)delete DT[q]};
 /* ---------- Fichas de los palos ---------- */
 const ficha=(id,at,cl='',x='')=>`<button type="button" class="eqT ${cl}" ${at}="${id}" aria-label="${nom(id)}" style="--m:${MA[marca(id)].c}"><b>${Q[id].et}</b>${x}</button>`;
 /* ---------- Los huecos de la bolsa ---------- */
@@ -50,17 +51,17 @@ const salta=n=>{const l=enB();tock();ense(l[(l.indexOf(sel)+n+l.length)%l.length
 {const p=X('#enP');let on=null;const va=e=>{const q=p.querySelector('.eqL');if(!q)return;const c=q.getBoundingClientRect(),e_=c.width/c.height>360/EH?c.height/EH:c.width/360,x=(e.clientX-c.left-(c.width-360*e_)/2)/e_;dis=Math.min(mx-2,Math.max(10,(1-(x-16)/328)*mx));const id=para(dis);if(id!==sel){sel=E.vista=id;tone(900,980,.03,.07,'triangle');try{navigator.vibrate&&navigator.vibrate(4)}catch(_){}if(B3)B3.elige(id)}const t=q.querySelector('.th');t.setAttribute('transform',`translate(${eX(dis)} 39)`);t.removeAttribute('visibility');q.querySelectorAll('[data-l]').forEach(o=>o.classList.toggle('on',o.dataset.l===sel));const h=p.querySelector('.eqD');if(h)h.outerHTML=rotu()};
  p.addEventListener('pointerdown',e=>{if(tab!=='bolsa'||!e.target.closest('.eqL'))return;e.preventDefault();on=e.pointerId;try{p.setPointerCapture(on)}catch(_){}va(e)});p.addEventListener('pointermove',e=>{if(e.pointerId===on)va(e)});for(const n of['pointerup','pointercancel'])p.addEventListener(n,e=>{if(e.pointerId===on){on=null;const d=dis;ense(sel);dis=d;ui()}})}
 
-function ui(){document.body.classList.toggle('eqN',!!E.on());if(!k.GE())return;R.dataset.t=tab;R.dataset.ed=ed;X('h2').textContent=LX('Equipo','Gear');
- X('#enG').innerHTML=[['bolsa','Bolsa','Bag'],['palos','Modelos','Models'],['fit','Fitting','Fitting'],['ropa','Ropa','Outfit']].map(([t,a,b])=>`<button type="button" role="tab" data-tab="${t}" aria-selected="${tab===t}">${LX(a,b)}</button>`).join('');
+function ui(){document.body.classList.toggle('eqN',!!E.on());if(!k.GE())return;if(tab==='bolas'&&!BO.on)return abre('bolsa');BO.on?R.dataset.b5=1:delete R.dataset.b5;R.dataset.t=tab;R.dataset.ed=ed;X('h2').textContent=LX('Equipo','Gear');
+ X('#enG').innerHTML=[['bolsa','Bolsa','Bag'],['palos','Modelos','Models'],['fit','Fitting','Fitting'],...(BO.on?[['bolas','Bolas','Balls']]:[]),['ropa','Ropa','Outfit']].map(([t,a,b])=>`<button type="button" role="tab" data-tab="${t}" aria-selected="${tab===t}">${LX(a,b)}</button>`).join('');
  const q=Q[sel],mo=E.modelo(sel);X('#enM').hidden=tab==='ropa'||tab==='bolsa';X('#enB').hidden=tab!=='bolsa';if(tab!=='bolsa'){if(B3)B3.ve(false);k.head.visible=k.shaft.visible=true}
- X('#enN').textContent=tab==='palos'?nom(sel):'';const p=X('#enP'),y0=p.scrollTop,GO=t=>`<button type="button" class="pill big eqGo" data-x="p">${t}</button>`,PR_=LX('Probar','Try it');
+ X('#enN').textContent=tab==='palos'?nom(sel):tab==='bolas'?BO.nom():'';const p=X('#enP'),y0=p.scrollTop,GO=t=>`<button type="button" class="pill big eqGo" data-x="p">${t}</button>`,PR_=LX('Probar','Try it');
  if(tab==='palos'){const b=enB();p.innerHTML=`<div class="eqR">${b.map(i=>ficha(i,'data-p',i===sel?'bO':'')).join('')}</div><div class="eqK">${Object.keys(MA).map(x=>{const n=m2(q.kind,x),M=MA[x];return`<button type="button" data-m="${n}" aria-pressed="${n===mo}" style="--m:${M.c}"><small>${M.n}</small><b class="big">${NM[n]}</b><span>${L2(M.l)}</span></button>`}).join('')}</div><p class="eqX">${L2(TX[mo])}</p>${stats(sel)}
 <div class="eqA">${q.kind==='putt'?'':`<button type="button" class="eqSw" role="switch" aria-checked="${!solo}" data-s="${solo?0:1}"><span>${L2(FN[q.kind])}</span><i></i></button>`}${GO(PR_)}</div>`}
  else if(tab==='bolsa'){const n=cfg.eqb.length,av=consejo(),bien=n===MAX&&!(hueco(vuelos())?.g>23);if(B3)B3.pon(enB()),B3.elige(sel);
   if(ed){const g=a=>`<div class="eqQ" style="--e:${8-a.reduce((c,z)=>c+CAT.filter(q=>q.gr===z).length,0)}">${a.map(z=>{const l=CAT.filter(q=>q.gr===z);return`<div style="--c:${l.length}"><small>${L2(GR[z])}</small><div>${l.map(q=>ficha(q.id,'data-q',cfg.eqb.includes(q.id)?'bS':'bN')).join('')}</div></div>`}).join('')}</div>`;
    p.innerHTML=`<div class="eqD"><b class="big">${LX('Elige tus palos','Pick your clubs')}</b><b class="big eqC${n===MAX?' ll':''}">${n}<small>/${MAX}</small></b></div>${g(['m','h'])}${g(['i'])}${g(['w','p'])}<p class="eqX${bien?' ok':''}">${av}</p><div class="eqA"><button type="button" class="lnk" data-x="s">${LX('Bolsa de serie','Default bag')}</button><button type="button" class="pill big eqGo" data-x="e">${LX('Listo','Done')}</button></div>`}
   else p.innerHTML=rotu()+escala()+(bien?'':`<p class="eqX">${av}</p>`)+`<div class="eqA eq2"><button type="button" class="pill big" data-x="e">${LX('Cambiar palos','Swap clubs')}</button>${GO(PR_)}</div>`}
- else if(tab==='fit')p.innerHTML=fitHtml();else p.innerHTML=`<div class="eqW">${E.roHtml()}</div>`;p.scrollTop=y0;
+ else if(tab==='fit')p.innerHTML=fitHtml();else if(tab==='bolas'){p.innerHTML=BO.html(GO(PR_));BO.caras(p)}else p.innerHTML=`<div class="eqW">${E.roHtml()}</div>`;p.scrollTop=y0;
  const z=X('.eqR .bO');if(z){const r=X('.eqR'),l=z.offsetLeft-r.offsetLeft-r.clientWidth/2+z.clientWidth/2;if(vis!==sel+tab){r.scrollTo({left:rL,behavior:'instant'});r.scrollTo({left:l,behavior:rL<0?'instant':'smooth'});vis=sel+tab}else r.scrollLeft=l;rL=l}k.eqLay()}
 let rL=-1;
 /* sitio libre para el palo: entre las pestañas y el panel */
@@ -71,17 +72,17 @@ function lay(f){const W=innerWidth,H=innerHeight,q=X('#enP').getBoundingClientRe
 /* el disco del fondo: rayos que giran, con el color de la marca. Va bien atrás para que la varilla no lo atraviese */
 let gA=.3;
 const rayo={},disco=(()=>{const g=new T.Group(),a=new T.Mesh(new T.CircleGeometry(1.045,64),new T.MeshBasicMaterial({color:'#16324a',fog:false})),b=new T.Mesh(new T.CircleGeometry(1,64),new T.MeshBasicMaterial({color:'#fff',fog:false})),c=new T.Mesh(new T.CircleGeometry(.66,64),new T.MeshBasicMaterial({color:'#fffaf0',fog:false,transparent:true,opacity:.6}));[a,b,c].forEach((m,i)=>{m.position.z=i*.004});g.add(a,b,c);g.b=b;return g})();
-const luz=x=>rayo[x]??=tex(512,512,(c,w,h)=>{const[a,b]=MA[x].r;c.fillStyle=b;c.fillRect(0,0,w,h);c.fillStyle=a;for(let i=0;i<18;i+=2){const t=i*Math.PI/9;c.beginPath();c.moveTo(w/2,h/2);c.arc(w/2,h/2,w*.72,t,t+Math.PI/9);c.fill()}});
-function gira(t){if(!disco.parent){stage.children.forEach(m=>m.visible=false);stage.add(disco)}const x=marca(sel);if(rosa!==x){rosa=x;disco.b.material.map=luz(x);disco.b.material.needsUpdate=true}disco.b.rotation.z=t*.14;const s=stage.scale.x,l=s/(gA*.455),z=.95;if(l>0){disco.position.z=-z/s;disco.scale.setScalar((l+z)/l)}}
+const luz=x=>rayo[x]??=tex(512,512,(c,w,h)=>{const[a,b]=x==='cubo'?['#cfe6b4','#eff8e2']:MA[x].r;c.fillStyle=b;c.fillRect(0,0,w,h);c.fillStyle=a;for(let i=0;i<18;i+=2){const t=i*Math.PI/9;c.beginPath();c.moveTo(w/2,h/2);c.arc(w/2,h/2,w*.72,t,t+Math.PI/9);c.fill()}});
+function gira(t){if(!disco.parent){stage.children.forEach(m=>m.visible=false);stage.add(disco)}const x=tab==='bolas'?BO.marca()||'cubo':marca(sel);if(rosa!==x){rosa=x;disco.b.material.map=luz(x);disco.b.material.needsUpdate=true}disco.b.rotation.z=t*.14;const s=stage.scale.x,l=s/(gA*.455),z=.95;if(l>0){disco.position.z=-z/s;disco.scale.setScalar((l+z)/l)}}
 /* en la pestaña Bolsa se ve la bolsa entera en vez de la cabeza suelta */
-function saca(p,l,t){const b=tab==='bolsa'&&k.GE()!=='ropa';if(b&&!B3){B3=EQNbolsa(k,E);B3.pon(enB());B3.elige(sel)}k.head.visible=k.shaft.visible=!b;if(B3)B3.ve(b);if(!b)return 0;
+function saca(p,l,t){const bo=tab==='bolas'&&k.GE()!=='ropa';BO.G.visible=bo;if(bo){if(B3)B3.ve(false);k.head.visible=k.shaft.visible=false;const d=BO.mueve(p,l,t,gA);stage.position.set(0,1.5,-.42);stage.scale.setScalar(gA*(d+.42)*.455);stage.lookAt(p);gira(t);return 1}const b=tab==='bolsa'&&k.GE()!=='ropa';if(b&&!B3){B3=EQNbolsa(k,E);B3.pon(enB());B3.elige(sel)}k.head.visible=k.shaft.visible=!b;if(B3)B3.ve(b);if(!b)return 0;
  B3.mueve(t);B3.B.position.set(0,1.5-.190,0);l.set(0,1.5,0);p.set(0,1.5+D3*.215,D3*.977);stage.position.set(0,1.5-.03,-.42);stage.scale.setScalar(gA*(D3+.42)*.455);stage.lookAt(p);gira(t);return 1}
 const ve=(g,i)=>{const id=CLUBS[i]&&Q[CLUBS[i].id].kind===g?CLUBS[i].id:sel;sel=E.vista=id;E.asegura(id);return ci(id)},
  ense=id=>{sel=id;if(id!=='PT')dis=vuela(id);k.eqShow(Q[id].kind,ci(id))};
 /* los datos de la bolsa se van calculando en los ratos libres, para que la pestaña abra al momento */
 const prep=()=>{const id=enB().find(i=>!DT[i+E.modelo(i)]);if(id&&k.GE()){datos(id,E.modelo(id));setTimeout(prep,40)}};
-function abre(t='bolsa'){setTimeout(prep,900);if(t!==tab){ed=0;ftA='';rL=-1;vis='';E.roAbre()}tab=t;if(t==='fit')sel='DR';if(!Q[sel]||t==='palos'&&!cfg.eqb.includes(sel))sel='DR';if(!cfg.eqb.includes(sel)&&t==='palos')sel=enB()[0];if(t==='bolsa'&&!ed&&!cfg.eqb.includes(sel))sel=enB()[0];if(sel!=='PT')dis=vuela(sel);t==='ropa'?k.eqShow('ropa'):ense(sel)}
-function cierra(){E.zonas();if(B3)B3.ve(false);k.head.visible=k.shaft.visible=true}
+function abre(t='bolsa'){BO.sal();setTimeout(prep,900);if(t!==tab){ed=0;ftA='';rL=-1;vis='';E.roAbre()}tab=t;if(t==='fit')sel='DR';if(!Q[sel]||t==='palos'&&!cfg.eqb.includes(sel))sel='DR';if(!cfg.eqb.includes(sel)&&t==='palos')sel=enB()[0];if(t==='bolsa'&&!ed&&!cfg.eqb.includes(sel))sel=enB()[0];if(sel!=='PT')dis=vuela(sel);t==='ropa'?k.eqShow('ropa'):ense(sel)}
+function cierra(){BO.sal();E.zonas();if(B3)B3.ve(false);k.head.visible=k.shaft.visible=true}
 const clin=()=>tone(520,780,.07,.14,'triangle'),no=()=>tone(220,150,.12,.16,'square');
 /* cambiar de modelo cambia las físicas, así que se vuelve a montar lo que toque */
 function pone(id,n){const f=Q[id].kind;if(solo)cfg.eqm[id]=n;else{eqn[f]=n;for(const i in cfg.eqm)if(Q[i]&&Q[i].kind===f)delete cfg.eqm[i]}}
@@ -90,6 +91,7 @@ function mete(id){const i=cfg.eqb.indexOf(id);if(id==='PT'){no();toast(LX('El pu
  else{if(cfg.eqb.length>=MAX){no();const c=X('.eqC');if(c){c.classList.remove('eqZ');void c.offsetWidth;c.classList.add('eqZ')}toast(LX('Ya llevas 14','You already have 14'),LX('Quita uno para meter otro','Take one out to add another'),1800);return ense(id)}cfg.eqb.push(id);clin()}
  E.zonas();ense(id);save()}
 R.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(tab==='bolas'&&BO.toca(d)){clin();ui();return}
  if(d.tab){tock();abre(d.tab)}
  else if(d.p){tock();ense(d.p)}else if(d.q)mete(d.q)
  else if(d.m){pone(sel,d.m);clin();ense(sel);save()}else if(d.s){tock();solo=+d.s;ui()}
@@ -102,6 +104,7 @@ R.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  else if(d.x==='e'){tock();ed=ed?0:1;abre('bolsa')}else if(d.x==='v'){tock();abre('palos')}
  else if(d.x==='p'){tock();const i=ci(cfg.eqb.includes(sel)?sel:enB()[0]);wipe(()=>{k.eqClose();const z=i===9?'putt':'range';if(z==='range')cfg.cl.range=i;k.enter(z)})}
  else if(d.x==='f'){tock();fitGo()}else if(d.x==='r'){recPon()}};
+R.addEventListener('input',e=>{if(e.target.classList.contains('blN'))BO.mia({n:k.feo(e.target.value)?'':e.target.value})});
 addEventListener('keydown',e=>{if(!E.on()||!k.GE()||$('bx').classList.contains('on'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(tab==='bolsa'){const l=enB();tock();ense(l[(l.indexOf(sel)+(e.key==='ArrowRight'?1:-1)+l.length)%l.length])}else if(tab==='palos')salta(e.key==='ArrowRight'?1:-1)}else if(e.key==='Escape')X('[data-x=b]').click()});
 /* ---------- Bolsa a mano mientras juegas: tocar el nombre del palo ---------- */
 const RK=document.createElement('div');RK.id='eqRk';RK.className='pill';RK.hidden=true;document.body.append(RK);const cn=$('cName').parentElement,cierraRk=()=>{RK.hidden=true};
@@ -126,7 +129,8 @@ const azar=n=>{let s=n;const r=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|
  mide=a=>{const o={},n=a.length,PR={p:cfg.assist==='real'?2.4:2,s:.24,l:.2,h:.14};for(const x of['p','s','l','h']){const m=a.reduce((q,r)=>q+r[x],0)/n,v=a.reduce((q,r)=>q+(r[x]-m)**2,0);o[x]=[m*n/(n+(x==='h'?0:1)),Math.sqrt((v+3*PR[x]**2)/(n+2))]}for(const x of['sp','b'])o[x]=a.reduce((q,r)=>q+r[x],0)/n;return o},
  verde=()=>({h:0,hf:0,hr:0,k:'green'}),coste=d=>1+.62*Math.log(1+.55*d)+(d>11?.35:0);
 /* repite el gesto n veces con un palo y un modelo, y le suma lo que en el campo no depende del palo (apuntar, elegir distancia, viento). Devuelve lo que cuesta y dos números para enseñar */
-function prueba(id,mo,e,n=130){const c=CLUBS[ci(id)],v=c.g.id;Golf.viste(c,mo);const kk=c.kind==='wedge'?.5:1,g=azar(77),g2=azar(5),A=cfg.assist,w=c.kind==='wedge',t=c.kind==='putt',hit=(p,s,l,h)=>{const o=w||t?Golf.short(c,t?bs:e.b,l,p,s,1,A):Golf.shot(c,e.b,e.sp,p,s,1);return o.whiff||o.shank?null:Golf.high(o,c,Math.max(-1,Math.min(1,h)))};let bs=e.b,C=0,a=0,z=0,N=0;
+function prueba(...a){const v=BO.on?{...Golf.BL}:null;if(v)Golf.bola(null);/* los palos se comparan con la bola de siempre */const r=prueba_(...a);if(v)Golf.bola(v);return r}
+function prueba_(id,mo,e,n=130){const c=CLUBS[ci(id)],v=c.g.id;Golf.viste(c,mo);const kk=c.kind==='wedge'?.5:1,g=azar(77),g2=azar(5),A=cfg.assist,w=c.kind==='wedge',t=c.kind==='putt',hit=(p,s,l,h)=>{const o=w||t?Golf.short(c,t?bs:e.b,l,p,s,1,A):Golf.shot(c,e.b,e.sp,p,s,1);return o.whiff||o.shank?null:Golf.high(o,c,Math.max(-1,Math.min(1,h)))};let bs=e.b,C=0,a=0,z=0,N=0;
  if(t){for(const[D_,k_]of[[2.5,.5],[8,.5]]){let lo=.02,hi=1.3;for(let i=0;i<16;i++){bs=(lo+hi)/2;const b=Golf.launch(hit(0,0,0,0),true);b.gnd=verde;Golf.run(b);b.p[0]<D_+.45?lo=bs:hi=bs}
    for(let i=0;i<n;i++){const o=hit(e.p[0]+e.p[1]*g(),e.s[0]+e.s[1]*g(),e.l[0]+e.l[1]*g(),e.h[0]+e.h[1]*g());if(!o)continue;if(c.g.jit)o.v*=1+c.g.jit*g();o.dir+=1.2*g();const b=Golf.launch(o,true);b.gnd=verde;b.cup=[D_,0];Golf.run(b);const d=b.mode==='hole'?0:Math.hypot(b.p[0]-D_,b.p[2]);C+=k_*(d?coste(d)+.9:1)/n;if(D_>5)z+=d/n;else a+=!d/n}}}
  else{const vu=o=>{const b=Golf.launch(o,false);if(id!=='DR')b.gnd=verde;return Golf.run(b)},T0=vu(hit(0,0,0,e.h[0])).p[0];

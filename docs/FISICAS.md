@@ -76,6 +76,12 @@ A igual distancia, el híbrido sube más y sale mejor del rough y el hierro larg
 
 **Fitting** (`analiza` en `equipo/pantalla.js`). Guarda el gesto de cada bola (camino, contacto, ritmo, altura), no el resultado. Con once bolas largas mide cuánto varía el jugador, lo mezcla con un jugador medio, y repite 130 golpes por modelo en las físicas del juego. `AJ` y `NI` corrigen el resultado para que diga lo mismo que las vueltas simuladas (`tools/balance/calfit.js`): RING a quien más falla, Feetleist a quien repite el gesto. Si se cambia el balance de un palo hay que volver a pasar `calfit.js`.
 
+#### Bolas de marca (modo pruebas, `pru('bo')`)
+
+`Golf.bola(o)` pone la bola y `launch` la aplica una vez a cada golpe. Números en `equipo/bolas.js`: `v` velocidad con palos largos, `la` grados de más, `sl` y `sw` spin con palos largos y con wedges, `cur` cuánto curva, `wd` cuánto la mueve el viento y `pl` cuánto se nota la cara del putter. Con la bola de siempre (`bola(null)`) no cambia ni un decimal. Al cambiar de bola hay que vaciar lo ya calculado: `bolaCambia` en `index.html`.
+
+Golpes por vuelta frente a la de siempre, según el jugador simulado (menos es mejor; el ruido es de unas tres décimas): Donut de −0,8 a +0,1; Globo de −0,8 a +0,7; FP5 de −0,2 a +0,2; Dardo de −0,9 a +0,5; Toe V1 de −0,3 a +0,4; Toe V1x de −0,4 a +0,8.
+
 #### Tipos de golpe (publicado el 28 dic, `PRU_OK.tg`)
 
 La barra entera deja de ser siempre el golpe entero: la subida se multiplica por `tgK()` antes de llegar a `Golf.short`.

@@ -1,0 +1,4 @@
+const S=require('./sim.js'),G=S.C.G,B=JSON.parse(require('fs').readFileSync('bolas.json'));const[,,js,n0='22',n1='70']=process.argv;
+Object.assign(G.GEAR.wood,{x:{...G.GEAR.wood[G.DEF.wood]}});for(const[f,o]of[['wood',{}],['iron',{sc:.12}],['wedge',{spin:.95,top:6900}]]){const b=G.GEAR[f][f==='wedge'?'rust':G.DEF[f]];G.GEAR[f].fg={...b,...o};G.equip(f,'fg')}
+const h=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h>>>0};const T=S.T.sort((a,b)=>h(a.h+''+a.st)-h(b.h+''+b.st)).slice(0,40),A=S.APs.slice(0,70),W=S.WE.filter(s=>S.C.HY[s.h]).slice(0,60);
+for(const j of js.split(',')){let z;for(const k in B){G.bola(k==='cubo'?null:{id:k,...B[k]});const d=S.driver(j,+n0,+n1,T).e*14,i=S.hierro(j,12,36,A).e*11,w=W.length?S.hierro(j,12,30,W,[7,8]).e*5:0;z??=[d,i,w];const D=[d-z[0],i-z[1],w-z[2]];console.log(j.padEnd(8),k.padEnd(6),D.map(x=>x.toFixed(2).padStart(6)).join(' '),'total',(D[0]+D[1]+D[2]).toFixed(2))}}
