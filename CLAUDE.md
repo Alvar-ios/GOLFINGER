@@ -68,6 +68,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 - Niveles, rachas y regalos (31 dic, parche 145, **en modo pruebas**: `pru('ni')`, que enciende también `cu` y `bo`). Código en `equipo/nivel.js`, datos en `cfg.nv` (solo en el móvil).
   - Jugar da puntos (`hoyo`; una vuelta de 18, unos 300) y cada nivel da un regalo a elegir entre tres piezas (`oferta`). El nivel n pide 100·(n+1) puntos más que el anterior, hasta 1.000. Sin monedas ni tienda (decidido con Álvaro). Tocar una pieza con candado la apunta para el próximo regalo de su rareza.
   - Que cueste (pedido por Álvaro, parche 146): regalo raro en los niveles múltiplos de 3 y épico en los de 5, los dos cerrados hasta superar una prueba de golf (`PRB`), que se puede cambiar por otra empezando de cero. Los pendientes van en `cfg.nv.l`.
+  - Categorías por hándicap (idea de Álvaro, parche 147): Caddie, Socio, Amateur (6), Scratch (0), Pro (−4) y Leyenda (−7), según el mejor hándicap que se ha tenido; no se pierden. Cada una abre cuatro piezas propias (`CA`) y da un regalo, y cada punto que baja el hándicap da 100 puntos. Los cortes salen de los hándicaps de Golfinger (mediana −1 el 31 de diciembre), que son mucho más bajos que en el golf de verdad: revisarlos si cambia la gente.
   - Racha: un día cuenta con terminar 3 hoyos. Regalo raro cada 7 días y épico cada 30, sin prueba; los protectores salvan un día sin jugar cada uno.
   - 134 piezas con candado; 21 salen de un trofeo (`TP`). Libres: cuerpo, facciones y pelo normales, todos los colores, ropa básica y la de las marcas. Lo jugado hasta ahora cuenta para el nivel (con tres regalos de bienvenida como mucho) y lo que se lleva puesto no se quita.
   - Para publicarlo falta guardar el nivel en el servidor, para que no se pierda al cambiar de móvil.
@@ -109,7 +110,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 ## Código
 
 - El juego está en `index.html` (≈1 MB: físicas y fuentes); sin compilación y three.js desde jsDelivr. Los hoyos van en teselas (`campos/cn`, `campos/pe`, `campos/va`, `campos/cc`, `campos/pb`, `campos/mu`) que se bajan al jugarlas; la música en `musica/` y los golpes en `sonidos/`. Si se regenera una tesela, subir el `?v=` de `bajaTile`.
-- Los cambios grandes se hacen con parches en `tools/patches/` (del 117 al 146: peso y rendimiento, anti-reinicio, repeticiones con cámaras, portada, equipo nuevo, reiniciar la vuelta, tipos de golpe, novedades, visitas para el panel y cuenta que no se pierde).
+- Los cambios grandes se hacen con parches en `tools/patches/` (del 117 al 147: peso y rendimiento, anti-reinicio, repeticiones con cámaras, portada, equipo nuevo, reiniciar la vuelta, tipos de golpe, novedades, visitas para el panel y cuenta que no se pierde).
 - `<script id="phys">` define `Golf` (físicas, ejecutable en Node). El swing se interpreta en `cross` y `hit`.
 - El HUD es HTML superpuesto al canvas 3D.
 - Documentación: `docs/FISICAS.md`, `docs/CAMPOS.md`, `docs/COLABORACION.md`, `tools/README.md`.
