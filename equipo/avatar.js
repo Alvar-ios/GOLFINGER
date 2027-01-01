@@ -1,4 +1,4 @@
-/* «Tu jugador»: cara, cuerpo, pelo, ropa, gorras, accesorios, bola y estela. EN PRUEBAS (interruptor «cu»). index.html le pasa sus piezas con AVAinit(k) y la usa como window.AVA.
+/* «Tu jugador»: cara, cuerpo, pelo, ropa, gorras, accesorios, bola y estela. Para todos desde el 1 de enero de 2027. index.html le pasa sus piezas con AVAinit(k) y la usa como window.AVA.
    Todo lo elegido vive en cfg.av y no toca ni cfg.ch ni cfg.eqr: al apagar el interruptor vuelve el jugador de siempre. Solo es aspecto: ni físicas ni distancias.
    AVA.M() da la ficha que entienden buildMan() y tvCara(); la cara la hace AVA.cara y lo que va encima de la ropa, AVA.viste. La pantalla está en avatar-ui.js */
 window.AVAinit=k=>{
@@ -15,7 +15,7 @@ const mezcla=(d,o)=>{for(const q in d)if(o&&o[q]!==undefined&&o[q]!==null){if(d[
 function nace(){const a=DEF(),c=cfg.ch||{},e=cfg.eqr||{},X=a.x=c.x?1:0;a.s=c.s||a.s;a.hc=c.hc||a.hc;a.h=(X?['coleta','mono','melena']:['corto','rizado','rapado'])[c.h||0]||a.h;
  if(X){a.f.de=['pest'];a.f.bo='sonrisa';a.f.bc='#cf4b45';a.a.pe='bolita';a.a.pk='#fffdf6';a.a.so='visera'}
  a.t.c=c.t||0;a.t.k=c.tc||a.t.k;a.t.a=osc(a.t.k);a.p.c=c.p||0;a.p.k=c.pc||a.p.k;a.p.a=osc(a.p.k);a.g.n=c.g?1:0;a.g.k=c.gc||a.g.k;a.z.c=c.z||0;a.z.k=c.zc||a.z.k;a.z.a=lum(a.z.k)>.5?(a.z.c?'#ff5a3c':shade(a.z.k,.66)):'#fffdf6';
- for(const[q,d]of[['t','t'],['p','p'],['g','g'],['z','z']])if(e[q])a[d].m=e[q];if(e.c)a.a.sm=e.c;a.o.k=(k.PREM.find(q=>q[0]==='bo'&&q[1]===(cfg.bo||0))||[])[4]||'#ffffff';return a}
+ for(const[q,d]of[['t','t'],['p','p'],['g','g'],['z','z']])if(e[q])a[d].m=e[q];if(e.c)a.a.sm=e.c;a.o.k=(k.PREM.find(q=>q[0]==='bo'&&q[1]===(cfg.bo||0))||[])[4]||'#ffffff';const e_=k.PREM.find(q=>q[0]==='es'&&q[1]===(cfg.es||0));if(e_){if(e_[1]>2)a.o.es=e_[1];else a.o.ek=e_[4]}return a}
 let A=cfg.av=cfg.av?mezcla(DEF(),cfg.av):nace();
 const nuevo=a=>{A=cfg.av=mezcla(DEF(),a);Mc=null;return A};
 /* ---------- La ficha para dibujar ---------- */
