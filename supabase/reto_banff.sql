@@ -1,4 +1,4 @@
--- Reto de Reyes, en Banff (2 a 6 de enero de 2027): tabla propia, no toca scores ni rounds. Aplicado el 1 de enero (migración golf_reto_banff), con el OK de Álvaro.
+-- Reto de Reyes, en Banff (2 a 6 de enero de 2027): tabla propia, no toca scores ni rounds. Aplicado el 1 de enero (migración golf_reto_banff), con el OK de Álvaro. Abierto antes de lo previsto, el 1 de enero a las 20:30 (migración golf_reto_banff_abre_ya).
 create table golf.banff(player uuid not null references golf.players(id) on delete cascade, rid uuid not null, total smallint not null, sc smallint[] not null,
  test boolean not null default false, at timestamptz not null default now(), primary key(player,rid));
 create index banff_total on golf.banff(test,total,at);
@@ -8,7 +8,7 @@ create or replace function public.golf_banff(p_code text, p_rid uuid, p_sc integ
 declare i uuid := golf.who(p_code); t int; mejor int; pos int; tot int; te boolean := coalesce(p_test,false); begin
  if p_rid is null or p_sc is null or array_ndims(p_sc) is distinct from 1 or cardinality(p_sc)<>18 or exists(select 1 from unnest(p_sc) x where x is null or x not between 1 and 40) then raise exception 'Datos no válidos.'; end if;
  select sum(x) into t from unnest(p_sc) x; if t<45 then raise exception 'Datos no válidos.'; end if;
- if not te and now() < '2027-01-02 00:00:00+01'::timestamptz then raise exception 'El reto no ha empezado.'; end if;
+ if not te and now() < '2027-01-01 20:30:00+01'::timestamptz then raise exception 'El reto no ha empezado.'; end if;
  -- se cierra la noche del 6 de enero; dos horas de margen para quien esté terminando
  if not te and now() >= '2027-01-07 02:00:00+01'::timestamptz then raise exception 'El reto ha terminado.'; end if;
  if (select count(*) from golf.banff where player=i and at>now()-interval '1 day')>=40 then raise exception 'Demasiados resultados por hoy.'; end if;
