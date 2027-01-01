@@ -1,4 +1,4 @@
--- Nombres sin repetir (pedido por Álvaro, 1 ene 2027). PENDIENTE de su OK para aplicarlo.
+-- Nombres sin repetir (pedido por Álvaro, 1 ene 2027). Aplicado el 1 ene 2027 (migración golf_nombres_unicos).
 -- Al darse de alta o cambiarse de nombre no se puede coger uno que ya tenga otro. Da igual mayúsculas, tildes, espacios o puntos: «Álvaro G.» y «alvarog» son el mismo.
 -- No toca a nadie: quien ya tiene un nombre repetido lo conserva. Dos funciones nuevas y dos cambiadas (golf_join y golf_edit); sin tablas ni datos.
 create function golf.nk(s text) returns text language sql immutable set search_path to '' as
