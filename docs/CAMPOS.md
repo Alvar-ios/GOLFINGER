@@ -197,3 +197,17 @@ Lo que hay que saber:
 - El búnker del centro del green de Riviera se juega bien con la barra que propone el juego: hay que pasar por encima o rodearlo, el putt recto acaba dentro.
 
 Pendiente antes de publicarlo: citar a OpenStreetMap y a quien da el terreno, migración de la base de datos, Competir y nombres.
+
+## 15. Banff Springs, nevado (ene. 2027, en modo pruebas)
+
+Hoyos 601-618, recorrido `o`, campo `z`, teselas `NA` a `NH`. Interruptor `bf`. Es el campo del reto de Reyes: la idea es que solo se pueda jugar en el reto.
+
+Scripts en `tools/banff/` (carpeta de trabajo `bf/`), en este orden:
+
+1. `cfg.py` (origen UTM 11N, recuadros y hoyos de cada tesela) y `get.py` + `osm2.py`: OpenStreetMap. Trae los 18 hoyos, calles, greens, salidas y búnkeres de verdad; con `dat.py` la tarjeta cuadra con el mapa a pocos metros.
+2. `sat.py`: media de varios veranos de Sentinel-2 (Copernicus), para saber dónde hay bosque y dónde roca.
+3. `relieve.py`: MRDEM-30 (Recursos Naturales de Canadá). No hay LiDAR público ahí. Se quita la pendiente del río (todo el Bow queda a cota 0), las montañas suben un 25 % más y se hacen a mano las salidas altas del 4 y del 15. Las caídas de los greens también son a mano, en `CAI` de `build_bf.py`, con la descripción de cada hoyo.
+4. `capas.py` (suelo pintado, orillas y roca), `build_bf.py <A..H>` con `veg_bf.py`, `alrededor.py` y `holes_bf.py`. `pon.sh` lo copia al juego y aplica `patch152.py`.
+5. Pruebas: `bfv.py` (vistas), `bfc.py` (fotos libres), `bfk.py` (robot) y `bfm.py` (menús). En `bfv.py`, `HUELLA` es `PRUH`.
+
+Lo que es distinto (`tools/patches/p152/nieve.js`): la tesela lleva `nv:1`. Montañas de verdad hasta 17 km en tres mallas, con roca en estratos, nieve en las repisas y bosque hasta su cota. La luz cambia con el hoyo (`NVM`, `nvHora`): amanecer 1-3, día 4-11, tarde 12-15, ocaso 16-17 y noche con aurora el 18. Al salir, `nvFuera` devuelve la luz de siempre. No cambia ninguna física: la nieve se juega como rough.
