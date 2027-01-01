@@ -1,0 +1,34 @@
+# Parche 148: final del Reto Navideño. Botón de la clasificación en la portada, felicitación a los diez del gorro y gorro como insignia en el perfil. Uso: python3 patch148.py index.html
+import sys
+f=sys.argv[1];s=open(f,encoding='utf-8').read()
+def R(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:120]);s=s.replace(a,b)
+R("const HATS=new Map(),","""/* los diez del gorro de 2026: [código, puesto, golpes]. Fijo, para que la insignia no cambie si alguien se borra o se oculta. Con empate a golpes, mismo puesto y mismo gorro */
+const XRW=[['DS957C',1,50],['6ZK9KE',2,52],['MQC4MJ',3,55],['KFWU6A',4,57],['RSVEZT',4,57],['JKH9TD',6,58],['8JKE3K',6,58],['RQ46YE',6,58],['TCAKVA',9,59],['98RG5J',9,59]],xrG=t=>XRW.find(q=>q[0]===t),xrFin=()=>!RETO.test&&Date.now()>=RETO.fin;
+const HATS=new Map(),""")
+R("xrV=()=>XM&&(RETO.act||RETO.test),xrT=()=>xrV()&&CP.xm!==0,","xrV=()=>XM&&(RETO.act||RETO.test)||!!CP.xf,xrT=()=>xrV()&&(xrFin()?CP.xm===1:CP.xm!==0),")
+R("hatsSet=t=>{if(!Array.isArray(t))return;HATS.clear();t.forEach((x,i)=>HATS.set(x,htier(i+1)));meHat()}","hatsSet=t=>{if(!Array.isArray(t))return;HATS.clear();if(xrFin()){if(RETO.act)XRW.forEach(q=>HATS.set(q[0],htier(q[1])))}else t.forEach((x,i)=>HATS.set(x,htier(i+1)));meHat()}")
+R("api('xmas_board',{p_code:ME()||null,p_test:!RETO.act});hatsSet(bx.top)","api('xmas_board',{p_code:ME()||null,p_test:RETO.test});hatsSet(bx.top)")
+R("async function hatsLoad(){if(!RETO.act&&!RETO.test)return;","async function hatsLoad(){if(!RETO.act&&!RETO.test)return;if(xrFin()){hatsSet([]);return}")
+R("return`.av.h-${k},.hti.h-${k}{","return`.av.h-${k},.hti.h-${k},.pz.h-${k}{")
+# ---------- insignia
+R("const tile=(k,x,sub)=>","const xg=xrG(o.tag),ins=xg?`<h3 class=\"ph\">${LX('Insignias','Badges')}</h3><button type=\"button\" class=\"pill pf-in h-${htier(xg[1])}\" data-xrf><img src=\"${HIMG[htier(xg[1])].src.replace(/\"/g,'&quot;')}\" alt=\"\"><span><b class=\"big\">${LX('Reto Navideño 2026','Christmas Challenge 2026')}</b><small>${LX(`${xg[1]}.º del mundo, con ${xg[2]} golpes`,`#${xg[1]} in the world, with ${xg[2]} shots`)}</small></span></button>`:'';\n const tile=(k,x,sub)=>")
+R("return `<div class=\"pf\">${hero}${s.holes?","return `<div class=\"pf\">${hero}${ins}${s.holes?")
+R("else if(has('hcp'))hcpBox(d.hcp);","else if(has('hcp'))hcpBox(d.hcp);else if(has('xrf')){CP.xf=1;CP.xm=1;cpOpen('w')}")
+# ---------- portada
+R("$('xrc').hidden=!retoOn();$('bXr').onclick=retoOpen;","$('xrc').hidden=!(retoOn()||XM&&RETO.act&&xrFin());$('bXr').onclick=retoOpen;if(xrFin()){$('xrc').classList.add('fin');$('xrD').textContent=LX('Ver la clasificación final','See the final leaderboard');$('bXr').onclick=()=>{tock();CP.xm=1;cpOpen('w')}}")
+R("""/* ---------- Trofeos, mini retos del range y evento""","""/* al entrar uno de los diez, una vez: la enhorabuena. Espera al menú, sin nada abierto encima */
+function xrGana(g){cfg.xrG=1;save();const k=htier(g[1]),ini=hx(((cfg.me&&cfg.me.name)||cfg.nom||'?').trim()[0]||'?').toUpperCase(),no=hx((cfg.me&&cfg.me.name)||''),q_={g:LX('de oro','gold'),s:LX('de plata','silver'),b:LX('de bronce','bronze'),r:LX('de Papá Noel','Santa'),e:LX('de paje','elf')}[k];
+ box(`<div id="xrX" class="gn"><div class="gcf" aria-hidden="true">${Array.from({length:34},(_,i)=>`<i style="left:${(i*37+11)%100}%;background:${['#ff5a3c','#ffc93c','#8fe06a','#6cc4ff','#ff9fc0'][i%5]};animation-delay:${-(i*.43%4.2).toFixed(2)}s;animation-duration:${(3.2+i%4*.45).toFixed(2)}s"></i>`).join('')}</div><div class="bd1"><div class="pz h-${k}"><span class="ry"></span><span class="av1">${ini}</span><h3>${LX('¡Enhorabuena','Congratulations')}${no?', '+no:''}!</h3><p class="pu">${LX(`${g[1]}.º del mundo`,`#${g[1]} in the world`)}</p><p>${LX(`en el Reto Navideño, con ${g[2]} golpes`,`in the Christmas Challenge, with ${g[2]} shots`)}</p></div><p class="nt2">${LX(`El gorro ${q_} es tuyo. Lo llevas de insignia en tu perfil, para siempre.`,`The ${q_} hat is yours. It stays on your profile as a badge, for good.`)}</p><button type="button" class="pill big go">${LX('Ver mi insignia','See my badge')}</button><button type="button" class="lk2" data-l>${LX('Ver la clasificación final','See the final leaderboard')}</button><button type="button" class="lk3" data-c>${LX('Cerrar','Close')}</button></div></div>`,q=>{q.onclick=null;q.scrollTop=0;const L=e=>q.querySelector(e);L('.go').onclick=()=>{tock();unbox();cpOpen('y')};L('[data-l]').onclick=()=>{tock();unbox();CP.xf=1;CP.xm=1;cpOpen('w')};L('[data-c]').onclick=()=>{tock();unbox()}})}
+(()=>{if(cfg.xrG||!xrFin()||!ME())return;let n=0;const t0=Date.now(),f=()=>{if(cfg.xrG)return;const g=myTag&&xrG(myTag);if(myTag&&!g)return;const t=g&&S.ph==='menu'&&!$('m1').hidden&&!GE&&!wiping&&!['bx','set','cmp','dv','man'].some(k=>$(k).classList.contains('on'))&&!document.body.classList.contains('cmp');if(t){if(++n>1){xrGana(g);return}}else n=0;if(g||Date.now()-t0<60000)setTimeout(f,450)};setTimeout(f,1500)})();
+/* ---------- Trofeos, mini retos del range y evento""")
+R("""/* tarjeta del reto de Navidad: una escena""",""".hc_.fin>#bXr{height:var(--h2)!important}#xrc.fin .gui{display:none}#xrc.fin .im{background-size:cover;background-position:50% 74%}#xrc.fin .tx{gap:4px}#xrc.fin .tx b{font-size:clamp(21px,3.7vh,26px)}
+/* insignias del perfil */
+.pf .pf-in{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:10px 14px;text-align:left;background:linear-gradient(100deg,#16286b,#3558b5);color:#fff}.pf-in img{width:64px;height:auto;display:block}.pf-in span{display:grid;gap:3px}.pf-in b{font-size:20px;line-height:1.05}.pf-in small{font:800 14px/1.2 Nunito,sans-serif}.pf-in.h-g{background:linear-gradient(100deg,#8a5a00,#d99a00)}.pf-in.h-b{background:linear-gradient(100deg,#6a3211,#b5682f)}
+/* enhorabuena a los del gorro */
+#xrX.gn{position:relative}#xrX.gn .bd1{padding-top:16px}#xrX.gn .pz{padding-bottom:18px;gap:6px}#xrX.gn .av1{width:112px;height:112px;font-size:60px;margin-top:62px;margin-bottom:8px}#xrX.gn .ry{top:120px}#xrX.gn .pu{font:400 34px/1 "Lilita One",Nunito,sans-serif}#xrX.gn .nt2{font:800 15.5px/1.4 Nunito,sans-serif}#bxI #xrX.gn .big.go{font-size:25px;min-height:62px;position:relative;bottom:0}#xrX .lk3{border:0;background:none;color:#cfe2ff;font:800 15px/1 Nunito,sans-serif;min-height:44px;text-decoration:underline;cursor:pointer}
+#xrX .gcf{position:absolute;inset:0;overflow:hidden;z-index:6;pointer-events:none}#xrX .gcf i{position:absolute;top:-16px;width:10px;height:14px;border-radius:2px;animation:cfA 4s linear infinite}@keyframes cfA{to{transform:translate(18px,620px) rotate(2.2turn);opacity:.2}}@media(prefers-reduced-motion:reduce){#xrX .gcf{display:none}}
+/* tarjeta del reto de Navidad: una escena""")
+R("$('tjC')","$('tjC')",s.count("$('tjC')"))
+open(f,'w',encoding='utf-8').write(s)
