@@ -1,9 +1,23 @@
 {
+  "functions": { "api/enlace.js": { "includeFiles": "compartir/*-inicio-*.jpg" } },
+  "rewrites": [
+    {"source": "/v/:id", "destination": "/api/enlace?t=v&id=:id"},
+    {"source": "/d/:id", "destination": "/api/enlace?t=d&id=:id"},
+    {"source": "/g/:id", "destination": "/api/enlace?t=g&id=:id"},
+    {"source": "/f/:id", "destination": "/api/enlace?t=f&id=:id"},
+    {"source": "/h/:id", "destination": "/api/enlace?t=h&id=:id"},
+    {"source": "/putt/:id(es|en)", "destination": "/api/enlace?t=putt&id=:id"},
+    {"source": "/reto/:id(es|en)", "destination": "/api/enlace?t=reto&id=:id"},
+    {"source": "/reyes", "destination": "/api/enlace?t=reyes"},
+    {"source": "/:id(es|en)", "destination": "/api/enlace?t=inicio&id=:id"},
+    {"source": "/compartir/portada-:id(es|en).jpg", "destination": "/api/enlace?t=img&id=:id"}
+  ],
   "headers": [
-    { "source": "/app.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }, { "key": "Cache-Control", "value": "no-store" }] },
-    { "source": "/campos/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
-    { "source": "/musica/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
-    { "source": "/equipo/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
-    { "source": "/sonidos/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] }
+    {"source": "/app.json", "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}, {"key": "Cache-Control", "value": "no-store"}]},
+    {"source": "/campos/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800"}]},
+    {"source": "/musica/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800"}]},
+    {"source": "/equipo/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800"}]},
+    {"source": "/sonidos/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800"}]},
+    {"source": "/compartir/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800"}]}
   ]
 }
