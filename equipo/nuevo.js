@@ -54,7 +54,7 @@ const CAT=[
  Q=Object.fromEntries(CAT.map(q=>[q.id,q])),SERIE=['DR','3W','HY','4I','5I','6I','7I','8I','9I','PW','W52','SW','W60','PT'],MAX=14,BASE=CLUBS.map(c=>c.id),FAM0={...FAM},viejo={},eq=cfg.eqn,EXT=CAT.filter(q=>!BASE.includes(q.id));
 if(!Array.isArray(cfg.eqb)||!cfg.eqb.includes('PT')||cfg.eqb.length>MAX||cfg.eqb.length<2||cfg.eqb.some(i=>!Q[i]))cfg.eqb=[...SERIE];cfg.eqm=cfg.eqm||{};
 let act=0,neu=0,CL={};
-const ci=id=>CLUBS.findIndex(c=>c.id===id),yd=i=>CLUBS[i].b.carry,bolsa=()=>CAT.filter(q=>cfg.eqb.includes(q.id)).map(q=>ci(q.id)).sort((a,b)=>a===9?1:b===9?-1:yd(b)-yd(a)),
+const ci=id=>CLUBS.findIndex(c=>c.id===id),yd=i=>CLUBS[i].b.carry,/* en el Reto de Reyes la bolsa la ponen los Reyes (window.GFP) */lleva=i=>(window.GFP||cfg.eqb).includes(i),bolsa=()=>CAT.filter(q=>lleva(q.id)).map(q=>ci(q.id)).sort((a,b)=>a===9?1:b===9?-1:yd(b)-yd(a)),
  /* qué modelo lleva cada palo: el suyo, o el de su familia. En el fitting, todos el del medio */
  modelo=id=>{const f=Q[id].kind;if(neu)return Object.keys(P[f])[1];const m=cfg.eqm[id];return m&&P[f][m]?m:eq[f]},
  hole=()=>bolsa(),cortos=()=>bolsa().filter(i=>i!==9).reverse(),

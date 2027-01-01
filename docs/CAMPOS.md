@@ -211,3 +211,5 @@ Scripts en `tools/banff/` (carpeta de trabajo `bf/`), en este orden:
 5. Pruebas: `bfv.py` (vistas), `bfc.py` (fotos libres), `bfk.py` (robot) y `bfm.py` (menús). En `bfv.py`, `HUELLA` es `PRUH`.
 
 Lo que es distinto (`tools/patches/p152/nieve.js`): la tesela lleva `nv:1`. Montañas de verdad hasta 17 km en tres mallas, con roca en estratos, nieve en las repisas y bosque hasta su cota. La luz cambia con el hoyo (`NVM`, `nvHora`): amanecer 1-3, día 4-11, tarde 12-15, ocaso 16-17 y noche con aurora el 18. Al salir, `nvFuera` devuelve la luz de siempre. No cambia ninguna física: la nieve se juega como rough.
+
+Reto de Reyes: el campo se juega del 2 al 6 de enero solo con tres palos y el putter; reglas y código en `CLAUDE.md` y `tools/patches/p152/reto.js`.
