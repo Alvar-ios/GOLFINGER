@@ -96,6 +96,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 - Bienvenida (`bienve`): la primera vez sale una ventana para entrar solo con un nombre, sin correo, o jugar sin él (`cfg.bien`). Si se llega con un enlace, no sale.
 - La cuenta no se pierde (29 dic, parche 131): además del navegador (`cfg.me`), el código va en una cookie que pone el servidor (`api/yo.js`, función de Vercel; `YO` en el juego). Safari borra lo guardado a los 7 días sin jugar y el icono de inicio arranca vacío, pero copia las cookies. `#yo=CÓDIGO` trae la cuenta de otro navegador: lo lleva la dirección solo mientras se ven los pasos de Instalar, y es el enlace de «Pasar a otro móvil» del perfil. En ventanas privadas avisa (`PRV`). Al cambiar de dominio, las cuentas no pasan solas: habrá que llevarlas con `#yo=`.
 - Iconos propios (**para todos** desde el 29 de diciembre, `PRU_OK.ic`, parches 132 y 133): trazo de la bolsa y la diana (contorno azul, relleno plano) con ideas de golf. Se dibujan en `tools/iconos/iconos.py` y en el juego están en `ICO`; `ICP` dice qué botón lleva cuál. La pausa, dos barras (los tees no gustaron). No se han usado iconos de terceros.
+- Nombres sin repetir (pedido por Álvaro, 1 ene, parche 155): al darse de alta o cambiarse de nombre no vale uno que ya tenga otro, sin mirar mayúsculas, tildes ni espacios; se proponen dos libres (`nomCog`). La regla está en `supabase/nombres_unicos.sql`, **pendiente de aplicar**. Quien ya lo tenía repetido lo conserva.
 - Nombres: `feo()` rechaza los ofensivos al ponerlos y los tapa en las tablas. Al tocar un nombre en una tabla se puede ocultar o denunciar (correo a `MAIL`).
 - Páginas de texto en español e inglés: `privacidad/`, `soporte/` y `reglas/` (las pide el App Store y se enlazan desde Ajustes).
 
@@ -128,7 +129,7 @@ Juego de golf 3D cartoon para navegador, jugado con un dedo o con el ratón. Pub
 ## Código
 
 - El juego está en `index.html` (≈1 MB: físicas y fuentes); sin compilación y three.js desde jsDelivr. Los hoyos van en teselas (`campos/cn`, `campos/pe`, `campos/va`, `campos/cc`, `campos/pb`, `campos/mu`, `campos/bf`) que se bajan al jugarlas; la música en `musica/` y los golpes en `sonidos/`. Si se regenera una tesela, subir el `?v=` de `bajaTile`.
-- Los cambios grandes se hacen con parches en `tools/patches/` (del 117 al 154: peso y rendimiento, anti-reinicio, repeticiones con cámaras, portada, equipo nuevo, reiniciar la vuelta, tipos de golpe, novedades, visitas para el panel y cuenta que no se pierde).
+- Los cambios grandes se hacen con parches en `tools/patches/` (del 117 al 155: peso y rendimiento, anti-reinicio, repeticiones con cámaras, portada, equipo nuevo, reiniciar la vuelta, tipos de golpe, novedades, visitas para el panel y cuenta que no se pierde).
 - `<script id="phys">` define `Golf` (físicas, ejecutable en Node). El swing se interpreta en `cross` y `hit`.
 - El HUD es HTML superpuesto al canvas 3D.
 - Documentación: `docs/FISICAS.md`, `docs/CAMPOS.md`, `docs/COLABORACION.md`, `tools/README.md`.
