@@ -68,6 +68,22 @@ raw=f1m(gf(z5,2.4)).astype(float);h=f1m(gf(z5,1.5)).astype(float);big=f1m(gf(z5,
 k=sm(-1,1.5,D['fairway']);h=h*(1-k)+f1m(gf(z5,3.4))*k           # calles: suaves, con sus ondulaciones
 w=D['water']                                                 # fondo del mar y orilla limpia
 bed=np.where(w>0,-.12-.20*np.clip(w,0,12.6)-.02*np.clip(w,0,3)**2,np.maximum(h,.12+.05*np.minimum(-w,6)));k=sm(-1.2,.4,w);h=np.where(w>-1.2,np.maximum(h,.1)*(1-k)+bed*k,np.maximum(h,.15));h=np.where(w>.4,bed,h)
+# peralte contenido: en las calles que no paran la bola (rueda con 0,17) se gira el terreno alrededor de la línea de juego. hoyo:(peralte máximo, m hasta volver al terreno real)
+PER={3:(.095,45)} if 'peralte' in sys.argv else {}
+for n,(mx_,an_) in PER.items():
+    if n not in MI:continue
+    q=np.array(HOLE[n],float);q[-1]=GC[n];l=np.r_[0,np.cumsum(np.hypot(*np.diff(q,axis=0).T))];tt_=np.arange(0,l[-1],1.);Lx=gf(np.interp(tt_,l,q[:,0]),8,mode='nearest');Lf=gf(np.interp(tt_,l,q[:,1]),8,mode='nearest')
+    from scipy.spatial import cKDTree
+    from scipy.ndimage import map_coordinates as mc
+    ux,uf=np.gradient(Lx),np.gradient(Lf);m_=np.hypot(ux,uf);ux/=m_;uf/=m_;at_=lambda x,y:mc(h,[np.asarray(y)-f0-.5,np.asarray(x)-x0-.5],order=1,mode='nearest')
+    c0=gf(at_(Lx,Lf),7,mode='nearest');W_=np.arange(-20,21,2.);cr_=np.array([np.polyfit(W_,at_(Lx[i]-uf[i]*W_,Lf[i]+ux[i]*W_),1)[0] for i in range(len(Lx))]);cr_=gf(cr_,10,mode='nearest');giro=np.sign(cr_)*np.maximum(0,np.abs(cr_)-mx_*np.tanh(np.abs(cr_)/mx_))   # lo que sobra de peralte en cada metro de la línea
+    d_,j_=cKDTree(np.c_[Lx,Lf]).query(np.c_[X.ravel(),F.ravel()]);d_=d_.reshape(X.shape);j_=j_.reshape(X.shape);w_l=-(X-Lx[j_])*uf[j_]+(F-Lf[j_])*ux[j_]
+    ca=sm(-an_,0,D['fairway'])*sm(0,25,np.minimum.reduce([X-x0,x1-X,F-f0,f1-F]))*(1-sm(20,45,-D['inb']))*sm(0,30,j_)*sm(0,45,len(Lx)-1-j_)
+    for m_n,g_m in G.items():
+        if m_n!=n:ca=ca*(1-sm(-14,-5,sdf(g_m)))
+    LS={k_:LineString(v) for k_,v in HOLE.items()};ot=[p for p in FWS if inT(p,3) and min(LS,key=lambda k_:LS[k_].distance(Polygon(p).buffer(0).centroid))!=n]   # las calles de los demás hoyos no se tocan
+    if ot:ca=ca*(1-sm(-20,-4,sdf(fill(ot))))
+    dz=-gf(np.clip(w_l,-45,45)*giro[j_]*ca,3);h=h+dz;print('peralte',n,'antes máx %.2f'%np.abs(cr_).max(),'terreno movido %.1f a %.1f m'%(dz.min(),dz.max()))
 def flat(h,d,val,r):k=sm(-r,0,d);return h*(1-k)+val*k
 for n in MI:
     for q in TEEP[n]:

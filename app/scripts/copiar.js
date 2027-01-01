@@ -36,6 +36,7 @@ for (const f of ['lib/mp4-muxer.min.js', 'icon-192.png', 'icon-512.png', 'apple-
 for (const f of fs.readdirSync(path.join(RAIZ, 'reto'))) if (/\.m4a$/.test(f)) copia('reto/' + f);
 
 for (const f of ['va', 'pb', 'mu', 'pebble.jpg', 'pares3.jpg', 'valderrama.jpg', 'valderrama-nieve.jpg']) fs.rmSync(path.join(WWW, 'campos', f), { recursive: true, force: true });   // los campos en pruebas no viajan en la app
+fs.rmSync(path.join(WWW, 'campos', 'bf', 'NG2.json'), { force: true });   // ni el hoyo 3 de Banff que se está probando
 
 // 6) la parte nativa (vibración, compartir, copia de seguridad del jugador, enlaces)
 execFileSync(path.join(APP, 'node_modules', '.bin', 'esbuild'), [path.join(APP, 'nativo-src.js'), '--bundle', '--minify', '--format=iife', '--target=safari16', '--outfile=' + path.join(WWW, 'nativo.js')], { stdio: 'inherit' });
