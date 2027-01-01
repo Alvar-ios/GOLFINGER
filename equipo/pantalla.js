@@ -1,5 +1,7 @@
 /* Pantalla de Equipo (Bolsa, Modelos, Fitting y Ropa) y el fitting. nuevo.js la llama con EQNpant(k,E).
    Rehecha el 29 de diciembre (parche 136) con las medidas de la hoja «ui» de index.html: cada dato sale una vez, un botón principal por pantalla */
+/* una pestaña de antes del 31 de diciembre no trae bolas.js y se quedaba a medias: se recarga una vez para ponerse al día */
+if(!window.EQNbolas)try{if(!sessionStorage.getItem('gfVieja')){sessionStorage.setItem('gfVieja','1');location.reload()}}catch(e){}
 window.EQNpant=(k,E)=>{
 const {T,V,Golf,CLUBS,MOD,cfg,LX,$,num,D,U,save,tock,tone,wipe,box,unbox,toast,S,stage,tex}=k,{P,Q,CAT,SERIE,MAX,eqn,ci}=E,
  MA={ring:{n:'RING',l:['Fácil','Easy'],c:'#ff8a3c',r:['#ffd9a8','#fff0d8'],e:1},finger:{n:'FingerMade',l:['Medio','Medium'],c:'#2b8fe0',r:['#bfe4fb','#eaf7ff'],e:2},feet:{n:'Feetleist',l:['Pro','Pro'],c:'#d3262f',r:['#f3c3bd','#fdeae6'],e:3}},

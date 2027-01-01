@@ -1,10 +1,11 @@
 /* Enlaces que se comparten: cada uno con su título, su texto y su imagen (WhatsApp, iMessage, Instagram… leen esto sin ejecutar el juego).
    vercel.json manda aquí /v/ID, /d/CÓDIGO, /g/CÓDIGO, /f/CÓDIGO, /h/HOYO, /putt/es, /reto/es, /reyes, /es y /en. Los enlaces viejos (?d=, ?g=, ?f=, ?h=, /v/?c=) siguen valiendo.
    Datos que viajan en el enlace (los pone `enl` en index.html) y que aquí solo se pintan: l idioma · j quién · h hoyo (1-618) · c campo · k qué vídeo es (g golpe, h hoyo, v vuelta, p partida)
-   · r reto (r Reyes, x Navideño, i The Challenge) · m distancia, con su unidad · b bola dentro · n nombre del grupo o golpes.
+   · r reto (r Reyes, x Navideño, i The Challenge) · m distancia, con su unidad · b bola dentro · f hay foto del golpe junto al vídeo · n nombre del grupo o golpes.
    No lee ni guarda nada: ni base de datos ni cookies. */
 const fs = require('fs'), path = require('path');
 const WEB = 'https://golfinger.vercel.app', V = 1;   // V: subirlo si cambia alguna imagen de compartir/
+const CLIP = 'https://ejneuibfdtawgaykxbko.supabase.co/storage/v1/object/public/golf-clips/c/';
 const reyes = () => { const t = Date.now(); return t >= Date.parse('2027-01-01T00:00:00+01:00') && t < Date.parse('2027-01-07T00:00:00+01:00'); };
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const nom = (s, n = 18) => String(s || '').normalize('NFC').replace(/[^\p{L}\p{N} _\-'’!?]/gu, '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -47,7 +48,7 @@ function que(t, id, q) {
     o.d = f ? gra : L('Los Reyes Magos se han perdido en la nieve. Elige tres palos y sácalos de ahí. Los 3 mejores ganan corona, hasta el 6 de enero.', 'The Three Kings are lost in the snow. Pick three clubs and get them out. The top 3 win a crown, until 6 January.'); o.im = ['reyes', 'z']; o.ir = '/?reyes';
   } else { o.t = L('Golfinger: golf con un dedo', 'Golfinger: one-finger golf'); o.d = L('Centro Nacional, Pedreña y Club de Campo, desde el móvil. Gratis y sin descargar nada.', 'Real Spanish courses on your phone: Centro Nacional, Pedreña and Club de Campo. Free, nothing to download.'); o.im = ['inicio', '']; }
   const ep = reyes() || (Array.isArray(o.im) && o.im[0] === 'reyes') ? 'r' : 'n';
-  o.img = WEB + '/' + (Array.isArray(o.im) ? `compartir/${[ep, ...o.im, o.l].filter(Boolean).join('-')}.jpg` : o.im) + '?v=' + V; o.ep = ep; return o;
+  o.img = WEB + '/' + (Array.isArray(o.im) ? `compartir/${[ep, ...o.im, o.l].filter(Boolean).join('-')}.jpg` : o.im) + '?v=' + V; if (t === 'v' && q.f === '1') o.img = CLIP + id + '.jpg'; o.ep = ep; return o;
 }
 const cab = (o, url) => `<!doctype html>
 <html lang="${o.l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

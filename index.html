@@ -1741,11 +1741,11 @@ if(window.NAVIDAD&&SONG[0].u)SONG[0].pf=fetch(SONG[0].u).then(r=>r.arrayBuffer()
 if(window.GAPP){const N={'Nokie Golf Song':'Golf Waltz','Tiger on the Woods (crashed)':'Into the Woods','Mickelson touching your Daughter':'Sunday Swing','Seve is coming tonight':'Coming Tonight'};for(const q of[...SONG0,...SONG])if(N[q.t])q.t=N[q.t];const c=document.getElementById('cred');if(c)c.textContent='Hoyos 10 a 18: relieve y contornos a partir de MDT05 y PNOA, CC BY 4.0 scne.es. Música propia de Golfinger. «Los 3 Reyes Golfos» es «Carol of the Bells», de Jason Shaw (audionautix.com), recortada, CC BY 4.0: creativecommons.org/licenses/by/4.0'}
 let SONGB=null,mBad=0,mG=null,mN=0,mS_=null,mEnd=0,mBusy=0,mLv=-1;
 let sgA='',sgT=0;const sgAv=()=>{const e=$('mNow'),t=SONG[mN].t;if(!e||t===sgA||!document.body.classList.contains('menu'))return;sgA=t;e.classList.add('on');clearTimeout(sgT);sgT=setTimeout(()=>e.classList.remove('on'),5000)},songUI=()=>document.querySelectorAll('.song').forEach(q=>{q.textContent='♪ '+SONG[mN].t;q.hidden=!cfg.mus&&q.id==='mNow'});
-async function music(skip,pl,fast){songUI();sesion();if(!AC||mBusy)return;if(!cfg.mus){if(mS_){const o=mS_;mS_=null;o.g.gain.setTargetAtTime(0,AC.currentTime,.12);o.s.stop(AC.currentTime+.8)}return}if(mS_&&!skip)return;
- mBusy=1;try{const q=SONG[mN];if(!q.b){let ab;ab=(await q.pf)||await fetch(q.u).then(r=>{if(!r.ok)throw Error('canción '+r.status);return r.arrayBuffer()});q.pf=null;q.b=await new Promise((y,n)=>AC.decodeAudioData(ab,y,n));q.L=Math.min(q.e,q.b.duration)-q.s}
+async function music(skip,pl,fast){songUI();sesion();if(!AC||mBusy)return;if(!cfg.mus){if(mS_){const o=mS_;mS_=null;o.o.gain.setTargetAtTime(0,AC.currentTime,.12);o.s.stop(AC.currentTime+.8)}return}if(mS_&&!skip)return;
+ mBusy=1;try{const q=SONG[mN];if(!q.b){let ab;ab=(await q.pf)||await fetch(q.u).then(r=>{if(!r.ok)throw Error('canción '+r.status);return r.arrayBuffer()});q.pf=null;q.b=await new Promise((y,n)=>{const p=AC.decodeAudioData(ab,y,n);if(p&&p.catch)p.catch(()=>{})});q.L=Math.min(q.e,q.b.duration)-q.s}
   if(!cfg.mus)return;if(!mG){mG=AC.createGain();mG.gain.value=.0001;mG.connect(AC.destination);mLv=-1}
-  const n=AC.currentTime,o=mS_,c=AC.createBufferSource(),g=AC.createGain(),X=o?(fast?.45:XF):.9;c.buffer=q.b;g.gain.setValueAtTime(0,n);g.gain.setValueCurveAtTime(cvF(1),n,X);c.connect(g).connect(mG);c.start(n,q.s,q.L);
-  if(o){const v0=o.g.gain.value,G=o.g.gain;(G.cancelAndHoldAtTime||G.cancelScheduledValues).call(G,n);G.setValueCurveAtTime(cvF(0).map(x=>x*v0),n,fast?.45:XF);o.s.stop(n+(fast?.45:XF)+.1)}mS_={s:c,g,end:n+q.L,pl:pl||1};mBad=0;sgAv()}catch(e){console.warn('cancion',e);mBad++;mN=(mN+1)%SONG.length;setTimeout(()=>music(1),mBad<SONG.length?50:15e3)}finally{mBusy=0}}
+  const n=AC.currentTime,o=mS_,c=AC.createBufferSource(),g=AC.createGain(),sa=AC.createGain(),X=o?(fast?.45:XF):.9;c.buffer=q.b;g.gain.setValueAtTime(0,n);g.gain.setValueCurveAtTime(cvF(1),n,X);c.connect(g).connect(sa).connect(mG);c.start(n,q.s,q.L);
+  if(o){o.o.gain.setValueCurveAtTime(cvF(0),n,fast?.45:XF);o.s.stop(n+(fast?.45:XF)+.1)}mS_={s:c,o:sa,end:n+q.L,pl:pl||1};mBad=0;sgAv()}catch(e){console.warn('cancion',e);mBad++;mN=(mN+1)%SONG.length;setTimeout(()=>music(1),mBad<SONG.length?50:15e3)}finally{mBusy=0}}
 const XF=2,cvF=u=>Float32Array.from({length:48},(_,i)=>{const x=i/47;return u?Math.sin(x*Math.PI/2):Math.cos(x*Math.PI/2)});
 const nextSong=()=>{mN=(mN+1)%SONG.length;songUI();music(1)};
 function musTick(){if(!mS_||!mG||AC.state!=='running')return;const v=window.AUREC||window.AUSON?.02:SONGB&&$('dv').classList.contains('on')?.95:S.ph==='menu'||S.ph==='intro'||S.ph==='end'?.50:.24;if(v!==mLv){mLv=v;mG.gain.setTargetAtTime(v,AC.currentTime,.5)}if(AC.currentTime>mS_.end-XF&&!mBusy){mS_.pl<(SONGB?1:2)?music(1,mS_.pl+1):nextSong()}}
@@ -1856,7 +1856,7 @@ function sHit(c,p,q,L,pure){if(!on())return;const put=c.kind==='putt';swHit(p,pu
 /* ---------- Centro Nacional: terreno, agua y decorado de los hoyos 10 a 18 ---------- */
 const TL={},TB_={},TR_={},TDIR=k=>k[0]==='N'?'bf':k[0]==='W'?'mu':k[0]==='M'?'pb':k[0]==='K'?'cc':k[0]==='V'?'va':'PQR'.includes(k)?'pe':'cn',
  /* solo bajar y descomprimir: no para el juego */
- bajaTile=k=>TR_[k]??=(async()=>{const q_=k[0]==='M'?marBaja():k[0]==='N'?nvBaja():0,d=await fetch('campos/'+TDIR(k)+'/'+k+'.json?v='+(k==='NG'?2:1)).then(r=>{if(!r.ok)throw Error('tesela');return r.json()}),t=atob(d.data),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);d.data=null;await q_;if(d.mu)await muBaja(d);if(d.nv){d.mr=NV;d.ar_=[-500,-300,3600,2900]}
+ bajaTile=k=>TR_[k]??=(async()=>{const q_=k[0]==='M'?marBaja():k[0]==='N'?nvBaja():0,d=(q_&&q_.catch(()=>{}),await fetch('campos/'+TDIR(k)+'/'+k+'.json?v='+(k==='NG'?2:1)).then(r=>{if(!r.ok)throw Error('tesela');return r.json()})),t=atob(d.data),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);d.data=null;await q_;if(d.mu)await muBaja(d);if(d.nv){d.mr=NV;d.ar_=[-500,-300,3600,2900]}
   return[d,new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())]})().catch(e=>{delete TR_[k];throw e}),
  loadTile=k=>TB_[k]??=(async()=>{const[d,raw]=await bajaTile(k),z_=Golf.FZ.on;Golf.freeze(0);try{TL[k]=buildHole(d,raw)}finally{Golf.freeze(z_)}delete TR_[k];return TL[k]})().catch(e=>{delete TB_[k];throw e}),
  /* tira un terreno: geometrías, texturas y copias. Los materiales se quedan para no tener que volver a compilar */
@@ -3461,8 +3461,15 @@ const VSRC=(()=>{try{const q=new URLSearchParams(location.search),u=(q.get('utm_
 const enl=(t,id,o={})=>{const q=new URLSearchParams({l:cfg.lang==='es'?'es':'en'});for(const k in o)if(o[k]!=null&&o[k]!=='')q.set(k,o[k]);return WEB+t+(id?'/'+id:'')+'?'+q},yoN=()=>cfg.me&&cfg.me.name||'',
  enR=()=>RND.xr?'x':RND.bf?'r':RND.imp?'i':'',dnd=h=>h>600?LX(' del Reto de Reyes',' of the Three Kings Challenge'):LX(h>100?DE(h):' del Centro Nacional',' at '+PN_[CAMP(h)]),
  /* el logo de los vídeos: del 1 al 6 de enero, el de los Reyes */ lgV=()=>REYES?'navidad/reyes-logo.webp':'brand/svg/golfinger-logo.svg';
-async function clipUp(file,mt){const id=Date.now().toString(36)+Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>(x%36).toString(36)).join('');
- const r=await fetch(SBU+'/storage/v1/object/golf-clips/c/'+id+'.mp4',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'video/mp4','x-upsert':'false'},body:file});if(!r.ok)throw new Error('subida '+r.status);return enl('v',id,mt)}
+async function fotoV(cw,ch){try{const v=cam.view&&{...cam.view},a=cam.aspect;cam.clearViewOffset();cam.aspect=1200/630;cam.updateProjectionMatrix();ren.render(scene,cam);const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');x.drawImage(cv,0,0,cw,ch,0,0,1200,630);
+ cam.aspect=a;if(v&&v.enabled)cam.setViewOffset(v.fullWidth,v.fullHeight,v.offsetX,v.offsetY,v.width,v.height);cam.updateProjectionMatrix();
+ const g=x.createLinearGradient(0,330,0,630);g.addColorStop(0,'#0d1c4a00');g.addColorStop(1,'#0d1c4acc');x.fillStyle=g;x.fillRect(0,330,1200,300);const l=await srImg(lgV());if(l){const h=215,w=h*l.naturalWidth/l.naturalHeight;x.drawImage(l,292,630-h-18,w,h)}
+ const cr=(X,Y,r,f)=>{x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=f;x.fill()};cr(830,508,82,'#16324a');cr(830,500,82,'#16324a');cr(830,500,71,'#ffc93c');x.fillStyle=x.strokeStyle='#16324a';x.lineWidth=12;x.lineJoin='round';x.beginPath();x.moveTo(812,470);x.lineTo(860,500);x.lineTo(812,530);x.closePath();x.fill();x.stroke();
+ return await new Promise(y=>c.toBlob(y,'image/jpeg',.82))}catch(e){return null}}
+async function clipUp(file,mt,foto){const id=Date.now().toString(36)+Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>(x%36).toString(36)).join('');
+ const r=await fetch(SBU+'/storage/v1/object/golf-clips/c/'+id+'.mp4',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'video/mp4','x-upsert':'false'},body:file});if(!r.ok)throw new Error('subida '+r.status);
+ let f=0;if(foto)try{f=(await fetch(SBU+'/storage/v1/object/golf-clips/c/'+id+'.jpg',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'image/jpeg','x-upsert':'false'},body:foto})).ok}catch(e){}
+ return enl('v',id,{...mt,f:f?1:''})}
 
 /* lo que llega de una partida: acabado es haber jugado todos los hoyos */
 const mOk=j=>{if(!j||typeof j!=='object')return j;if(Array.isArray(j))return j;const L=j.entries?[j]:j.matches||j.duels||[];for(const m of L)for(const e of m.entries||[])if(e.total!=null&&e.sc&&e.sc.length<mLen(m))e.total=null;return j};
@@ -3945,7 +3952,7 @@ const embH=()=>{let h='';for(let i=0;i<18;i++)h+=`<i style="left:${(4+(i*53)%92)
 function endImp(){RND.imp=0;RND.xr=0;body.remove('lockI');body.remove('imp');duskSet(0);impMus(0);restore()}
 /* ===== el contrato del reto imposible ===== */
 const IMPM=[{u:'reto/lacrimosa.m4a',t:'Lacrimosa · Mozart',s:0,e:400,L:200},{u:'reto/sun-day-red-knight.m4a',t:window.GAPP?'Red Knight':'Sun Day Red Knight',s:0,e:400,L:227}];
-const fastM=()=>mBusy?setTimeout(fastM,100):music(1,0,1);setTimeout(()=>{try{fetch(IMPM[0].u)}catch(e){}},4000);
+const fastM=()=>mBusy?setTimeout(fastM,100):music(1,0,1);setTimeout(()=>{fetch(IMPM[0].u).catch(()=>{})},4000);
 function impMus(on){if(on){if(SONGB)return;SONGB={a:SONG.slice(),n:mN};SONG.splice(0,SONG.length,...IMPM.map(x=>({...x,pf:fetch(x.u).then(r=>r.arrayBuffer()).catch(()=>null)})));mN=0;fastM()}else{if(!SONGB)return;SONG.splice(0,SONG.length,...SONGB.a);mN=SONGB.n;SONGB=null;fastM()}}
 function duskSet(on){if(on&&NZ.value)iceSky(0);SS.value=on?1:0;HAZE.set(on?'#e8905f':'#c9eefa');scene.fog.color.copy(HAZE);hemi.color.set(on?'#ffb48a':'#ffffff');hemi.groundColor.set(on?'#5d4a63':'#9fd39a');hemi.intensity=on?.62:.72;sun.color.set(on?'#ff8a3c':'#fff4d6');sun.intensity=on?.95:.62;if(on)sun.position.set(-6,2.4,3);else sun.position.set(-3,8,4);body.toggle('dusk',!!on);if(!on&&XM&&S.ph==='menu')iceSky(1)}
 const DV={c:'c',busy:0,run:0,ps:[]};
@@ -4340,7 +4347,7 @@ async function vidGo(o){SR.busy=1;SR.cancel=0;srUI();tock();const wasRun=run;let
   await tvFam();
   run=false;const cw=cv.width,chh=cv.height,ta=OW/OH,sa=cw/chh,sw=sa>ta?chh*ta:cw,sh=sa>ta?chh:cw/ta,C={cw,ch:chh,sw,sh,sx:(cw-sw)/2,sy:(chh-sh)/2};
   for(let k=0;k<N;k++){if(SR.cancel)throw new Error('cancel');if(eErr)throw eErr;
-   await o.frame(k,()=>{ren.render(scene,cam);x.drawImage(cv,C.sx,C.sy,sw,sh,0,0,OW,OH)},x,OW,OH,C);
+   await o.frame(k,()=>{ren.render(scene,cam);x.drawImage(cv,C.sx,C.sy,sw,sh,0,0,OW,OH)},x,OW,OH,C);if(k===(o.posa?N-1:N*.4|0)){if(o.posa)o.posa();o.foto=await fotoV(cw,chh)}
    feedA((k+1)/FPS);if(aErr)throw aErr;
    const fr=new VideoFrame(oc,{timestamp:Math.round(k*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(fr,{keyFrame:k%FPS===0});fr.close();
    if(k%3===2){const pr=$('rcI');if(pr)pr.style.width=Math.round(k/N*100)+'%';while(enc.encodeQueueSize>6)await new Promise(r=>setTimeout(r,4));await new Promise(r=>setTimeout(r,0))}}
@@ -4359,7 +4366,7 @@ function vidBox(o,blob_,url){const FN=o.FN,file=new File([blob_],FN,{type:'video
    {const t=q.querySelector('.tvb');if(t)t.onclick=()=>{bye();o.otra[1]()}}
    const lnShow=u=>{lnD.hidden=false;lnD.innerHTML=`<input readonly value="${u}"><button class="pill">${LG('Copiar','Copy')}</button><small>${LG('El vídeo se borra a los 7 días.','The video is deleted after 7 days.')}</small>`;const i=lnD.querySelector('input'),c=lnD.querySelector('button');i.onclick=()=>i.select();c.onclick=async()=>{tock();try{await navigator.clipboard.writeText(u);c.textContent=LG('¡Copiado!','Copied!')}catch(e){i.select();try{document.execCommand('copy');c.textContent=LG('¡Copiado!','Copied!')}catch(e2){}}}};
    const lnGo=async()=>{tock();if(lnU){try{await navigator.share({url:lnU,title:'Golfinger',text:txt.split(' · ')[0]})}catch(e){}return}lnB.disabled=true;const t0=lnB.textContent;lnB.textContent=LG('Subiendo el vídeo…','Uploading the video…');
-    try{lnU=await clipUp(file,o.mt);lnB.textContent=LG('Compartir el enlace','Share the link');lnB.disabled=false;lnShow(lnU);if(navigator.share){try{await navigator.share({url:lnU,title:'Golfinger',text:txt.split(' · ')[0]})}catch(e){}}}
+    try{lnU=await clipUp(file,o.mt,o.foto);lnB.textContent=LG('Compartir el enlace','Share the link');lnB.disabled=false;lnShow(lnU);if(navigator.share){try{await navigator.share({url:lnU,title:'Golfinger',text:txt.split(' · ')[0]})}catch(e){}}}
     catch(e){lnB.disabled=false;lnB.textContent=t0;lnD.hidden=false;lnD.innerHTML=`<small>${LG('No se ha podido subir. Prueba otra vez con buena conexión.','Upload failed. Try again with a good connection.')}</small>`}};
    lnB.onclick=lnGo;
    const v=q.querySelector('video');v.oncontextmenu=e=>e.preventDefault();v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});
@@ -4374,7 +4381,7 @@ async function srExport(all,tv){
  const hid=[aimL,aimR,aimC,aimA,guide,lastM,arM,flow,hBlob,stM,bkM,tee].filter(Boolean).map(o=>[o,o.visible]);
  const f0=()=>{for(const o of hid)o[0].visible=false;
   for(const mk of marks){if(!mk||!mk.visible)continue;const tm=MKT.get(mk);if(tm==null)continue;for(let q=0;q<shots.length;q++){const c=shots[q].c0,F_=shots[q].f;if(c!=null&&tm>=c-.05&&tm<=c+F_[F_.length-1][0]+.6){mkS.push([mk,q,tm-c]);break}}}};
- await vidGo({FN:many?'Golfinger-hoyo.mp4':'Golfinger-repeticion.mp4',h:many?'Creando el vídeo del hoyo':'Creando tu repetición',p:many?'Son '+shots.length+' golpes, puede tardar un poco…':'Un momento…',h2:many?'Tu hoyo':'Tu repetición',mt:{k:many?'h':'g',h:cur.m.hole||'',j:cur.m.name,r:cur.m.r_,m:many||!cur.r?'':cur.r.mt,b:many||!cur.r?'':cur.r.dn},txt:(cur.m.hole?(many?LX('Así he jugado el hoyo ','How I played hole '):LX('Mi golpe en el hoyo ','My shot on hole '))+hn(cur.m.hole)+dnd(cur.m.hole):LX('Mi golpe en Golfinger','My shot on Golfinger'))+' · golfinger.vercel.app'+(cur.m.r_==='r'?'/reyes':''),N:Ns.reduce((a,b)=>a+b,0),
+ await vidGo({FN:many?'Golfinger-hoyo.mp4':'Golfinger-repeticion.mp4',h:many?'Creando el vídeo del hoyo':'Creando tu repetición',p:many?'Son '+shots.length+' golpes, puede tardar un poco…':'Un momento…',h2:many?'Tu hoyo':'Tu repetición',posa:()=>{const c=CL[CL.length-1];tvShot(c,1);tvDraw(c,Math.min(c.T,c.th+.42));const q=V(.15,0,4.6);q.y=Math.max(0,c.gy(q))+1.75;cam.position.copy(q);cam.up.copy(up);cam.lookAt(V(-.62,.95,-1));cam.fov=44},mt:{k:many?'h':'g',h:cur.m.hole||'',j:cur.m.name,r:cur.m.r_,m:many||!cur.r?'':cur.r.mt,b:many||!cur.r?'':cur.r.dn},txt:(cur.m.hole?(many?LX('Así he jugado el hoyo ','How I played hole '):LX('Mi golpe en el hoyo ','My shot on hole '))+hn(cur.m.hole)+dnd(cur.m.hole):LX('Mi golpe en Golfinger','My shot on Golfinger'))+' · golfinger.vercel.app'+(cur.m.r_==='r'?'/reyes':''),N:Ns.reduce((a,b)=>a+b,0),
   otra:many?null:tv?[LX('Verlo como lo jugaste','See it as you played it'),()=>srExport(0,0)]:[LX('Verlo con cámaras de televisión','See it with TV cameras'),()=>srExport(0,1)],
   audio:async tot=>{logo=await srImg(lgV());sp=await srImg('brand/traced-logo.png');return srAudPrep(shots,durs,tot)},
   frame:async(k,draw,x,OW,OH)=>{
@@ -4571,7 +4578,7 @@ function tvTick(dt){const o=TV,cv2=$('tvC'),x=cv2.getContext('2d'),q=o.z.L[o.i];
  if(t>=q.dur)tvSig()}
 function tvEnd(){const o=TV;if(!o||o.fin)return;o.fin=1;if(o.vivo){o.fin_();return}wipe(()=>{TV=null;kMap=0;$('tvC').getContext('2d').clearRect(0,0,9e3,9e3);tvViste(0);tvFuera();hBlob.visible=true;body.remove('tv');Golf.freeze(o.xf);hB_iz.value=o.iz;o.done(o)})}
 /* vuelta al final del hoyo, tal y como estaba */
-function tvCasa(o){const k=HOLES[o.HN].tile;const f=()=>{HN=o.HN;tvHoyo(HN,o.sv.P.c,RND.xr);kMap=0;tvBack(o.sv);pose();S.ph='end';document.body.className=o.cl;S.t0=clock;for(const j in TL)if(j!==k)tiraTile(j)};if(TL[k])f();else loadTile(k).then(f)}
+function tvCasa(o){const k=HOLES[o.HN].tile;const f=()=>{HN=o.HN;tvHoyo(HN,o.sv.P.c,RND.xr);kMap=0;tvBack(o.sv);pose();S.ph='end';document.body.className=o.cl;S.t0=clock;for(const j in TL)if(j!==k)tiraTile(j)};if(TL[k])f();else{const q=n=>loadTile(k).then(f).catch(()=>{if(n)setTimeout(q,1500,n-1);else{note('No se ha podido cargar el campo');menu();page(1)}});q(3)}}
 $('tvN').onclick=()=>{tock();if(TV&&!TV.wait)tvSig()};$('tvX').onclick=()=>{tock();tvEnd()};$('tvC').onclick=()=>{if(TV&&!TV.wait&&TV.t>.35)tvSig()};
 /* resumen de la vuelta entera, desde la tarjeta */
 function tvVuelta(){const R=cfg.last,z=R&&R.rid&&tvLista(R.rid,R);if(!z)return;const v=kView;tvGo(z,o=>{if(v){menu();openCard(1)}else tvCasa(o);
@@ -4599,10 +4606,14 @@ async function tvVid(z,v){if(SR.busy||TV)return;const FPS=30;let i=-1,kB=0;z={..
   fin:()=>{TV=null;kMap=0;tvViste(0);tvFuera();hBlob.visible=true;Golf.freeze(o.xf);hB_iz.value=o.iz;S.ph=ph;if(z.casa)z.casa(o);else if(v){menu();openCard(1)}else tvCasa(o)}})}
 $('tjV').onclick=()=>tvVuelta();$('eRv').onclick=()=>{tock();if(MT&&ME()&&FR.length)ptMenu(MT,HN);else tvEste()};
 /* telemetria ligera de rendimiento (anonima) */
-const PFM={h:new Uint16Array(202),n:0,sec:0,long:0,frz:0,mx:0,last:0,sid:Math.random().toString(36).slice(2,10)+Date.now().toString(36),ne:0,seen:{},ver:'0101-2228'};
+const PFM={h:new Uint16Array(202),n:0,sec:0,long:0,frz:0,mx:0,last:0,sid:Math.random().toString(36).slice(2,10)+Date.now().toString(36),ne:0,seen:{},ver:'0101-2242'};
 const pfCampo=()=>{try{return S.ph==='menu'?'m':zone!=='hole'?'r':RND.ev?'e':RND.xr?'x':HN>600?'z':HN>500?'y':HN>400?'m':HN>300?'k':HN>200?'v':HN>100?'p':'n'}catch(e){return'm'}};
 function pfInfo(){let m=0;try{m=Math.round(performance.memory.usedJSHeapSize/1048576)}catch(e){}
  return {dev:matchMedia('(pointer:coarse)').matches?'movil':'pc',os:{iphone:'iOS',ipad:'iOS',android:'Android',windows:'Windows',mac:'macOS',linux:'Linux'}[EQU.d]||'?',br:EQU.b,scr:innerWidth+'x'+innerHeight+'@'+(window.devicePixelRatio||1).toFixed(1).replace('.0',''),ver:PFM.ver,course:pfCampo(),mem:m,sid:PFM.sid}}
+/* versión: una pestaña de hace días se pone al día sola, solo con el menú delante y sin nada abierto. Una vez por versión: si no cambia, no insiste */
+const VFR={t:0,h:0,async mira(){if(window.GAPP||DBO||/^(localhost|127\.|\[)/.test(location.hostname)&&!window.VFRT||Date.now()-this.t<6e5)return;this.t=Date.now();try{const r=await fetch('/version.json',{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===PFM.ver||sessionStorage.getItem('gfRl')===v)return;this.v=v;this.ya()}catch(e){}},
+ ya(){if(!this.v||document.hidden||visF()!=='menu'||SR.busy)return;try{sessionStorage.setItem('gfRl',this.v)}catch(e){return}this.v='';save();location.reload()}};
+if(!CONQ_)setTimeout(()=>VFR.mira(),300);setInterval(()=>VFR.ya(),2000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)VFR.mira()});
 function pfSend(o){try{fetch(API+'perf',{method:'POST',keepalive:true,headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p:o})}).catch(()=>{})}catch(e){}}
 function pfFlush(min){try{if(PFM.sec<min||PFM.n<30)return;const n=PFM.n,H=PFM.h;let c=0,p95=0;const lim=n*.95;for(let i=0;i<202;i++){c+=H[i];if(c>=lim){p95=i;break}}
  const o=pfInfo();o.kind='perf';o.secs=Math.round(PFM.sec/1000);o.frames=n;o.fps_avg=Math.round(n*10000/PFM.sec)/10;o.fps_p5=Math.round(10000/Math.max(8,p95))/10;o.fps_min=Math.round(10000/Math.max(8,PFM.mx))/10;o.long_n=PFM.long;o.freeze_n=PFM.frz;
