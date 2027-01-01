@@ -25,7 +25,7 @@ const catDe=h=>{let c=0;if(typeof h==='number')CA.forEach((q,n)=>{if(n&&h<=q[1])
 const RA=i=>LV[i]?LV[i]>=18?2:LV[i]>=10?1:0:CT[i]?CT[i]>3?2:1:R3.includes(' '+i+' ')||DT[i]?2:R2.includes(' '+i+' ')?1:0,RN=[['Normal','Common'],['Rara','Rare'],['Épica','Epic']],RC=['#8f9ba5','#2b8fe0','#a45be0'];
 /* todas las piezas que no son libres, con su nombre */
 const P={};for(const s of E.TABS.flatMap(t=>t.subs)){const q=s.r==='o.d'||s.r==='o.es'||s.r==='g.n'?0:RK[s.r];if(!q||!s.ops)continue;const o=K[q],li=o.li!==undefined?o.li.split(' '):0,ce=o.ce&&o.ce.split(' ');for(const[v,a,b]of s.ops){const w=String(v);if(!w||P[q+':'+w])continue;if(li?!li.includes(w):ce.includes(w))P[q+':'+w]={q,v,n:[a,b]}}}
-for(const v in E.BO)if(!/^(clasica|lisa|linea)$/.test(v))P['b:'+v]={q:'b',v,n:E.BO[v][0]};for(const[v,n]of E.ES)if(v)P['s:'+v]={q:'s',v,n};
+for(const v in E.BO)if(!/^(clasica|lisa|linea|traced)$/.test(v))P['b:'+v]={q:'b',v,n:E.BO[v][0]};for(const[v,n]of E.ES)if(v)P['s:'+v]={q:'s',v,n};
 for(const[i,v,a,b]of[['cs:1',1,'De rayas','Striped'],['cs:2',2,'De rombos','Argyle'],['cs:3',3,'De vichy','Gingham'],['gu:2',2,'Los dos guantes','Both gloves'],['tn:1','TÚ 7','Nombre y número','Name and number'],['on:1','7','Tu marca','Your mark'],['pi:#9fd873',0,'Verde','Green'],['pi:#7cc4f0',0,'Azul','Blue'],['pi:#c79bf0',0,'Morada','Purple'],['pi:#ff9fb6',0,'Rosa','Pink'],['pi:#c9d1d6',0,'De plata','Silver'],['pi:#ffc93c',0,'De oro','Gold']])P[i]={q:i.slice(0,2),v:v||i.slice(3),n:[a,b]};
 const BOn=()=>window.BOLAS&&BOLAS.on;
 const N=()=>{const o=cfg.nv=cfg.nv||{z:3,x:0,g:{},v:0,l:[],t:{i:0,n:0},d:0,n:0,m:0,c:1,k:0};return o};

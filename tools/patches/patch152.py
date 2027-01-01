@@ -106,6 +106,8 @@ R("else if(XM){/* gorro de Papá Noel, con la punta caída hacia atrás */","els
 # el logo de tres dedos
 R("const sv=$('lg'),F=$('lgF')","if(window.REYES)lg3();const sv=$('lg'),F=$('lgF')")
 R("score=(v,h)=>`<b class=\"big\">${v}</b><small>${toPar(v-parOf(h,CP.tab","score=(v,h)=>`<b class=\"big\">${v}</b><small>${toPar(v-parOf(h,BFQ?'o':CP.tab")
+# bola con el emblema de Traced y patrocinio en Estela (equipo/avatar*.js, nivel.js)
+R("q.src='equipo/'+f+'.js?v=5'","q.src='equipo/'+f+'.js?v=6'");R("equipo/nivel.js?v=4'","equipo/nivel.js?v=5'")
 # teselas nuevas: el hoyo 3, con menos peralte (1 ene)
 R("'/'+k+'.json?v=1'","'/'+k+'.json?v='+(k==='NG'?2:1)")
 # flechas del green: se quedaban sin sitio (300) y sin llegar al fondo en los greens grandes
