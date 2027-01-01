@@ -69,7 +69,7 @@ k=sm(-1,1.5,D['fairway']);h=h*(1-k)+f1m(gf(z5,3.4))*k           # calles: suaves
 w=D['water']                                                 # fondo del mar y orilla limpia
 bed=np.where(w>0,-.12-.20*np.clip(w,0,12.6)-.02*np.clip(w,0,3)**2,np.maximum(h,.12+.05*np.minimum(-w,6)));k=sm(-1.2,.4,w);h=np.where(w>-1.2,np.maximum(h,.1)*(1-k)+bed*k,np.maximum(h,.15));h=np.where(w>.4,bed,h)
 # peralte contenido: en las calles que no paran la bola (rueda con 0,17) se gira el terreno alrededor de la línea de juego. hoyo:(peralte máximo, m hasta volver al terreno real)
-PER={3:(.095,45)} if 'peralte' in sys.argv else {}
+PER={3:(.095,45)}
 for n,(mx_,an_) in PER.items():
     if n not in MI:continue
     q=np.array(HOLE[n],float);q[-1]=GC[n];l=np.r_[0,np.cumsum(np.hypot(*np.diff(q,axis=0).T))];tt_=np.arange(0,l[-1],1.);Lx=gf(np.interp(tt_,l,q[:,0]),8,mode='nearest');Lf=gf(np.interp(tt_,l,q[:,1]),8,mode='nearest')

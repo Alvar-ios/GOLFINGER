@@ -1856,7 +1856,7 @@ function sHit(c,p,q,L,pure){if(!on())return;const put=c.kind==='putt';swHit(p,pu
 /* ---------- Centro Nacional: terreno, agua y decorado de los hoyos 10 a 18 ---------- */
 const TL={},TB_={},TR_={},TDIR=k=>k[0]==='N'?'bf':k[0]==='W'?'mu':k[0]==='M'?'pb':k[0]==='K'?'cc':k[0]==='V'?'va':'PQR'.includes(k)?'pe':'cn',
  /* solo bajar y descomprimir: no para el juego */
- bajaTile=k=>TR_[k]??=(async()=>{const q_=k[0]==='M'?marBaja():k[0]==='N'?nvBaja():0,d=await fetch('campos/'+TDIR(k)+'/'+(k==='NG'&&pru('bf')?'NG2':k)+'.json?v=1').then(r=>{if(!r.ok)throw Error('tesela');return r.json()}),t=atob(d.data),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);d.data=null;await q_;if(d.mu)await muBaja(d);if(d.nv){d.mr=NV;d.ar_=[-500,-300,3600,2900]}
+ bajaTile=k=>TR_[k]??=(async()=>{const q_=k[0]==='M'?marBaja():k[0]==='N'?nvBaja():0,d=await fetch('campos/'+TDIR(k)+'/'+k+'.json?v='+(k==='NG'?2:1)).then(r=>{if(!r.ok)throw Error('tesela');return r.json()}),t=atob(d.data),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);d.data=null;await q_;if(d.mu)await muBaja(d);if(d.nv){d.mr=NV;d.ar_=[-500,-300,3600,2900]}
   return[d,new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())]})().catch(e=>{delete TR_[k];throw e}),
  loadTile=k=>TB_[k]??=(async()=>{const[d,raw]=await bajaTile(k),z_=Golf.FZ.on;Golf.freeze(0);try{TL[k]=buildHole(d,raw)}finally{Golf.freeze(z_)}delete TR_[k];return TL[k]})().catch(e=>{delete TB_[k];throw e}),
  /* tira un terreno: geometrías, texturas y copias. Los materiales se quedan para no tener que volver a compilar */
@@ -4595,7 +4595,7 @@ async function tvVid(z,v){if(SR.busy||TV)return;const FPS=30;let i=-1,kB=0;z={..
   fin:()=>{TV=null;kMap=0;tvViste(0);tvFuera();hBlob.visible=true;Golf.freeze(o.xf);hB_iz.value=o.iz;S.ph=ph;if(z.casa)z.casa(o);else if(v){menu();openCard(1)}else tvCasa(o)}})}
 $('tjV').onclick=()=>tvVuelta();$('eRv').onclick=()=>{tock();if(MT&&ME()&&FR.length)ptMenu(MT,HN);else tvEste()};
 /* telemetria ligera de rendimiento (anonima) */
-const PFM={h:new Uint16Array(202),n:0,sec:0,long:0,frz:0,mx:0,last:0,sid:Math.random().toString(36).slice(2,10)+Date.now().toString(36),ne:0,seen:{},ver:'0101-2142'};
+const PFM={h:new Uint16Array(202),n:0,sec:0,long:0,frz:0,mx:0,last:0,sid:Math.random().toString(36).slice(2,10)+Date.now().toString(36),ne:0,seen:{},ver:'0101-2158'};
 const pfCampo=()=>{try{return S.ph==='menu'?'m':zone!=='hole'?'r':RND.ev?'e':RND.xr?'x':HN>600?'z':HN>500?'y':HN>400?'m':HN>300?'k':HN>200?'v':HN>100?'p':'n'}catch(e){return'm'}};
 function pfInfo(){let m=0;try{m=Math.round(performance.memory.usedJSHeapSize/1048576)}catch(e){}
  return {dev:matchMedia('(pointer:coarse)').matches?'movil':'pc',os:{iphone:'iOS',ipad:'iOS',android:'Android',windows:'Windows',mac:'macOS',linux:'Linux'}[EQU.d]||'?',br:EQU.b,scr:innerWidth+'x'+innerHeight+'@'+(window.devicePixelRatio||1).toFixed(1).replace('.0',''),ver:PFM.ver,course:pfCampo(),mem:m,sid:PFM.sid}}

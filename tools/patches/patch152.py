@@ -106,8 +106,8 @@ R("else if(XM){/* gorro de Papá Noel, con la punta caída hacia atrás */","els
 # el logo de tres dedos
 R("const sv=$('lg'),F=$('lgF')","if(window.REYES)lg3();const sv=$('lg'),F=$('lgF')")
 R("score=(v,h)=>`<b class=\"big\">${v}</b><small>${toPar(v-parOf(h,CP.tab","score=(v,h)=>`<b class=\"big\">${v}</b><small>${toPar(v-parOf(h,BFQ?'o':CP.tab")
-# hoyo 3 con menos peralte: de momento solo en el modo pruebas (NG2.json); build_bf.py G peralte
-R("'/'+k+'.json?v=1'","'/'+(k==='NG'&&pru('bf')?'NG2':k)+'.json?v=1'")
+# teselas nuevas: el hoyo 3, con menos peralte (1 ene)
+R("'/'+k+'.json?v=1'","'/'+k+'.json?v='+(k==='NG'?2:1)")
 # flechas del green: se quedaban sin sitio (300) y sin llegar al fondo en los greens grandes
 R("const FN=300,","const FN=640,")
 R("for(let j=-14;j<=14;j++)for(let i=-14;i<=14;i++){const X=G.c[0]","const jm=ho?28:14;for(let j=-jm;j<=jm;j++)for(let i=-jm;i<=jm;i++){const X=G.c[0]")
